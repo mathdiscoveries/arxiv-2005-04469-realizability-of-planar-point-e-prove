@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarAngleRealizability.theorem1_part1_reference_conjecture",
+    "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
+    "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
+    "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity",
+    "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
+    "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
+    "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
+    "PlanarAngleRealizability.theorem4_part1_circular_orders",
+    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

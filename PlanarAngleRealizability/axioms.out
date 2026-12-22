@@ -1,0 +1,1649 @@
+@PlanarAngleRealizability.angleAt_symm : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i j k : Fin N),
+  PlanarAngleRealizability.angleAt θ i j k = PlanarAngleRealizability.angleAt θ i k j
+'PlanarAngleRealizability.angleAt_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_eq_of_lt : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) {i j k : Fin N}
+  (hij : i ≠ j) (hik : i ≠ k) (hjk : j < k), PlanarAngleRealizability.angleAt θ i j k = θ ⟨(i, j, k), ⋯⟩
+'PlanarAngleRealizability.angleAt_eq_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_eq_of_gt : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) {i j k : Fin N}
+  (hij : i ≠ j) (hik : i ≠ k) (hkj : k < j), PlanarAngleRealizability.angleAt θ i j k = θ ⟨(i, k, j), ⋯⟩
+'PlanarAngleRealizability.angleAt_eq_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_self_left : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i k : Fin N),
+  PlanarAngleRealizability.angleAt θ i i k = 0
+'PlanarAngleRealizability.angleAt_self_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_self_right : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i j : Fin N),
+  PlanarAngleRealizability.angleAt θ i j i = 0
+'PlanarAngleRealizability.angleAt_self_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_self_pair : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i j : Fin N),
+  PlanarAngleRealizability.angleAt θ i j j = 0
+'PlanarAngleRealizability.angleAt_self_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_zero : ∀ {N : ℕ} (i j k : Fin N), PlanarAngleRealizability.angleAt 0 i j k = 0
+'PlanarAngleRealizability.angleAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_add : ∀ {N : ℕ} (θ₁ θ₂ : PlanarAngleRealizability.AngleData N) (i j k : Fin N),
+  PlanarAngleRealizability.angleAt (θ₁ + θ₂) i j k =
+    PlanarAngleRealizability.angleAt θ₁ i j k + PlanarAngleRealizability.angleAt θ₂ i j k
+'PlanarAngleRealizability.angleAt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_sub : ∀ {N : ℕ} (θ₁ θ₂ : PlanarAngleRealizability.AngleData N) (i j k : Fin N),
+  PlanarAngleRealizability.angleAt (θ₁ - θ₂) i j k =
+    PlanarAngleRealizability.angleAt θ₁ i j k - PlanarAngleRealizability.angleAt θ₂ i j k
+'PlanarAngleRealizability.angleAt_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_smul : ∀ {N : ℕ} (c : ℝ) (θ : PlanarAngleRealizability.AngleData N) (i j k : Fin N),
+  PlanarAngleRealizability.angleAt (c • θ) i j k = c * PlanarAngleRealizability.angleAt θ i j k
+'PlanarAngleRealizability.angleAt_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.IsValidAngleData.pos : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {i j k : Fin N}, i ≠ j → i ≠ k → j ≠ k → 0 < PlanarAngleRealizability.angleAt θ i j k
+'PlanarAngleRealizability.IsValidAngleData.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.IsValidAngleData.lt_pi : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {i j k : Fin N}, i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.angleAt θ i j k < Real.pi
+'PlanarAngleRealizability.IsValidAngleData.lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.IsValidAngleData.sin_pos : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {i j k : Fin N}, i ≠ j → i ≠ k → j ≠ k → 0 < Real.sin (PlanarAngleRealizability.angleAt θ i j k)
+'PlanarAngleRealizability.IsValidAngleData.sin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_strict_pairs : ∀ (n : ℕ), Fintype.card { p // p.1 < p.2 } = n.choose 2
+'PlanarAngleRealizability.card_strict_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_strict_triples : ∀ (n : ℕ), Fintype.card { t // t.1 < t.2.1 ∧ t.2.1 < t.2.2 } = n.choose 3
+'PlanarAngleRealizability.card_strict_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_strict_quads : ∀ (n : ℕ), Fintype.card (PlanarAngleRealizability.QuadIdx n) = n.choose 4
+'PlanarAngleRealizability.card_strict_quads' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_edgeIdx : ∀ (n : ℕ), Fintype.card (PlanarAngleRealizability.EdgeIdx n) = n.choose 2
+'PlanarAngleRealizability.card_edgeIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_triIdx : ∀ (n : ℕ), Fintype.card (PlanarAngleRealizability.TriIdx n) = n.choose 3
+'PlanarAngleRealizability.card_triIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.card_angleTriple : ∀ (N : ℕ),
+  Fintype.card (PlanarAngleRealizability.AngleTriple N) = N * (N - 1).choose 2
+'PlanarAngleRealizability.card_angleTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.card_wEdge : ∀ {N : ℕ} (o : Fin N),
+  Fintype.card (PlanarAngleRealizability.WEdge o) = (N - 1).choose 2
+'PlanarAngleRealizability.card_wEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.card_wTri : ∀ {N : ℕ} (o : Fin N),
+  Fintype.card (PlanarAngleRealizability.WTri o) = (N - 1).choose 3
+'PlanarAngleRealizability.card_wTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.dot2_comm : ∀ (u v : ℝ × ℝ),
+  PlanarAngleRealizability.dot2 u v = PlanarAngleRealizability.dot2 v u
+'PlanarAngleRealizability.dot2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_anticomm : ∀ (u v : ℝ × ℝ),
+  PlanarAngleRealizability.det2 u v = -PlanarAngleRealizability.det2 v u
+'PlanarAngleRealizability.det2_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_self : ∀ (u : ℝ × ℝ), PlanarAngleRealizability.det2 u u = 0
+'PlanarAngleRealizability.det2_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.normSq2_nonneg : ∀ (u : ℝ × ℝ), 0 ≤ PlanarAngleRealizability.normSq2 u
+'PlanarAngleRealizability.normSq2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.normSq2_eq_zero_iff : ∀ (u : ℝ × ℝ), PlanarAngleRealizability.normSq2 u = 0 ↔ u = (0, 0)
+'PlanarAngleRealizability.normSq2_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.normSq2_pos_of_ne_zero : ∀ {u : ℝ × ℝ}, u ≠ (0, 0) → 0 < PlanarAngleRealizability.normSq2 u
+'PlanarAngleRealizability.normSq2_pos_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.norm2_sq : ∀ (u : ℝ × ℝ),
+  PlanarAngleRealizability.norm2 u ^ 2 = PlanarAngleRealizability.normSq2 u
+'PlanarAngleRealizability.norm2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.norm2_pos_of_ne_zero : ∀ {u : ℝ × ℝ}, u ≠ (0, 0) → 0 < PlanarAngleRealizability.norm2 u
+'PlanarAngleRealizability.norm2_pos_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.lagrange_identity_2d : ∀ (u v : ℝ × ℝ),
+  PlanarAngleRealizability.dot2 u v ^ 2 + PlanarAngleRealizability.det2 u v ^ 2 =
+    PlanarAngleRealizability.normSq2 u * PlanarAngleRealizability.normSq2 v
+'PlanarAngleRealizability.lagrange_identity_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.ne_zero_of_det2_ne_zero_left : ∀ {u v : ℝ × ℝ},
+  PlanarAngleRealizability.det2 u v ≠ 0 → u ≠ (0, 0)
+'PlanarAngleRealizability.ne_zero_of_det2_ne_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.ne_zero_of_det2_ne_zero_right : ∀ {u v : ℝ × ℝ},
+  PlanarAngleRealizability.det2 u v ≠ 0 → v ≠ (0, 0)
+'PlanarAngleRealizability.ne_zero_of_det2_ne_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.sub2_eq_zero_iff : ∀ (a b : ℝ × ℝ), PlanarAngleRealizability.sub2 a b = (0, 0) ↔ a = b
+'PlanarAngleRealizability.sub2_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.sub2_neg : ∀ (a b : ℝ × ℝ),
+  PlanarAngleRealizability.sub2 a b = (-(PlanarAngleRealizability.sub2 b a).1, -(PlanarAngleRealizability.sub2 b a).2)
+'PlanarAngleRealizability.sub2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_triangle_cyclic : ∀ (a b c : ℝ × ℝ),
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 b a) (PlanarAngleRealizability.sub2 c a) =
+    PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 c b) (PlanarAngleRealizability.sub2 a b)
+'PlanarAngleRealizability.det2_triangle_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_triangle_swap : ∀ (a b c : ℝ × ℝ),
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 b a) (PlanarAngleRealizability.sub2 c a) =
+    -PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 c a) (PlanarAngleRealizability.sub2 b a)
+'PlanarAngleRealizability.det2_triangle_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.normSq2_sub2_comm : ∀ (a b : ℝ × ℝ),
+  PlanarAngleRealizability.normSq2 (PlanarAngleRealizability.sub2 a b) =
+    PlanarAngleRealizability.normSq2 (PlanarAngleRealizability.sub2 b a)
+'PlanarAngleRealizability.normSq2_sub2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.norm2_sub2_comm : ∀ (a b : ℝ × ℝ),
+  PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 a b) =
+    PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 b a)
+'PlanarAngleRealizability.norm2_sub2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.normSq2_uVec : ∀ (φ : ℝ),
+  PlanarAngleRealizability.normSq2 (PlanarAngleRealizability.uVec φ) = 1
+'PlanarAngleRealizability.normSq2_uVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.dot2_uVec : ∀ (α β : ℝ),
+  PlanarAngleRealizability.dot2 (PlanarAngleRealizability.uVec α) (PlanarAngleRealizability.uVec β) = Real.cos (β - α)
+'PlanarAngleRealizability.dot2_uVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_uVec : ∀ (α β : ℝ),
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.uVec α) (PlanarAngleRealizability.uVec β) = Real.sin (β - α)
+'PlanarAngleRealizability.det2_uVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.exists_uVec_of_normSq2_eq_one : ∀ {u : ℝ × ℝ},
+  PlanarAngleRealizability.normSq2 u = 1 → ∃ φ, PlanarAngleRealizability.uVec φ = u
+'PlanarAngleRealizability.exists_uVec_of_normSq2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.uVec_eq_iff : ∀ (α β : ℝ),
+  PlanarAngleRealizability.uVec α = PlanarAngleRealizability.uVec β ↔ ∃ k, β - α = 2 * Real.pi * ↑k
+'PlanarAngleRealizability.uVec_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.normSq2_unit2 : ∀ {u : ℝ × ℝ},
+  u ≠ (0, 0) → PlanarAngleRealizability.normSq2 (PlanarAngleRealizability.unit2 u) = 1
+'PlanarAngleRealizability.normSq2_unit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.dot2_unit2 : ∀ (u v : ℝ × ℝ),
+  PlanarAngleRealizability.dot2 (PlanarAngleRealizability.unit2 u) (PlanarAngleRealizability.unit2 v) =
+    PlanarAngleRealizability.dot2 u v / (PlanarAngleRealizability.norm2 u * PlanarAngleRealizability.norm2 v)
+'PlanarAngleRealizability.dot2_unit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det2_unit2 : ∀ (u v : ℝ × ℝ),
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.unit2 u) (PlanarAngleRealizability.unit2 v) =
+    PlanarAngleRealizability.det2 u v / (PlanarAngleRealizability.norm2 u * PlanarAngleRealizability.norm2 v)
+'PlanarAngleRealizability.det2_unit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.cos_ratio_bounds : ∀ {u v : ℝ × ℝ},
+  PlanarAngleRealizability.det2 u v ≠ 0 →
+    -1 < PlanarAngleRealizability.dot2 u v / (PlanarAngleRealizability.norm2 u * PlanarAngleRealizability.norm2 v) ∧
+      PlanarAngleRealizability.dot2 u v / (PlanarAngleRealizability.norm2 u * PlanarAngleRealizability.norm2 v) < 1
+'PlanarAngleRealizability.cos_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedAngle_pos_and_lt_pi : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    0 < PlanarAngleRealizability.realizedAngle p i j k ∧ PlanarAngleRealizability.realizedAngle p i j k < Real.pi
+'PlanarAngleRealizability.realizedAngle_pos_and_lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedAngle_symm : ∀ {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N),
+  PlanarAngleRealizability.realizedAngle p i j k = PlanarAngleRealizability.realizedAngle p i k j
+'PlanarAngleRealizability.realizedAngle_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.cos_realizedAngle : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    Real.cos (PlanarAngleRealizability.realizedAngle p i j k) =
+      PlanarAngleRealizability.dot2 (PlanarAngleRealizability.sub2 (p j) (p i))
+          (PlanarAngleRealizability.sub2 (p k) (p i)) /
+        (PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p j) (p i)) *
+          PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p k) (p i)))
+'PlanarAngleRealizability.cos_realizedAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sin_realizedAngle : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    Real.sin (PlanarAngleRealizability.realizedAngle p i j k) =
+      |PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+            (PlanarAngleRealizability.sub2 (p k) (p i))| /
+        (PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p j) (p i)) *
+          PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p k) (p i)))
+'PlanarAngleRealizability.sin_realizedAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedTable_valid : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.IsValidAngleData (PlanarAngleRealizability.realizedTable p)
+'PlanarAngleRealizability.realizedTable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.angleAt_realizedTable : ∀ {N : ℕ} (p : Fin N → ℝ × ℝ) {i j k : Fin N},
+  i ≠ j →
+    i ≠ k →
+      j ≠ k →
+        PlanarAngleRealizability.angleAt (PlanarAngleRealizability.realizedTable p) i j k =
+          PlanarAngleRealizability.realizedAngle p i j k
+'PlanarAngleRealizability.angleAt_realizedTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.polar_diff_of_det2_ne_zero : ∀ {α β : ℝ},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.uVec α) (PlanarAngleRealizability.uVec β) ≠ 0 →
+    have s :=
+      if 0 < PlanarAngleRealizability.det2 (PlanarAngleRealizability.uVec α) (PlanarAngleRealizability.uVec β) then 1
+      else -1;
+    ∃ k,
+      β - α =
+        s *
+            Real.arccos
+              (PlanarAngleRealizability.dot2 (PlanarAngleRealizability.uVec α) (PlanarAngleRealizability.uVec β)) +
+          2 * Real.pi * ↑k
+'PlanarAngleRealizability.polar_diff_of_det2_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.planar_law_of_sines : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p j) (p k)) /
+        Real.sin (PlanarAngleRealizability.realizedAngle p i j k) =
+      PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p i) (p k)) /
+        Real.sin (PlanarAngleRealizability.realizedAngle p j i k)
+'PlanarAngleRealizability.planar_law_of_sines' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizableInDim_implies_length_consistent : ∀ {N d : ℕ}
+  {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    PlanarAngleRealizability.RealizableInDim d θ →
+      ∃ x, (PlanarAngleRealizability.lengthDiffMap N) x = PlanarAngleRealizability.logSineDiffVec θ
+'PlanarAngleRealizability.realizableInDim_implies_length_consistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.sas_triangle_angles : ∀ {A B C r_u r_v : ℝ} {u v : ℝ × ℝ},
+  0 < A →
+    0 < B →
+      0 < C →
+        A + B + C = Real.pi →
+          PlanarAngleRealizability.normSq2 u = 1 →
+            PlanarAngleRealizability.normSq2 v = 1 →
+              PlanarAngleRealizability.dot2 u v = Real.cos A →
+                0 < r_u →
+                  0 < r_v →
+                    r_u * Real.sin B = r_v * Real.sin C →
+                      have P := (r_u * u.1, r_u * u.2);
+                      have Q := (r_v * v.1, r_v * v.2);
+                      PlanarAngleRealizability.det2 P Q ≠ 0 ∧
+                        PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 Q P) =
+                            r_u * Real.sin A / Real.sin C ∧
+                          PlanarAngleRealizability.dot2 (PlanarAngleRealizability.sub2 (0, 0) P)
+                                  (PlanarAngleRealizability.sub2 Q P) /
+                                (PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (0, 0) P) *
+                                  PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 Q P)) =
+                              Real.cos B ∧
+                            PlanarAngleRealizability.dot2 (PlanarAngleRealizability.sub2 (0, 0) Q)
+                                  (PlanarAngleRealizability.sub2 P Q) /
+                                (PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (0, 0) Q) *
+                                  PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 P Q)) =
+                              Real.cos C
+'PlanarAngleRealizability.sas_triangle_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.orthoOfPair_spec : ∀ {u₀ u₁ v₀ v₁ : ℝ × ℝ},
+  PlanarAngleRealizability.det2 u₀ u₁ ≠ 0 →
+    PlanarAngleRealizability.normSq2 u₀ = PlanarAngleRealizability.normSq2 v₀ →
+      PlanarAngleRealizability.normSq2 u₁ = PlanarAngleRealizability.normSq2 v₁ →
+        PlanarAngleRealizability.dot2 u₀ u₁ = PlanarAngleRealizability.dot2 v₀ v₁ →
+          PlanarAngleRealizability.orthoOfPair u₀ = v₀ ∧
+            PlanarAngleRealizability.orthoOfPair u₁ = v₁ ∧
+              ∀ (x y : ℝ × ℝ),
+                PlanarAngleRealizability.dot2 (PlanarAngleRealizability.orthoOfPair x)
+                    (PlanarAngleRealizability.orthoOfPair y) =
+                  PlanarAngleRealizability.dot2 x y
+'PlanarAngleRealizability.orthoOfPair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.fan_rigidity : ∀ {I : Type u_1} {u v : I → ℝ × ℝ} {i₀ i₁ : I},
+  PlanarAngleRealizability.det2 (u i₀) (u i₁) ≠ 0 →
+    (∀ (i j : I), PlanarAngleRealizability.dot2 (u i) (u j) = PlanarAngleRealizability.dot2 (v i) (v j)) →
+      ∃ Q,
+        (∀ (x y : ℝ × ℝ), PlanarAngleRealizability.dot2 (Q x) (Q y) = PlanarAngleRealizability.dot2 x y) ∧
+          ∀ (i : I), Q (u i) = v i
+'PlanarAngleRealizability.fan_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizes_unique_similar : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {θ : PlanarAngleRealizability.AngleData N} {p q : Fin N → ℝ × ℝ},
+      PlanarAngleRealizability.Realizes p θ →
+        PlanarAngleRealizability.Realizes q θ → PlanarAngleRealizability.SimilarConfigs p q
+'PlanarAngleRealizability.realizes_unique_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.invStarAngle_bounds : ∀ {A : ℝ},
+  0 < A →
+    A < Real.pi →
+      ∀ (y : ℝ), 0 < PlanarAngleRealizability.invStarAngle A y ∧ PlanarAngleRealizability.invStarAngle A y < Real.pi - A
+'PlanarAngleRealizability.invStarAngle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.log_sin_ratio_invStarAngle : ∀ {A : ℝ},
+  0 < A →
+    A < Real.pi →
+      ∀ (y : ℝ),
+        Real.log (Real.sin (PlanarAngleRealizability.invStarAngle A y)) -
+            Real.log (Real.sin (Real.pi - A - PlanarAngleRealizability.invStarAngle A y)) =
+          y
+'PlanarAngleRealizability.log_sin_ratio_invStarAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.invStarAngle_log_sin_ratio : ∀ {A B : ℝ},
+  0 < A →
+    0 < B →
+      A + B < Real.pi →
+        PlanarAngleRealizability.invStarAngle A (Real.log (Real.sin B) - Real.log (Real.sin (Real.pi - A - B))) = B
+'PlanarAngleRealizability.invStarAngle_log_sin_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.contDiff_invStarAngle : ∀ {A : ℝ}, ContDiff ℝ ⊤ (PlanarAngleRealizability.invStarAngle A)
+'PlanarAngleRealizability.contDiff_invStarAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.isOpen_triLogDomain : IsOpen PlanarAngleRealizability.TriLogDomain
+'PlanarAngleRealizability.isOpen_triLogDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.invFreeAngles_cos_bounds : ∀ {p : ℝ × ℝ},
+  p ∈ PlanarAngleRealizability.TriLogDomain →
+    have a := Real.exp p.1;
+    have b := Real.exp p.2;
+    -1 < (b ^ 2 + 1 - a ^ 2) / (2 * b) ∧
+      (b ^ 2 + 1 - a ^ 2) / (2 * b) < 1 ∧
+        -1 < (a ^ 2 + 1 - b ^ 2) / (2 * a) ∧
+          (a ^ 2 + 1 - b ^ 2) / (2 * a) < 1 ∧
+            -1 < (a ^ 2 + b ^ 2 - 1) / (2 * a * b) ∧ (a ^ 2 + b ^ 2 - 1) / (2 * a * b) < 1
+'PlanarAngleRealizability.invFreeAngles_cos_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.invFreeAngles_spec : ∀ {p : ℝ × ℝ},
+  p ∈ PlanarAngleRealizability.TriLogDomain →
+    have A := (PlanarAngleRealizability.invFreeAngles p).1;
+    have B := (PlanarAngleRealizability.invFreeAngles p).2;
+    0 < A ∧
+      0 < B ∧
+        A + B < Real.pi ∧
+          Real.log (Real.sin A) - Real.log (Real.sin (Real.pi - A - B)) = p.1 ∧
+            Real.log (Real.sin B) - Real.log (Real.sin (Real.pi - A - B)) = p.2
+'PlanarAngleRealizability.invFreeAngles_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.invFreeAngles_log_sin_ratios : ∀ {A B : ℝ},
+  0 < A →
+    0 < B →
+      A + B < Real.pi →
+        have C := Real.pi - A - B;
+        have p := (Real.log (Real.sin A) - Real.log (Real.sin C), Real.log (Real.sin B) - Real.log (Real.sin C));
+        p ∈ PlanarAngleRealizability.TriLogDomain ∧ PlanarAngleRealizability.invFreeAngles p = (A, B)
+'PlanarAngleRealizability.invFreeAngles_log_sin_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.contDiffOn_invFreeAngles : ContDiffOn ℝ ⊤ PlanarAngleRealizability.invFreeAngles
+  PlanarAngleRealizability.TriLogDomain
+'PlanarAngleRealizability.contDiffOn_invFreeAngles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_isAltSign : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.IsAltSign (PlanarAngleRealizability.chirotope p)
+'PlanarAngleRealizability.chirotope_isAltSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_eq_one_iff : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    (PlanarAngleRealizability.chirotope p i j k = 1 ↔
+      0 <
+        PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+          (PlanarAngleRealizability.sub2 (p k) (p i)))
+'PlanarAngleRealizability.chirotope_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_eq_neg_one_iff : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N},
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+        (PlanarAngleRealizability.sub2 (p k) (p i)) ≠
+      0 →
+    (PlanarAngleRealizability.chirotope p i j k = -1 ↔
+      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))
+          (PlanarAngleRealizability.sub2 (p k) (p i)) <
+        0)
+'PlanarAngleRealizability.chirotope_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.altSign_swap_first_two : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ},
+  PlanarAngleRealizability.IsAltSign χ → ∀ {i j k : Fin N}, i ≠ j → i ≠ k → j ≠ k → χ j i k = -χ i j k
+'PlanarAngleRealizability.altSign_swap_first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.altSign_cyclic2 : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ},
+  PlanarAngleRealizability.IsAltSign χ → ∀ {i j k : Fin N}, i ≠ j → i ≠ k → j ≠ k → χ k i j = χ i j k
+'PlanarAngleRealizability.altSign_cyclic2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.eq_zero_of_int_mul_two_pi : ∀ {x : ℝ} {m : ℤ},
+  x = 2 * Real.pi * ↑m → -(2 * Real.pi) < x → x < 2 * Real.pi → x = 0
+'PlanarAngleRealizability.eq_zero_of_int_mul_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.eq_two_pi_of_int_mul_two_pi : ∀ {x : ℝ} {m : ℤ},
+  x = 2 * Real.pi * ↑m → 0 < x → x < 4 * Real.pi → x = 2 * Real.pi
+'PlanarAngleRealizability.eq_two_pi_of_int_mul_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.eq_neg_two_pi_of_int_mul_two_pi : ∀ {x : ℝ} {m : ℤ},
+  x = 2 * Real.pi * ↑m → -(4 * Real.pi) < x → x < 0 → x = -(2 * Real.pi)
+'PlanarAngleRealizability.eq_neg_two_pi_of_int_mul_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedTable_satisfiesS : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability.chirotope p)
+      (PlanarAngleRealizability.realizedTable p)
+'PlanarAngleRealizability.realizedTable_satisfiesS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedTable_satisfiesT : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.SatisfiesT (PlanarAngleRealizability.realizedTable p)
+'PlanarAngleRealizability.realizedTable_satisfiesT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedTable_satisfiesTr : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ∀ (r : Fin N), PlanarAngleRealizability.SatisfiesTr r (PlanarAngleRealizability.realizedTable p)
+'PlanarAngleRealizability.realizedTable_satisfiesTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sineLogF_eq_zero_iff_sineRatioProd : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {a b c d' : Fin N},
+      a ≠ b →
+        a ≠ c →
+          a ≠ d' →
+            b ≠ c →
+              b ≠ d' →
+                c ≠ d' →
+                  (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔
+                    PlanarAngleRealizability.sineRatioProd θ a b c d' = 0)
+'PlanarAngleRealizability.sineLogF_eq_zero_iff_sineRatioProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.realizedTable_sineLogF_eq_zero : ∀ {N : ℕ} {p : Fin N → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ∀ {a b c d' : Fin N},
+      a ≠ b →
+        a ≠ c →
+          a ≠ d' →
+            b ≠ c →
+              b ≠ d' →
+                c ≠ d' → PlanarAngleRealizability.sineLogF (PlanarAngleRealizability.realizedTable p) a b c d' = 0
+'PlanarAngleRealizability.realizedTable_sineLogF_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.satisfiesS_angle : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ}
+  {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsAltSign χ →
+    PlanarAngleRealizability.SatisfiesS χ θ →
+      ∀ {i j k l : Fin N},
+        i ≠ j →
+          i ≠ k →
+            i ≠ l →
+              j ≠ k →
+                j ≠ l →
+                  k ≠ l →
+                    ↑(χ i j k * PlanarAngleRealizability.angleAt θ i j k +
+                            χ i k l * PlanarAngleRealizability.angleAt θ i k l +
+                          χ i l j * PlanarAngleRealizability.angleAt θ i l j) =
+                      0
+'PlanarAngleRealizability.satisfiesS_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.aligned_angles_of_linear : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {χ : Fin N → Fin N → Fin N → ℝ} {r : Fin N} {θ : PlanarAngleRealizability.AngleData N},
+      PlanarAngleRealizability.IsAltSign χ →
+        PlanarAngleRealizability.IsValidAngleData θ →
+          PlanarAngleRealizability.SatisfiesLinear χ r θ →
+            (∃ α,
+                (∀ (i j k : Fin N),
+                    i ≠ j → i ≠ k → j ≠ k → α i k - α i j = ↑(χ i j k * PlanarAngleRealizability.angleAt θ i j k)) ∧
+                  ∀ (i j : Fin N), i ≠ j → α j i = α i j + ↑Real.pi) ∧
+              PlanarAngleRealizability.SatisfiesT θ
+'PlanarAngleRealizability.aligned_angles_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.reconstruct_from_aligned_angles : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ}
+  {θ : PlanarAngleRealizability.AngleData N} {o : Fin N} {α : Fin N → Fin N → Real.Angle},
+  PlanarAngleRealizability.IsAltSign χ →
+    PlanarAngleRealizability.IsValidAngleData θ →
+      PlanarAngleRealizability.SatisfiesT θ →
+        (∀ (i j k : Fin N),
+            i ≠ j → i ≠ k → j ≠ k → α i k - α i j = ↑(χ i j k * PlanarAngleRealizability.angleAt θ i j k)) →
+          (∀ (i j : Fin N), i ≠ j → α j i = α i j + ↑Real.pi) →
+            ∀ (ρ : Fin N → ℝ),
+              (∀ (i j : Fin N), i ≠ o → j ≠ o → i ≠ j → ρ j - ρ i = PlanarAngleRealizability.sineLogY θ o i j) →
+                ∃ p,
+                  PlanarAngleRealizability.Realizes p θ ∧
+                    ∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.chirotope p i j k = χ i j k
+'PlanarAngleRealizability.reconstruct_from_aligned_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_eq_of_eq_distinct : ∀ {N : ℕ} {p q : Fin N → ℝ × ℝ},
+  (∀ (i j k : Fin N),
+      i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.chirotope p i j k = PlanarAngleRealizability.chirotope q i j k) →
+    PlanarAngleRealizability.chirotope p = PlanarAngleRealizability.chirotope q
+'PlanarAngleRealizability.chirotope_eq_of_eq_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sineLogY_antisymm : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c : Fin N),
+  PlanarAngleRealizability.sineLogY θ a c b = -PlanarAngleRealizability.sineLogY θ a b c
+'PlanarAngleRealizability.sineLogY_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sineLogF_cycle_swap : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c d' : Fin N),
+  PlanarAngleRealizability.sineLogF θ a c b d' = -PlanarAngleRealizability.sineLogF θ a b c d'
+'PlanarAngleRealizability.sineLogF_cycle_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sineLogF_cycle_rot : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c d' : Fin N),
+  PlanarAngleRealizability.sineLogF θ a c d' b = PlanarAngleRealizability.sineLogF θ a b c d'
+'PlanarAngleRealizability.sineLogF_cycle_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hub_equiv_of_aligned_angles : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ}
+  {θ : PlanarAngleRealizability.AngleData N} {α : Fin N → Fin N → Real.Angle},
+  PlanarAngleRealizability.IsAltSign χ →
+    PlanarAngleRealizability.IsValidAngleData θ →
+      PlanarAngleRealizability.SatisfiesT θ →
+        (∀ (i j k : Fin N),
+            i ≠ j → i ≠ k → j ≠ k → α i k - α i j = ↑(χ i j k * PlanarAngleRealizability.angleAt θ i j k)) →
+          (∀ (i j : Fin N), i ≠ j → α j i = α i j + ↑Real.pi) →
+            ∀ {a b c d' : Fin N},
+              a ≠ b →
+                a ≠ c →
+                  a ≠ d' →
+                    b ≠ c →
+                      b ≠ d' →
+                        c ≠ d' →
+                          PlanarAngleRealizability.sineLogF θ a b c d' = 0 →
+                            PlanarAngleRealizability.sineLogF θ b a c d' = 0
+'PlanarAngleRealizability.hub_equiv_of_aligned_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sineLogF_eq_zero_perm_of_aligned : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ}
+  {θ : PlanarAngleRealizability.AngleData N} {α : Fin N → Fin N → Real.Angle},
+  PlanarAngleRealizability.IsAltSign χ →
+    PlanarAngleRealizability.IsValidAngleData θ →
+      PlanarAngleRealizability.SatisfiesT θ →
+        (∀ (i j k : Fin N),
+            i ≠ j → i ≠ k → j ≠ k → α i k - α i j = ↑(χ i j k * PlanarAngleRealizability.angleAt θ i j k)) →
+          (∀ (i j : Fin N), i ≠ j → α j i = α i j + ↑Real.pi) →
+            ∀ {a b c d' a' b' c' d'' : Fin N},
+              a ≠ b →
+                a ≠ c →
+                  a ≠ d' →
+                    b ≠ c →
+                      b ≠ d' →
+                        c ≠ d' →
+                          a' ≠ b' →
+                            a' ≠ c' →
+                              a' ≠ d'' →
+                                b' ≠ c' →
+                                  b' ≠ d'' →
+                                    c' ≠ d'' →
+                                      {a', b', c', d''} = {a, b, c, d'} →
+                                        PlanarAngleRealizability.sineLogF θ a b c d' = 0 →
+                                          PlanarAngleRealizability.sineLogF θ a' b' c' d'' = 0
+'PlanarAngleRealizability.sineLogF_eq_zero_perm_of_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_coboundaryW_eq_incMapW : ∀ {N : ℕ} (o : Fin N)
+  (f : PlanarAngleRealizability.WEdge o → ℝ) (φ : { i // i ≠ o } → ℝ),
+  ∑ e, f e * (PlanarAngleRealizability.coboundaryW o) φ e = ∑ v, (PlanarAngleRealizability.incMapW o) f v * φ v
+'PlanarAngleRealizability.inner_coboundaryW_eq_incMapW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.mem_range_coboundaryW_iff : ∀ {N : ℕ} (o : Fin N) (y : PlanarAngleRealizability.WEdge o → ℝ),
+  y ∈ (PlanarAngleRealizability.coboundaryW o).range ↔ ∀ c ∈ PlanarAngleRealizability.cycleSpaceW o, ∑ e, c e * y e = 0
+'PlanarAngleRealizability.mem_range_coboundaryW_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.triBoundaryW_mem_cycleSpaceW : ∀ {N : ℕ} (o : Fin N) (t : PlanarAngleRealizability.WTri o),
+  PlanarAngleRealizability.triBoundaryW o t ∈ PlanarAngleRealizability.cycleSpaceW o
+'PlanarAngleRealizability.triBoundaryW_mem_cycleSpaceW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_triBoundaryW_sineLogY : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (o : Fin N)
+  (t : PlanarAngleRealizability.WTri o),
+  ∑ e, PlanarAngleRealizability.triBoundaryW o t e * PlanarAngleRealizability.sineLogY θ o (↑e).1 (↑e).2 =
+    PlanarAngleRealizability.sineLogF θ o (↑t).1 (↑t).2.1 (↑t).2.2
+'PlanarAngleRealizability.inner_triBoundaryW_sineLogY' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.star_triples_basis_cycleSpaceW : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (o s : Fin N),
+      s ≠ o →
+        have Jstar := {t | (↑t).1 = s ∨ (↑t).2.1 = s ∨ (↑t).2.2 = s};
+        Jstar.card = (N - 2).choose 2 ∧
+          (LinearIndependent ℝ fun t => PlanarAngleRealizability.triBoundaryW o ↑t) ∧
+            Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑Jstar) =
+                PlanarAngleRealizability.cycleSpaceW o ∧
+              Module.finrank ℝ ↥(PlanarAngleRealizability.cycleSpaceW o) = (N - 2).choose 2
+'PlanarAngleRealizability.star_triples_basis_cycleSpaceW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.edgeArgChange_angleAt : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ},
+  PlanarAngleRealizability.IsAltSign χ →
+    ∀ (q : PlanarAngleRealizability.EdgeIdx N → ℝ) {i j k : Fin N} (hij : i ≠ j) (hik : i ≠ k),
+      j ≠ k →
+        have qval := fun a b hab => if h : a < b then q ⟨(a, b), h⟩ else q ⟨(b, a), ⋯⟩;
+        PlanarAngleRealizability.angleAt (PlanarAngleRealizability.edgeArgChange χ q) i j k =
+          χ i j k * (qval i k hik - qval i j hij)
+'PlanarAngleRealizability.edgeArgChange_angleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.edgeArgChange_mem_LinearHomSpace : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℝ},
+  PlanarAngleRealizability.IsAltSign χ →
+    ∀ (r : Fin N) (q : PlanarAngleRealizability.EdgeIdx N → ℝ),
+      PlanarAngleRealizability.edgeArgChange χ q ∈ PlanarAngleRealizability.LinearHomSpace χ r
+'PlanarAngleRealizability.edgeArgChange_mem_LinearHomSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.theorem1_part1_reference_conjecture : ∀ {N : ℕ},
+  3 ≤ N →
+    (∀ (p_ref : Fin N → ℝ × ℝ),
+        PlanarAngleRealizability.NoThreeCollinear p_ref →
+          ∀ (r : Fin N) (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N),
+            PlanarAngleRealizability.IsValidQuadOrdering ord →
+              ∀ (θ : PlanarAngleRealizability.AngleData N),
+                PlanarAngleRealizability.IsValidAngleData θ →
+                  ((PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ ∧
+                      ∀ (q : PlanarAngleRealizability.QuadIdx N),
+                        have t := ord q;
+                        PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) ↔
+                    ∃ p,
+                      PlanarAngleRealizability.Realizes p θ ∧
+                        PlanarAngleRealizability.chirotope p = PlanarAngleRealizability.chirotope p_ref)) ∧
+      (∀ (θ : PlanarAngleRealizability.AngleData N) (p q : Fin N → ℝ × ℝ),
+          PlanarAngleRealizability.Realizes p θ →
+            PlanarAngleRealizability.Realizes q θ → PlanarAngleRealizability.SimilarConfigs p q) ∧
+        (∀ (χ : Fin N → Fin N → Fin N → ℝ),
+            PlanarAngleRealizability.IsAltSign χ →
+              ∀ (r : Fin N) (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N),
+                PlanarAngleRealizability.IsValidQuadOrdering ord →
+                  ∀ (θ : PlanarAngleRealizability.AngleData N),
+                    PlanarAngleRealizability.IsValidAngleData θ →
+                      PlanarAngleRealizability.SatisfiesLinear χ r θ →
+                        (∀ (q : PlanarAngleRealizability.QuadIdx N),
+                            have t := ord q;
+                            PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) →
+                          ∃ p,
+                            PlanarAngleRealizability.Realizes p θ ∧
+                              ∀ (i j k : Fin N),
+                                i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.chirotope p i j k = χ i j k) ∧
+          ∀ (θ : PlanarAngleRealizability.AngleData N),
+            PlanarAngleRealizability.IsValidAngleData θ →
+              (PlanarAngleRealizability.IsRealizable θ ↔
+                ∃ χ r ord,
+                  PlanarAngleRealizability.IsAltSign χ ∧
+                    PlanarAngleRealizability.IsValidQuadOrdering ord ∧
+                      PlanarAngleRealizability.SatisfiesLinear χ r θ ∧
+                        ∀ (q : PlanarAngleRealizability.QuadIdx N),
+                          have t := ord q;
+                          PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0)
+'PlanarAngleRealizability.theorem1_part1_reference_conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.theorem1_part2_pivot_cycle_span : ∀ {N : ℕ},
+  3 ≤ N →
+    (∀ (χ : Fin N → Fin N → Fin N → ℝ),
+        PlanarAngleRealizability.IsAltSign χ →
+          ∀ (r : Fin N) (θ : PlanarAngleRealizability.AngleData N),
+            PlanarAngleRealizability.IsValidAngleData θ →
+              PlanarAngleRealizability.SatisfiesLinear χ r θ →
+                PlanarAngleRealizability.SatisfiesT θ ∧
+                  ∀ (a b c d' : Fin N),
+                    a ≠ b →
+                      a ≠ c →
+                        a ≠ d' →
+                          b ≠ c →
+                            b ≠ d' →
+                              c ≠ d' →
+                                (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔
+                                    PlanarAngleRealizability.sineLogF θ b a c d' = 0) ∧
+                                  (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔
+                                    PlanarAngleRealizability.sineLogF θ a c b d' = 0)) ∧
+      (∀ (p_ref : Fin N → ℝ × ℝ),
+          PlanarAngleRealizability.NoThreeCollinear p_ref →
+            ∀ (r o : Fin N) (J : Finset (PlanarAngleRealizability.WTri o))
+              (hubChoice : PlanarAngleRealizability.WTri o → Fin N × Fin N × Fin N × Fin N),
+              (∀ (t : PlanarAngleRealizability.WTri o),
+                  have hc := hubChoice t;
+                  hc.1 ≠ hc.2.1 ∧
+                    hc.1 ≠ hc.2.2.1 ∧
+                      hc.1 ≠ hc.2.2.2 ∧
+                        hc.2.1 ≠ hc.2.2.1 ∧
+                          hc.2.1 ≠ hc.2.2.2 ∧
+                            hc.2.2.1 ≠ hc.2.2.2 ∧
+                              {hc.1, hc.2.1, hc.2.2.1, hc.2.2.2} = {o, (↑t).1, (↑t).2.1, (↑t).2.2}) →
+                ((∀ (θ : PlanarAngleRealizability.AngleData N),
+                      PlanarAngleRealizability.IsValidAngleData θ →
+                        PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ →
+                          (∀ t ∈ J,
+                              have hc := hubChoice t;
+                              PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) →
+                            PlanarAngleRealizability.IsRealizable θ) ↔
+                    Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) =
+                      PlanarAngleRealizability.cycleSpaceW o) ∧
+                  (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) =
+                        PlanarAngleRealizability.cycleSpaceW o →
+                      (N - 2).choose 2 ≤ J.card) ∧
+                    (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) ≠
+                        PlanarAngleRealizability.cycleSpaceW o →
+                      ∀ (p₀ : Fin N → ℝ × ℝ),
+                        PlanarAngleRealizability.NoThreeCollinear p₀ →
+                          PlanarAngleRealizability.chirotope p₀ = PlanarAngleRealizability.chirotope p_ref →
+                            ∀ (ε : ℝ),
+                              0 < ε →
+                                ∃ θ,
+                                  PlanarAngleRealizability.IsValidAngleData θ ∧
+                                    PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref)
+                                        r θ ∧
+                                      (∀ t ∈ J,
+                                          have hc := hubChoice t;
+                                          PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) ∧
+                                        (∀ (idx : PlanarAngleRealizability.AngleTriple N),
+                                            |θ idx - PlanarAngleRealizability.realizedTable p₀ idx| < ε) ∧
+                                          ¬PlanarAngleRealizability.IsRealizable θ)) ∧
+        ∀ (o s : Fin N),
+          s ≠ o →
+            have Jstar := {t | (↑t).1 = s ∨ (↑t).2.1 = s ∨ (↑t).2.2 = s};
+            Jstar.card = (N - 2).choose 2 ∧
+              Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑Jstar) =
+                PlanarAngleRealizability.cycleSpaceW o
+'PlanarAngleRealizability.theorem1_part2_pivot_cycle_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.ker_edgeArgLin : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {χ : Fin N → Fin N → Fin N → ℝ},
+      PlanarAngleRealizability.IsAltSign χ →
+        (∀ (q : PlanarAngleRealizability.EdgeIdx N → ℝ),
+            q ∈ (PlanarAngleRealizability.edgeArgLin χ).ker ↔
+              ∃ c, ∀ (e : PlanarAngleRealizability.EdgeIdx N), q e = c) ∧
+          Module.finrank ℝ ↥(PlanarAngleRealizability.edgeArgLin χ).ker = 1
+'PlanarAngleRealizability.ker_edgeArgLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.range_edgeArgLin_eq_LinearHomSpace : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {χ : Fin N → Fin N → Fin N → ℝ},
+      PlanarAngleRealizability.IsAltSign χ →
+        ∀ (r : Fin N), (PlanarAngleRealizability.edgeArgLin χ).range = PlanarAngleRealizability.LinearHomSpace χ r
+'PlanarAngleRealizability.range_edgeArgLin_eq_LinearHomSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.finrank_LinearHomSpace : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {χ : Fin N → Fin N → Fin N → ℝ},
+      PlanarAngleRealizability.IsAltSign χ →
+        ∀ (r : Fin N), Module.finrank ℝ ↥(PlanarAngleRealizability.LinearHomSpace χ r) = N.choose 2 - 1
+'PlanarAngleRealizability.finrank_LinearHomSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hasDerivAt_ray_angle_shift : ∀ {u₀ v w : ℝ × ℝ},
+  PlanarAngleRealizability.normSq2 u₀ = 1 →
+    0 < PlanarAngleRealizability.dot2 u₀ v →
+      HasDerivAt
+        (fun t =>
+          Real.arctan
+            (PlanarAngleRealizability.det2 u₀ (v.1 + t * w.1, v.2 + t * w.2) /
+              PlanarAngleRealizability.dot2 u₀ (v.1 + t * w.1, v.2 + t * w.2)))
+        (PlanarAngleRealizability.det2 v w / PlanarAngleRealizability.normSq2 v) 0
+'PlanarAngleRealizability.hasDerivAt_ray_angle_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.coeff_eq_zero_of_rational_vanish : ∀ {N : ℕ} (i : Fin N) (p : Fin N → ℂ),
+  Function.Injective p →
+    ∀ (c : Fin N → ℝ) (δ : ℝ),
+      0 < δ →
+        (∀ (z : ℂ), ‖z - p i‖ < δ → ∑ j ∈ Finset.univ.erase i, ↑(c j) / (z - p j) = 0) → ∀ (j : Fin N), j ≠ i → c j = 0
+'PlanarAngleRealizability.coeff_eq_zero_of_rational_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (p_ref : Fin N → ℝ × ℝ),
+      PlanarAngleRealizability.NoThreeCollinear p_ref →
+        ∀ (r : Fin N),
+          have M := Fintype.card (PlanarAngleRealizability.AngleTriple N);
+          have L :=
+            M -
+              Module.finrank ℝ ↥(PlanarAngleRealizability.LinearHomSpace (PlanarAngleRealizability.chirotope p_ref) r);
+          M = N * (N - 1).choose 2 ∧
+            L = N * (N - 2).choose 2 + (N - 1).choose 2 ∧
+              L + N.choose 2 = M + 1 ∧
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      affineSpan ℝ
+                          {θ |
+                            ∃ p,
+                              PlanarAngleRealizability.Realizes p θ ∧
+                                PlanarAngleRealizability.chirotope p = PlanarAngleRealizability.chirotope p_ref ∧
+                                  ∀ (i : Fin N),
+                                    PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p i) (p_ref i)) <
+                                      ε} =
+                        affineSpan ℝ
+                          {θ |
+                            PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ}) ∧
+                  ∀ (θ : PlanarAngleRealizability.AngleData N),
+                    θ ∈
+                        affineSpan ℝ
+                          {θ' |
+                            PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ'} ↔
+                      PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ
+'PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_valid : PlanarAngleRealizability.IsValidAngleData
+  PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.witnessTablePi6_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_satisfiesT : PlanarAngleRealizability.SatisfiesT
+  PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.witnessTablePi6_satisfiesT' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.sin_pi_div_six_multiples : Real.sin (1 * (Real.pi / 6)) = 1 / 2 ∧
+  Real.sin (2 * (Real.pi / 6)) = √3 / 2 ∧ Real.sin (3 * (Real.pi / 6)) = 1 ∧ Real.sin (4 * (Real.pi / 6)) = √3 / 2
+'PlanarAngleRealizability.sin_pi_div_six_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_hub0_pass : PlanarAngleRealizability.sineRatioProd
+    PlanarAngleRealizability.witnessTablePi6 0 1 2 3 =
+  0
+'PlanarAngleRealizability.witnessTablePi6_hub0_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_hub1_pass : PlanarAngleRealizability.sineRatioProd
+    PlanarAngleRealizability.witnessTablePi6 1 0 2 3 =
+  0
+'PlanarAngleRealizability.witnessTablePi6_hub1_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_hub2_fail : PlanarAngleRealizability.sineRatioProd
+    PlanarAngleRealizability.witnessTablePi6 2 0 1 3 ≠
+  0
+'PlanarAngleRealizability.witnessTablePi6_hub2_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_hub3_fail : PlanarAngleRealizability.sineRatioProd
+    PlanarAngleRealizability.witnessTablePi6 3 0 1 2 ≠
+  0
+'PlanarAngleRealizability.witnessTablePi6_hub3_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_not_realizable : ¬PlanarAngleRealizability.IsRealizable
+    PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.witnessTablePi6_not_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.twinConfig1_noThreeCollinear : PlanarAngleRealizability.NoThreeCollinear
+  PlanarAngleRealizability.twinConfig1
+'PlanarAngleRealizability.twinConfig1_noThreeCollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.twinConfig2_noThreeCollinear : PlanarAngleRealizability.NoThreeCollinear
+  PlanarAngleRealizability.twinConfig2
+'PlanarAngleRealizability.twinConfig2_noThreeCollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.twinConfigs_sameCircularOrders : PlanarAngleRealizability.SameCircularOrders
+  PlanarAngleRealizability.twinConfig1 PlanarAngleRealizability.twinConfig2
+'PlanarAngleRealizability.twinConfigs_sameCircularOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.offDiagAngle4_eq : ∀ (θ : PlanarAngleRealizability.AngleData 4),
+  PlanarAngleRealizability.offDiagAngle4 θ 0 1 = PlanarAngleRealizability.angleAt θ 0 2 3 ∧
+    PlanarAngleRealizability.offDiagAngle4 θ 0 2 = PlanarAngleRealizability.angleAt θ 0 1 3 ∧
+      PlanarAngleRealizability.offDiagAngle4 θ 0 3 = PlanarAngleRealizability.angleAt θ 0 1 2 ∧
+        PlanarAngleRealizability.offDiagAngle4 θ 1 0 = PlanarAngleRealizability.angleAt θ 1 2 3 ∧
+          PlanarAngleRealizability.offDiagAngle4 θ 1 2 = PlanarAngleRealizability.angleAt θ 1 0 3 ∧
+            PlanarAngleRealizability.offDiagAngle4 θ 1 3 = PlanarAngleRealizability.angleAt θ 1 0 2 ∧
+              PlanarAngleRealizability.offDiagAngle4 θ 2 0 = PlanarAngleRealizability.angleAt θ 2 1 3 ∧
+                PlanarAngleRealizability.offDiagAngle4 θ 2 1 = PlanarAngleRealizability.angleAt θ 2 0 3 ∧
+                  PlanarAngleRealizability.offDiagAngle4 θ 2 3 = PlanarAngleRealizability.angleAt θ 2 0 1 ∧
+                    PlanarAngleRealizability.offDiagAngle4 θ 3 0 = PlanarAngleRealizability.angleAt θ 3 1 2 ∧
+                      PlanarAngleRealizability.offDiagAngle4 θ 3 1 = PlanarAngleRealizability.angleAt θ 3 0 2 ∧
+                        PlanarAngleRealizability.offDiagAngle4 θ 3 2 = PlanarAngleRealizability.angleAt θ 3 0 1
+'PlanarAngleRealizability.offDiagAngle4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity : PlanarAngleRealizability.NoThreeCollinear
+    PlanarAngleRealizability.twinConfig1 ∧
+  PlanarAngleRealizability.NoThreeCollinear PlanarAngleRealizability.twinConfig2 ∧
+    PlanarAngleRealizability.SameCircularOrders PlanarAngleRealizability.twinConfig1
+        PlanarAngleRealizability.twinConfig2 ∧
+      PlanarAngleRealizability.SatisfiesBranchCode4 ![3, 3, 3, 3]
+          (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig1) ∧
+        PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 2, 2, 2]
+            (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig2) ∧
+          ¬PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1)
+                (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig2) ∧
+            (∀ (r : Fin 4) (θ : PlanarAngleRealizability.AngleData 4),
+                θ ∈
+                    affineSpan ℝ
+                      ({θ' |
+                          PlanarAngleRealizability.SatisfiesLinear
+                            (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1) r θ'} ∪
+                        {θ' |
+                          PlanarAngleRealizability.SatisfiesLinear
+                            (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig2) r θ'}) ↔
+                  PlanarAngleRealizability.SatisfiesT θ) ∧
+              PlanarAngleRealizability.IsValidAngleData PlanarAngleRealizability.witnessTablePi6 ∧
+                PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTablePi6 ∧
+                  PlanarAngleRealizability.sineRatioProd PlanarAngleRealizability.witnessTablePi6 0 1 2 3 = 0 ∧
+                    ¬PlanarAngleRealizability.IsRealizable PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.ker_lengthDiffMap : ∀ {N : ℕ},
+  3 ≤ N →
+    (∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ),
+        x ∈ (PlanarAngleRealizability.lengthDiffMap N).ker ↔ ∃ c, ∀ (e : PlanarAngleRealizability.EdgeIdx N), x e = c) ∧
+      Module.finrank ℝ ↥(PlanarAngleRealizability.lengthDiffMap N).ker = 1
+'PlanarAngleRealizability.ker_lengthDiffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.sortedTri_iff : ∀ {N : ℕ} {a b c : Fin N} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+  (t : PlanarAngleRealizability.TriIdx N),
+  (a = (↑t).1 ∨ a = (↑t).2.1 ∨ a = (↑t).2.2) ∧
+      (b = (↑t).1 ∨ b = (↑t).2.1 ∨ b = (↑t).2.2) ∧ (c = (↑t).1 ∨ c = (↑t).2.1 ∨ c = (↑t).2.2) ↔
+    t = PlanarAngleRealizability.sortedTri a b c hab hac hbc
+'PlanarAngleRealizability.sortedTri_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_yCoeff_logSineDiffVec : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N)
+  {a b c : Fin N},
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        ∑ coord, PlanarAngleRealizability.yCoeff a b c coord * PlanarAngleRealizability.logSineDiffVec θ coord =
+          PlanarAngleRealizability.sineLogY θ a b c
+'PlanarAngleRealizability.inner_yCoeff_logSineDiffVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_yCoeff_lengthDiffMap : ∀ {N : ℕ} (x : PlanarAngleRealizability.EdgeIdx N → ℝ)
+  {a b c : Fin N} (hab : a ≠ b) (hac : a ≠ c),
+  b ≠ c →
+    have xval := fun u v huv => if h : u < v then x ⟨(u, v), h⟩ else x ⟨(v, u), ⋯⟩;
+    ∑ coord, PlanarAngleRealizability.yCoeff a b c coord * (PlanarAngleRealizability.lengthDiffMap N) x coord =
+      xval a c hac - xval a b hab
+'PlanarAngleRealizability.inner_yCoeff_lengthDiffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hubTuple_distinct : ∀ {N : ℕ} (h : PlanarAngleRealizability.HubSpec N),
+  have t := PlanarAngleRealizability.hubTuple h;
+  t.1 ≠ t.2.1 ∧
+    t.1 ≠ t.2.2.1 ∧
+      t.1 ≠ t.2.2.2 ∧ t.2.1 ≠ t.2.2.1 ∧ t.2.1 ≠ t.2.2.2 ∧ t.2.2.1 ≠ t.2.2.2 ∧ t.2.1 < t.2.2.1 ∧ t.2.2.1 < t.2.2.2
+'PlanarAngleRealizability.hubTuple_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_hubRow_logSineDiffVec : ∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N)
+  (h : PlanarAngleRealizability.HubSpec N),
+  ∑ coord, PlanarAngleRealizability.hubRow h coord * PlanarAngleRealizability.logSineDiffVec θ coord =
+    have t := PlanarAngleRealizability.hubTuple h;
+    PlanarAngleRealizability.sineLogF θ t.1 t.2.1 t.2.2.1 t.2.2.2
+'PlanarAngleRealizability.inner_hubRow_logSineDiffVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_hubRow_lengthDiffMap : ∀ {N : ℕ} (h : PlanarAngleRealizability.HubSpec N)
+  (x : PlanarAngleRealizability.EdgeIdx N → ℝ),
+  ∑ coord, PlanarAngleRealizability.hubRow h coord * (PlanarAngleRealizability.lengthDiffMap N) x coord = 0
+'PlanarAngleRealizability.inner_hubRow_lengthDiffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.choose_R_identity : ∀ {N : ℕ},
+  3 ≤ N → 2 * N.choose 3 + 1 - N.choose 2 = (N - 2).choose 2 + 2 * (N - 1).choose 3
+'PlanarAngleRealizability.choose_R_identity' depends on axioms: [propext, Quot.sound]
+@PlanarAngleRealizability.hubTuple_mkHubSpec : ∀ {N : ℕ} {a b c d' : Fin N} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d')
+  (hbc : b ≠ c) (hbd : b ≠ d') (hcd : c ≠ d'),
+  have t := PlanarAngleRealizability.hubTuple (PlanarAngleRealizability.mkHubSpec a b c d' hab hac had hbc hbd hcd);
+  t.1 = a ∧ {t.2.1, t.2.2.1, t.2.2.2} = {b, c, d'}
+'PlanarAngleRealizability.hubTuple_mkHubSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.explicitBasisHubs_spec : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (o s : Fin N),
+      s ≠ o →
+        have R := 2 * N.choose 3 + 1 - N.choose 2;
+        have Bset := PlanarAngleRealizability.explicitBasisHubs o s;
+        Bset.card = R ∧
+          (LinearIndependent ℝ fun h => PlanarAngleRealizability.hubRow ↑h) ∧
+            Submodule.span ℝ (PlanarAngleRealizability.hubRow '' ↑Bset) =
+                Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ∧
+              (∀ (v : PlanarAngleRealizability.TriCoord N → ℝ),
+                  v ∈ Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ↔
+                    ∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ),
+                      ∑ c, v c * (PlanarAngleRealizability.lengthDiffMap N) x c = 0) ∧
+                Module.finrank ℝ ↥(Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow)) = R
+'PlanarAngleRealizability.explicitBasisHubs_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.mem_range_lengthDiffMap_iff : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (d : PlanarAngleRealizability.TriCoord N → ℝ),
+      (∃ x, (PlanarAngleRealizability.lengthDiffMap N) x = d) ↔
+        ∀ (h : PlanarAngleRealizability.HubSpec N), ∑ c, PlanarAngleRealizability.hubRow h c * d c = 0
+'PlanarAngleRealizability.mem_range_lengthDiffMap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.singleFan_realizable_iff : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (o : Fin N) {θ : PlanarAngleRealizability.AngleData N},
+      PlanarAngleRealizability.SingleFanAssumptions o θ →
+        (PlanarAngleRealizability.IsRealizable θ ↔
+          ∃ x, (PlanarAngleRealizability.lengthDiffMap N) x = PlanarAngleRealizability.logSineDiffVec θ)
+'PlanarAngleRealizability.singleFan_realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.fixedFanTable_properties : ∀ {N : ℕ} (o : Fin N) {θ₀ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ₀ →
+    PlanarAngleRealizability.HasFan θ₀ o →
+      ∀ {u : PlanarAngleRealizability.FixedFanCoord o → ℝ},
+        u ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀ →
+          PlanarAngleRealizability.SingleFanAssumptions o (PlanarAngleRealizability.fixedFanTable o θ₀ u) ∧
+            (∀ (e : PlanarAngleRealizability.WEdge o),
+                PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) (↑e).1 o (↑e).2 =
+                  u (Sum.inl e)) ∧
+              (∀ (e : PlanarAngleRealizability.WEdge o),
+                  PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) (↑e).2 o (↑e).1 =
+                    Real.pi - PlanarAngleRealizability.angleAt θ₀ o (↑e).1 (↑e).2 - u (Sum.inl e)) ∧
+                (∀ (e : PlanarAngleRealizability.WEdge o),
+                    PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) o (↑e).1 (↑e).2 =
+                      PlanarAngleRealizability.angleAt θ₀ o (↑e).1 (↑e).2) ∧
+                  (∀ (t : PlanarAngleRealizability.WTri o),
+                      PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) (↑t).1 (↑t).2.1
+                          (↑t).2.2 =
+                        u (Sum.inr (t, 0))) ∧
+                    (∀ (t : PlanarAngleRealizability.WTri o),
+                        PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) (↑t).2.1 (↑t).1
+                            (↑t).2.2 =
+                          u (Sum.inr (t, 1))) ∧
+                      ∀ (t : PlanarAngleRealizability.WTri o),
+                        PlanarAngleRealizability.angleAt (PlanarAngleRealizability.fixedFanTable o θ₀ u) (↑t).2.2 (↑t).1
+                            (↑t).2.1 =
+                          Real.pi - u (Sum.inr (t, 0)) - u (Sum.inr (t, 1))
+'PlanarAngleRealizability.fixedFanTable_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.toFixedFanCoord_spec : ∀ {N : ℕ} (o : Fin N) {θ₀ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ₀ →
+    PlanarAngleRealizability.SatisfiesT θ₀ →
+      PlanarAngleRealizability.toFixedFanCoord o θ₀ ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀ ∧
+        PlanarAngleRealizability.fixedFanTable o θ₀ (PlanarAngleRealizability.toFixedFanCoord o θ₀) = θ₀
+'PlanarAngleRealizability.toFixedFanCoord_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.isOpen_fixedFanOpenDomain : ∀ {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N),
+  IsOpen (PlanarAngleRealizability.FixedFanOpenDomain o θ₀)
+'PlanarAngleRealizability.isOpen_fixedFanOpenDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.fixedFan_smooth_chart : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ (o : Fin N) (p₀ : Fin N → ℝ × ℝ),
+      PlanarAngleRealizability.NoThreeCollinear p₀ →
+        ∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),
+          have R := 2 * N.choose 3 + 1 - N.choose 2;
+          have θ₀ := PlanarAngleRealizability.realizedTable p₀;
+          have u₀ := PlanarAngleRealizability.toFixedFanCoord o θ₀;
+          ∃ U V Φ Ψ S_pass S_real,
+            IsOpen U ∧
+              IsOpen V ∧
+                u₀ ∈ U ∧
+                  U = PlanarAngleRealizability.FixedFanOpenDomain o θ₀ ∧
+                    Set.MapsTo Φ U V ∧
+                      Set.MapsTo Ψ V U ∧
+                        (∀ u ∈ U, Ψ (Φ u) = u) ∧
+                          (∀ v ∈ V, Φ (Ψ v) = v) ∧
+                            ContDiffOn ℝ ⊤ Φ U ∧
+                              ContDiffOn ℝ ⊤ Ψ V ∧
+                                S_real ≤ S_pass ∧
+                                  Module.finrank ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ) = N - 2 + R ∧
+                                    Module.finrank ℝ ↥S_pass + PlanarAngleRealizability.testRank Q = N - 2 + R ∧
+                                      Module.finrank ℝ ↥S_real = N - 2 ∧
+                                        (∀ u ∈ U,
+                                            (∀ h ∈ Q,
+                                                PlanarAngleRealizability.PassesHubSpec
+                                                  (PlanarAngleRealizability.fixedFanTable o θ₀ u) h) ↔
+                                              Φ u ∈ S_pass) ∧
+                                          (∀ u ∈ U,
+                                              PlanarAngleRealizability.IsRealizable
+                                                  (PlanarAngleRealizability.fixedFanTable o θ₀ u) ↔
+                                                Φ u ∈ S_real) ∧
+                                            (PlanarAngleRealizability.testRank Q < R →
+                                              ∀ (ε : ℝ),
+                                                0 < ε →
+                                                  ∃ u ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀,
+                                                    have θ := PlanarAngleRealizability.fixedFanTable o θ₀ u;
+                                                    PlanarAngleRealizability.SingleFanAssumptions o θ ∧
+                                                      (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) ∧
+                                                        (∀ (idx : PlanarAngleRealizability.AngleTriple N),
+                                                            |θ idx - θ₀ idx| < ε) ∧
+                                                          ∀ (d : ℕ), ¬PlanarAngleRealizability.RealizableInDim d θ)
+'PlanarAngleRealizability.fixedFan_smooth_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness : ∀ {N : ℕ},
+  3 ≤ N →
+    have R := 2 * N.choose 3 + 1 - N.choose 2;
+    (∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ),
+        x ∈ (PlanarAngleRealizability.lengthDiffMap N).ker ↔ ∃ c, ∀ (e : PlanarAngleRealizability.EdgeIdx N), x e = c) ∧
+      Module.finrank ℝ ↥(PlanarAngleRealizability.lengthDiffMap N).ker = 1 ∧
+        R = (N - 2).choose 2 + 2 * (N - 1).choose 3 ∧
+          (∀ (o s : Fin N),
+              s ≠ o →
+                have Bset := PlanarAngleRealizability.explicitBasisHubs o s;
+                Bset.card = R ∧
+                  (LinearIndependent ℝ fun h => PlanarAngleRealizability.hubRow ↑h) ∧
+                    Submodule.span ℝ (PlanarAngleRealizability.hubRow '' ↑Bset) =
+                        Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ∧
+                      (∀ (v : PlanarAngleRealizability.TriCoord N → ℝ),
+                          v ∈ Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ↔
+                            ∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ),
+                              ∑ c, v c * (PlanarAngleRealizability.lengthDiffMap N) x c = 0) ∧
+                        Module.finrank ℝ ↥(Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow)) = R) ∧
+            (∀ (o : Fin N) (θ : PlanarAngleRealizability.AngleData N),
+                PlanarAngleRealizability.SingleFanAssumptions o θ →
+                  (PlanarAngleRealizability.IsRealizable θ ↔
+                    ∃ x, (PlanarAngleRealizability.lengthDiffMap N) x = PlanarAngleRealizability.logSineDiffVec θ)) ∧
+              (∀ (o : Fin N) (Q : Finset (PlanarAngleRealizability.HubSpec N)),
+                  (∀ (θ : PlanarAngleRealizability.AngleData N),
+                      PlanarAngleRealizability.SingleFanAssumptions o θ →
+                        (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) →
+                          PlanarAngleRealizability.IsRealizable θ) ↔
+                    PlanarAngleRealizability.testRank Q = R) ∧
+                ∀ (o : Fin N) (p₀ : Fin N → ℝ × ℝ),
+                  PlanarAngleRealizability.NoThreeCollinear p₀ →
+                    have θ₀ := PlanarAngleRealizability.realizedTable p₀;
+                    have u₀ := PlanarAngleRealizability.toFixedFanCoord o θ₀;
+                    ∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),
+                      ∃ U V Φ Ψ S_pass S_real,
+                        IsOpen U ∧
+                          IsOpen V ∧
+                            u₀ ∈ U ∧
+                              U = PlanarAngleRealizability.FixedFanOpenDomain o θ₀ ∧
+                                Set.MapsTo Φ U V ∧
+                                  Set.MapsTo Ψ V U ∧
+                                    (∀ u ∈ U, Ψ (Φ u) = u) ∧
+                                      (∀ v ∈ V, Φ (Ψ v) = v) ∧
+                                        ContDiffOn ℝ ⊤ Φ U ∧
+                                          ContDiffOn ℝ ⊤ Ψ V ∧
+                                            S_real ≤ S_pass ∧
+                                              Module.finrank ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ) =
+                                                  N - 2 + R ∧
+                                                Module.finrank ℝ ↥S_pass + PlanarAngleRealizability.testRank Q =
+                                                    N - 2 + R ∧
+                                                  Module.finrank ℝ ↥S_real = N - 2 ∧
+                                                    (∀ u ∈ U,
+                                                        (∀ h ∈ Q,
+                                                            PlanarAngleRealizability.PassesHubSpec
+                                                              (PlanarAngleRealizability.fixedFanTable o θ₀ u) h) ↔
+                                                          Φ u ∈ S_pass) ∧
+                                                      (∀ u ∈ U,
+                                                          PlanarAngleRealizability.IsRealizable
+                                                              (PlanarAngleRealizability.fixedFanTable o θ₀ u) ↔
+                                                            Φ u ∈ S_real) ∧
+                                                        (PlanarAngleRealizability.testRank Q < R →
+                                                          ∀ (ε : ℝ),
+                                                            0 < ε →
+                                                              ∃ u ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀,
+                                                                have θ := PlanarAngleRealizability.fixedFanTable o θ₀ u;
+                                                                PlanarAngleRealizability.SingleFanAssumptions o θ ∧
+                                                                  (∀ h ∈ Q,
+                                                                      PlanarAngleRealizability.PassesHubSpec θ h) ∧
+                                                                    (∀ (idx : PlanarAngleRealizability.AngleTriple N),
+                                                                        |θ idx - θ₀ idx| < ε) ∧
+                                                                      ∀ (d : ℕ),
+                                                                        ¬PlanarAngleRealizability.RealizableInDim d θ)
+'PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PlanarAngleRealizability.rado_linear_selection : ∀ (n : ℕ) {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  [FiniteDimensional ℝ V] (L : Fin n → Finset V),
+  (∀ (I : Finset (Fin n)), I.card ≤ Module.finrank ℝ ↥(Submodule.span ℝ (⋃ i ∈ I, ↑(L i)))) →
+    ∃ f, (∀ (i : Fin n), f i ∈ L i) ∧ LinearIndependent ℝ f
+'PlanarAngleRealizability.rado_linear_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.permHub_fst : ∀ {N : ℕ} (σ : Equiv.Perm (Fin N)) (h : PlanarAngleRealizability.HubSpec N),
+  (PlanarAngleRealizability.permHub σ h).1 = PlanarAngleRealizability.permQuad σ h.1
+'PlanarAngleRealizability.permHub_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.inner_yCoeff_permTriAct : ∀ {N : ℕ} (σ : Equiv.Perm (Fin N))
+  (d : PlanarAngleRealizability.TriCoord N → ℝ) {a b c : Fin N},
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        ∑ coord, PlanarAngleRealizability.yCoeff a b c coord * (PlanarAngleRealizability.permTriAct σ) d coord =
+          ∑ coord, PlanarAngleRealizability.yCoeff (σ a) (σ b) (σ c) coord * d coord
+'PlanarAngleRealizability.inner_yCoeff_permTriAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.permTriAct_trans_hubRow : ∀ {N : ℕ} (σ : Equiv.Perm (Fin N))
+  (h : PlanarAngleRealizability.HubSpec N),
+  ∃ sgn,
+    (sgn = 1 ∨ sgn = -1) ∧
+      ∀ (d : PlanarAngleRealizability.TriCoord N → ℝ),
+        ∑ coord, PlanarAngleRealizability.hubRow h coord * (PlanarAngleRealizability.permTriAct σ) d coord =
+          sgn * ∑ coord, PlanarAngleRealizability.hubRow (PlanarAngleRealizability.permHub σ h) coord * d coord
+'PlanarAngleRealizability.permTriAct_trans_hubRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.dim_span_quads_ge : ∀ {N : ℕ},
+  4 ≤ N →
+    ∀ (J : Finset (PlanarAngleRealizability.QuadIdx N)),
+      have R := 2 * N.choose 3 + 1 - N.choose 2;
+      have D_J := Submodule.span ℝ {v | ∃ q ∈ J, ∃ i, v = PlanarAngleRealizability.hubRow (q, i)};
+      R * J.card ≤ N.choose 4 * Module.finrank ℝ ↥D_J
+'PlanarAngleRealizability.dim_span_quads_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hubRow_four_sum_zero : ∀ {N : ℕ} (q : PlanarAngleRealizability.QuadIdx N),
+  PlanarAngleRealizability.hubRow (q, 0) - PlanarAngleRealizability.hubRow (q, 1) +
+        PlanarAngleRealizability.hubRow (q, 2) -
+      PlanarAngleRealizability.hubRow (q, 3) =
+    0
+'PlanarAngleRealizability.hubRow_four_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.theorem3_uniform_hub_budgets : ∀ {N : ℕ},
+  4 ≤ N →
+    have R := 2 * N.choose 3 + 1 - N.choose 2;
+    (∀ (k : ℕ),
+        1 ≤ k →
+          k ≤ 4 →
+            (∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),
+                (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card ≤ k) →
+                  PlanarAngleRealizability.testRank Q ≤ min R (k * N.choose 4)) ∧
+              ∃ Q,
+                (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card ≤ k) ∧
+                  PlanarAngleRealizability.testRank Q = min R (k * N.choose 4)) ∧
+      (N = 4 ∨ N = 5 → 2 * N.choose 4 < R ∧ R ≤ 3 * N.choose 4) ∧
+        (6 ≤ N ∧ N ≤ 9 → 1 * N.choose 4 < R ∧ R ≤ 2 * N.choose 4) ∧
+          (10 ≤ N → R ≤ 1 * N.choose 4) ∧
+            (∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),
+                (∀ (q : PlanarAngleRealizability.QuadIdx N), 3 ≤ {h ∈ Q | h.1 = q}.card) →
+                  PlanarAngleRealizability.testRank Q = R) ∧
+              ∃ Q,
+                (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card = 2) ∧
+                  PlanarAngleRealizability.testRank Q < R
+'PlanarAngleRealizability.theorem3_uniform_hub_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.quadIdx4_eq : ∀ (q : PlanarAngleRealizability.QuadIdx 4), q = PlanarAngleRealizability.quad0123
+'PlanarAngleRealizability.quadIdx4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chiSign4_pm_one : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ∀ (i : Fin 4), PlanarAngleRealizability.chiSign4 p i = 1 ∨ PlanarAngleRealizability.chiSign4 p i = -1
+'PlanarAngleRealizability.chiSign4_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.det4_alternating_sum : ∀ (p : Fin 4 → ℝ × ℝ),
+  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p 2) (p 1))
+            (PlanarAngleRealizability.sub2 (p 3) (p 1)) -
+          PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p 2) (p 0))
+            (PlanarAngleRealizability.sub2 (p 3) (p 0)) +
+        PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p 1) (p 0))
+          (PlanarAngleRealizability.sub2 (p 3) (p 0)) -
+      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p 1) (p 0))
+        (PlanarAngleRealizability.sub2 (p 2) (p 0)) =
+    0
+'PlanarAngleRealizability.det4_alternating_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chiSign4_not_all_eq : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ¬(PlanarAngleRealizability.chiSign4 p 0 = PlanarAngleRealizability.chiSign4 p 1 ∧
+        PlanarAngleRealizability.chiSign4 p 1 = PlanarAngleRealizability.chiSign4 p 2 ∧
+          PlanarAngleRealizability.chiSign4 p 2 = PlanarAngleRealizability.chiSign4 p 3)
+'PlanarAngleRealizability.chiSign4_not_all_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_in_chiSign4 : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    (PlanarAngleRealizability.chirotope p 0 1 2 = -PlanarAngleRealizability.chiSign4 p 3 ∧
+        PlanarAngleRealizability.chirotope p 0 2 3 = -PlanarAngleRealizability.chiSign4 p 1 ∧
+          PlanarAngleRealizability.chirotope p 0 3 1 = -PlanarAngleRealizability.chiSign4 p 2) ∧
+      (PlanarAngleRealizability.chirotope p 1 0 2 = PlanarAngleRealizability.chiSign4 p 3 ∧
+          PlanarAngleRealizability.chirotope p 1 2 3 = PlanarAngleRealizability.chiSign4 p 0 ∧
+            PlanarAngleRealizability.chirotope p 1 3 0 = PlanarAngleRealizability.chiSign4 p 2) ∧
+        (PlanarAngleRealizability.chirotope p 2 0 1 = -PlanarAngleRealizability.chiSign4 p 3 ∧
+            PlanarAngleRealizability.chirotope p 2 1 3 = -PlanarAngleRealizability.chiSign4 p 0 ∧
+              PlanarAngleRealizability.chirotope p 2 3 0 = -PlanarAngleRealizability.chiSign4 p 1) ∧
+          PlanarAngleRealizability.chirotope p 3 0 1 = PlanarAngleRealizability.chiSign4 p 2 ∧
+            PlanarAngleRealizability.chirotope p 3 1 2 = PlanarAngleRealizability.chiSign4 p 0 ∧
+              PlanarAngleRealizability.chirotope p 3 2 0 = PlanarAngleRealizability.chiSign4 p 1
+'PlanarAngleRealizability.chirotope_in_chiSign4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.branchCodeOf4_mem_ref : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.branchCodeOf4 p ∈ PlanarAngleRealizability.ReferenceCodes4
+'PlanarAngleRealizability.branchCodeOf4_mem_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.satisfiesS_iff_branchCodeOf4 : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ∀ (θ : PlanarAngleRealizability.AngleData 4),
+      PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability.chirotope p) θ ↔
+        PlanarAngleRealizability.SatisfiesBranchCode4 (PlanarAngleRealizability.branchCodeOf4 p) θ
+'PlanarAngleRealizability.satisfiesS_iff_branchCodeOf4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.three_ray_fan_iff : ∀ {a b c : ℝ},
+  0 < a →
+    a < Real.pi →
+      0 < b →
+        b < Real.pi →
+          0 < c →
+            c < Real.pi →
+              ((∃ u1 u2 u3,
+                  PlanarAngleRealizability.normSq2 u1 = 1 ∧
+                    PlanarAngleRealizability.normSq2 u2 = 1 ∧
+                      PlanarAngleRealizability.normSq2 u3 = 1 ∧
+                        PlanarAngleRealizability.dot2 u1 u2 = Real.cos c ∧
+                          PlanarAngleRealizability.dot2 u2 u3 = Real.cos a ∧
+                            PlanarAngleRealizability.dot2 u1 u3 = Real.cos b) ↔
+                a + b + c = 2 * Real.pi ∨ a + b = c ∨ a + c = b ∨ b + c = a)
+'PlanarAngleRealizability.three_ray_fan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hasFan_four_iff_exists_code_row : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ (i : Fin 4),
+      PlanarAngleRealizability.HasFan θ i ↔
+        ∃ ci,
+          ∑ j, PlanarAngleRealizability.offDiagAngle4 θ i j =
+            if ci = i then 2 * Real.pi else 2 * PlanarAngleRealizability.offDiagAngle4 θ i ci
+'PlanarAngleRealizability.hasFan_four_iff_exists_code_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.hasFan_of_branchCode4 : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {c : PlanarAngleRealizability.BranchCode4},
+      PlanarAngleRealizability.SatisfiesBranchCode4 c θ → ∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i
+'PlanarAngleRealizability.hasFan_of_branchCode4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.exists_branchCode4_of_allFans : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) → ∃ c, PlanarAngleRealizability.SatisfiesBranchCode4 c θ
+'PlanarAngleRealizability.exists_branchCode4_of_allFans' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.offDiagAngle4_eq_angleAt : ∀ (θ : PlanarAngleRealizability.AngleData 4) {i j k l : Fin 4},
+  i ≠ j →
+    i ≠ k →
+      i ≠ l →
+        j ≠ k → j ≠ l → k ≠ l → PlanarAngleRealizability.offDiagAngle4 θ i j = PlanarAngleRealizability.angleAt θ i k l
+'PlanarAngleRealizability.offDiagAngle4_eq_angleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.offDiagAngle4_bounds : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {i j : Fin 4},
+      i ≠ j → 0 < PlanarAngleRealizability.offDiagAngle4 θ i j ∧ PlanarAngleRealizability.offDiagAngle4 θ i j < Real.pi
+'PlanarAngleRealizability.offDiagAngle4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.colSum_offDiagAngle4_eq_pi : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.SatisfiesT θ → ∀ (j : Fin 4), ∑ i, PlanarAngleRealizability.offDiagAngle4 θ i j = Real.pi
+'PlanarAngleRealizability.colSum_offDiagAngle4_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.branchCode4_unique : ∀ {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {c₁ c₂ : PlanarAngleRealizability.BranchCode4},
+      PlanarAngleRealizability.SatisfiesBranchCode4 c₁ θ → PlanarAngleRealizability.SatisfiesBranchCode4 c₂ θ → c₁ = c₂
+'PlanarAngleRealizability.branchCode4_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.angleAt_permAngleData4 : ∀ (σ : Equiv.Perm (Fin 4)) (θ : PlanarAngleRealizability.AngleData 4)
+  (i j k : Fin 4),
+  PlanarAngleRealizability.angleAt (PlanarAngleRealizability.permAngleData4 σ θ) i j k =
+    PlanarAngleRealizability.angleAt θ (σ i) (σ j) (σ k)
+'PlanarAngleRealizability.angleAt_permAngleData4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.permAngleData4_symm_cancel : ∀ (σ : Equiv.Perm (Fin 4))
+  (θ : PlanarAngleRealizability.AngleData 4),
+  PlanarAngleRealizability.permAngleData4 (Equiv.symm σ) (PlanarAngleRealizability.permAngleData4 σ θ) = θ
+'PlanarAngleRealizability.permAngleData4_symm_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.permAngleData4_valid : ∀ (σ : Equiv.Perm (Fin 4)) {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    PlanarAngleRealizability.IsValidAngleData (PlanarAngleRealizability.permAngleData4 σ θ)
+'PlanarAngleRealizability.permAngleData4_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.permAngleData4_satisfiesT : ∀ (σ : Equiv.Perm (Fin 4))
+  {θ : PlanarAngleRealizability.AngleData 4},
+  PlanarAngleRealizability.SatisfiesT θ →
+    PlanarAngleRealizability.SatisfiesT (PlanarAngleRealizability.permAngleData4 σ θ)
+'PlanarAngleRealizability.permAngleData4_satisfiesT' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.permAngleData4_hasFan : ∀ (σ : Equiv.Perm (Fin 4)) {θ : PlanarAngleRealizability.AngleData 4}
+  (i : Fin 4),
+  PlanarAngleRealizability.HasFan θ (σ i) →
+    PlanarAngleRealizability.HasFan (PlanarAngleRealizability.permAngleData4 σ θ) i
+'PlanarAngleRealizability.permAngleData4_hasFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.permAngleData4_realizable_iff : ∀ (σ : Equiv.Perm (Fin 4))
+  (θ : PlanarAngleRealizability.AngleData 4),
+  PlanarAngleRealizability.IsRealizable (PlanarAngleRealizability.permAngleData4 σ θ) ↔
+    PlanarAngleRealizability.IsRealizable θ
+'PlanarAngleRealizability.permAngleData4_realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.offDiagAngle4_permAngleData4 : ∀ (σ : Equiv.Perm (Fin 4))
+  (θ : PlanarAngleRealizability.AngleData 4) (i j : Fin 4),
+  PlanarAngleRealizability.offDiagAngle4 (PlanarAngleRealizability.permAngleData4 σ θ) i j =
+    PlanarAngleRealizability.offDiagAngle4 θ (σ i) (σ j)
+'PlanarAngleRealizability.offDiagAngle4_permAngleData4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.satisfiesBranchCode4_permAngleData4 : ∀ (σ : Equiv.Perm (Fin 4))
+  (θ : PlanarAngleRealizability.AngleData 4) (c c₀ : PlanarAngleRealizability.BranchCode4),
+  (∀ (i : Fin 4), c i = (Equiv.symm σ) (c₀ (σ i))) →
+    (PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.permAngleData4 σ θ) ↔
+      PlanarAngleRealizability.SatisfiesBranchCode4 c₀ θ)
+'PlanarAngleRealizability.satisfiesBranchCode4_permAngleData4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.sineLogF_eq_zero_of_perm3 : ∀ {θ : PlanarAngleRealizability.AngleData 4}
+  {v x₁ x₂ x₃ y₁ y₂ y₃ : Fin 4},
+  x₁ ≠ v →
+    x₂ ≠ v →
+      x₃ ≠ v →
+        x₁ ≠ x₂ →
+          x₁ ≠ x₃ →
+            x₂ ≠ x₃ →
+              y₁ ≠ v →
+                y₂ ≠ v →
+                  y₃ ≠ v →
+                    y₁ ≠ y₂ →
+                      y₁ ≠ y₃ →
+                        y₂ ≠ y₃ →
+                          (PlanarAngleRealizability.sineLogF θ v x₁ x₂ x₃ = 0 ↔
+                            PlanarAngleRealizability.sineLogF θ v y₁ y₂ y₃ = 0)
+'PlanarAngleRealizability.sineLogF_eq_zero_of_perm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.passesHubSpec_permAngleData4 : ∀ (σ : Equiv.Perm (Fin 4))
+  (θ : PlanarAngleRealizability.AngleData 4) (h : Fin 4),
+  PlanarAngleRealizability.PassesHubSpec (PlanarAngleRealizability.permAngleData4 σ θ)
+      (PlanarAngleRealizability.quad0123, h) ↔
+    PlanarAngleRealizability.PassesHubSpec θ (PlanarAngleRealizability.quad0123, σ h)
+'PlanarAngleRealizability.passesHubSpec_permAngleData4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.permTo01_spec : ∀ {h₁ h₂ : Fin 4},
+  h₁ ≠ h₂ → (PlanarAngleRealizability.permTo01 h₁ h₂) h₁ = 0 ∧ (PlanarAngleRealizability.permTo01 h₁ h₂) h₂ = 1
+'PlanarAngleRealizability.permTo01_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_branchCode : PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 0, 3, 1]
+  PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.witnessTablePi6_branchCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_allFans : ∀ (i : Fin 4),
+  PlanarAngleRealizability.HasFan PlanarAngleRealizability.witnessTablePi6 i
+'PlanarAngleRealizability.witnessTablePi6_allFans' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_hubs : ∀ (q : PlanarAngleRealizability.QuadIdx 4),
+  PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 0) ∧
+    PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 1) ∧
+      ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 2) ∧
+        ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 3)
+'PlanarAngleRealizability.witnessTablePi6_hubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTablePi6_fails_all_ref : ∀ (p_ref : Fin 4 → ℝ × ℝ),
+  PlanarAngleRealizability.NoThreeCollinear p_ref →
+    ∀ (r : Fin 4),
+      ¬PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r
+          PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.witnessTablePi6_fails_all_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.witnessTable2311_feasible : PlanarAngleRealizability.IsValidAngleData
+    PlanarAngleRealizability.witnessTable2311 ∧
+  PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTable2311 ∧
+    PlanarAngleRealizability.SatisfiesBranchCode4 ![1, 2, 0, 0] PlanarAngleRealizability.witnessTable2311
+'PlanarAngleRealizability.witnessTable2311_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.squareConfig_noThreeCollinear : PlanarAngleRealizability.NoThreeCollinear
+  PlanarAngleRealizability.squareConfig
+'PlanarAngleRealizability.squareConfig_noThreeCollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.squareConfig_branchCode : PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 3, 0, 1]
+  (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.squareConfig)
+'PlanarAngleRealizability.squareConfig_branchCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.refCode_realizable : ∀ c ∈ PlanarAngleRealizability.ReferenceCodes4,
+  ∃ p,
+    PlanarAngleRealizability.NoThreeCollinear p ∧
+      PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.realizedTable p)
+'PlanarAngleRealizability.refCode_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.feasibleCodes4_cards : PlanarAngleRealizability.FeasibleCodes4.card = 37 ∧
+  PlanarAngleRealizability.ReferenceCodes4 ⊆ PlanarAngleRealizability.FeasibleCodes4 ∧
+    PlanarAngleRealizability.ReferenceCodes4.card = 7
+'PlanarAngleRealizability.feasibleCodes4_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.nonref_code_orbit : ∀ {c : PlanarAngleRealizability.BranchCode4},
+  (∀ (i : Fin 4), c i ≠ i ∧ c (c i) ≠ i) →
+    ∃ σ, (∀ (i : Fin 4), c (σ i) = σ (![1, 2, 0, 0] i)) ∨ ∀ (i : Fin 4), c (σ i) = σ (![1, 2, 3, 0] i)
+'PlanarAngleRealizability.nonref_code_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.mem_feasibleCodes4_iff : ∀ (c : PlanarAngleRealizability.BranchCode4),
+  c ∈ PlanarAngleRealizability.FeasibleCodes4 ↔ PlanarAngleRealizability.IsFeasibleCode4 c
+'PlanarAngleRealizability.mem_feasibleCodes4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.missingVertex4_ne : ∀ (t : PlanarAngleRealizability.AngleTriple 4),
+  PlanarAngleRealizability.missingVertex4 t ≠ (↑t).1 ∧
+    PlanarAngleRealizability.missingVertex4 t ≠ (↑t).2.1 ∧ PlanarAngleRealizability.missingVertex4 t ≠ (↑t).2.2
+'PlanarAngleRealizability.missingVertex4_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.offDiagAngle4_eq_missing : ∀ (δ : PlanarAngleRealizability.AngleData 4)
+  (t : PlanarAngleRealizability.AngleTriple 4),
+  PlanarAngleRealizability.offDiagAngle4 δ (↑t).1 (PlanarAngleRealizability.missingVertex4 t) = δ t
+'PlanarAngleRealizability.offDiagAngle4_eq_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.ker_branchLinMap4 : ∀ (c : PlanarAngleRealizability.BranchCode4),
+  (PlanarAngleRealizability.branchLinMap4 c).ker = PlanarAngleRealizability.BranchCodeHomSpace4 c
+'PlanarAngleRealizability.ker_branchLinMap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.inner_branchLinMap4_eq_dual : ∀ (c : PlanarAngleRealizability.BranchCode4)
+  (δ : PlanarAngleRealizability.AngleData 4) (v : Fin 4 ⊕ Fin 4 → ℝ),
+  ∑ s, v s * (PlanarAngleRealizability.branchLinMap4 c) δ s = ∑ t, δ t * (PlanarAngleRealizability.branchDualMap4 c) v t
+'PlanarAngleRealizability.inner_branchLinMap4_eq_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.branchCodeRank4_eq_eight_sub_ker : ∀ (c : PlanarAngleRealizability.BranchCode4),
+  PlanarAngleRealizability.branchCodeRank4 c = 8 - Module.finrank ℝ ↥(PlanarAngleRealizability.branchDualMap4 c).ker
+'PlanarAngleRealizability.branchCodeRank4_eq_eight_sub_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.mem_ker_branchDualMap4_iff : ∀ (c : PlanarAngleRealizability.BranchCode4)
+  (v : Fin 4 ⊕ Fin 4 → ℝ),
+  v ∈ (PlanarAngleRealizability.branchDualMap4 c).ker ↔
+    ∀ (i j : Fin 4), i ≠ j → v (Sum.inl i) * PlanarAngleRealizability.branchSign4 c i j + v (Sum.inr j) = 0
+'PlanarAngleRealizability.mem_ker_branchDualMap4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.finrank_ker_branchDualMap4_le_one : ∀ (c : PlanarAngleRealizability.BranchCode4),
+  Module.finrank ℝ ↥(PlanarAngleRealizability.branchDualMap4 c).ker ≤ 1
+'PlanarAngleRealizability.finrank_ker_branchDualMap4_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.branchCodeRank4_ref : ∀ {c : PlanarAngleRealizability.BranchCode4},
+  c ∈ PlanarAngleRealizability.ReferenceCodes4 → PlanarAngleRealizability.branchCodeRank4 c = 7
+'PlanarAngleRealizability.branchCodeRank4_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.branchCodeRank4_nonref : ∀ {c : PlanarAngleRealizability.BranchCode4},
+  (∀ (i : Fin 4), c i ≠ i ∧ c (c i) ≠ i) → PlanarAngleRealizability.branchCodeRank4 c = 8
+'PlanarAngleRealizability.branchCodeRank4_nonref' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius : (∀ (h₁ h₂ : Fin 4),
+    h₁ ≠ h₂ →
+      ∃ θ,
+        PlanarAngleRealizability.IsValidAngleData θ ∧
+          PlanarAngleRealizability.SatisfiesT θ ∧
+            (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) ∧
+              (∀ (q : PlanarAngleRealizability.QuadIdx 4),
+                  PlanarAngleRealizability.PassesHubSpec θ (q, h₁) ∧ PlanarAngleRealizability.PassesHubSpec θ (q, h₂)) ∧
+                ¬PlanarAngleRealizability.IsRealizable θ) ∧
+  (∀ (θ : PlanarAngleRealizability.AngleData 4) (S : Finset (Fin 4)),
+      PlanarAngleRealizability.IsValidAngleData θ →
+        PlanarAngleRealizability.SatisfiesT θ →
+          (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) →
+            3 ≤ S.card →
+              (∀ h ∈ S, ∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) →
+                PlanarAngleRealizability.IsRealizable θ) ∧
+    (∀ (p₀ : Fin 4 → ℝ × ℝ),
+        PlanarAngleRealizability.NoThreeCollinear p₀ →
+          have θ₀ := PlanarAngleRealizability.realizedTable p₀;
+          ∀ (δ : ℝ),
+            (∀ (idx : PlanarAngleRealizability.AngleTriple 4), δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) →
+              ∀ (θ : PlanarAngleRealizability.AngleData 4) (h : Fin 4),
+                PlanarAngleRealizability.IsValidAngleData θ →
+                  PlanarAngleRealizability.SatisfiesT θ →
+                    (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) →
+                      (∀ (idx : PlanarAngleRealizability.AngleTriple 4), |θ idx - θ₀ idx| < 2 * δ / 3) →
+                        (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) →
+                          PlanarAngleRealizability.IsRealizable θ) ∧
+      (∃ F,
+          (∀ (c : PlanarAngleRealizability.BranchCode4), c ∈ F ↔ PlanarAngleRealizability.IsFeasibleCode4 c) ∧
+            F.card = 37 ∧
+              PlanarAngleRealizability.ReferenceCodes4 ⊆ F ∧
+                PlanarAngleRealizability.ReferenceCodes4.card = 7 ∧
+                  (∀ c ∈ PlanarAngleRealizability.ReferenceCodes4,
+                      PlanarAngleRealizability.branchCodeRank4 c = 7 ∧
+                        ∃ p,
+                          PlanarAngleRealizability.NoThreeCollinear p ∧
+                            PlanarAngleRealizability.SatisfiesBranchCode4 c
+                              (PlanarAngleRealizability.realizedTable p)) ∧
+                    ∀ c ∈ F \ PlanarAngleRealizability.ReferenceCodes4,
+                      PlanarAngleRealizability.branchCodeRank4 c = 8 ∧
+                        ∃ σ,
+                          (∀ (i : Fin 4), c (σ i) = σ (![1, 2, 0, 0] i)) ∨
+                            ∀ (i : Fin 4), c (σ i) = σ (![1, 2, 3, 0] i)) ∧
+        PlanarAngleRealizability.IsValidAngleData PlanarAngleRealizability.witnessTablePi6 ∧
+          PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTablePi6 ∧
+            (∀ (i : Fin 4), PlanarAngleRealizability.HasFan PlanarAngleRealizability.witnessTablePi6 i) ∧
+              PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 0, 3, 1] PlanarAngleRealizability.witnessTablePi6 ∧
+                (∀ (q : PlanarAngleRealizability.QuadIdx 4),
+                    PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 0) ∧
+                      PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 1) ∧
+                        ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 2) ∧
+                          ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 3)) ∧
+                  ∀ (p_ref : Fin 4 → ℝ × ℝ),
+                    PlanarAngleRealizability.NoThreeCollinear p_ref →
+                      ∀ (r : Fin 4),
+                        ¬PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r
+                            PlanarAngleRealizability.witnessTablePi6
+'PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.isCCWTripleAt_four_iff : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    (PlanarAngleRealizability.IsCCWTripleAt p 0 1 2 3 ↔
+        PlanarAngleRealizability.chiSign4 p 1 + PlanarAngleRealizability.chiSign4 p 2 +
+            PlanarAngleRealizability.chiSign4 p 3 <
+          0) ∧
+      (PlanarAngleRealizability.IsCCWTripleAt p 1 0 2 3 ↔
+          0 <
+            PlanarAngleRealizability.chiSign4 p 0 + PlanarAngleRealizability.chiSign4 p 2 +
+              PlanarAngleRealizability.chiSign4 p 3) ∧
+        (PlanarAngleRealizability.IsCCWTripleAt p 2 0 1 3 ↔
+            PlanarAngleRealizability.chiSign4 p 0 + PlanarAngleRealizability.chiSign4 p 1 +
+                PlanarAngleRealizability.chiSign4 p 3 <
+              0) ∧
+          (PlanarAngleRealizability.IsCCWTripleAt p 3 0 1 2 ↔
+            0 <
+              PlanarAngleRealizability.chiSign4 p 0 + PlanarAngleRealizability.chiSign4 p 1 +
+                PlanarAngleRealizability.chiSign4 p 2)
+'PlanarAngleRealizability.isCCWTripleAt_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.chirotope_four_eq_sign_chiSign4 : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    ∀ (a b c : Fin 4),
+      a ≠ b →
+        a ≠ c →
+          b ≠ c →
+            ∃ s,
+              (s = 1 ∨ s = -1) ∧
+                ∀ (q : Fin 4 → ℝ × ℝ),
+                  PlanarAngleRealizability.NoThreeCollinear q →
+                    PlanarAngleRealizability.chiSign4 q = PlanarAngleRealizability.chiSign4 p →
+                      PlanarAngleRealizability.chirotope q a b c = PlanarAngleRealizability.chirotope p a b c
+'PlanarAngleRealizability.chirotope_four_eq_sign_chiSign4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.isConvexQuad4_iff_chiSign4_sum_zero : ∀ {p : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    (PlanarAngleRealizability.IsConvexQuad4 p ↔
+      PlanarAngleRealizability.chiSign4 p 0 + PlanarAngleRealizability.chiSign4 p 1 +
+            PlanarAngleRealizability.chiSign4 p 2 +
+          PlanarAngleRealizability.chiSign4 p 3 =
+        0)
+'PlanarAngleRealizability.isConvexQuad4_iff_chiSign4_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.four_point_circular_orders_determine_convex : ∀ {p q : Fin 4 → ℝ × ℝ},
+  PlanarAngleRealizability.NoThreeCollinear p →
+    PlanarAngleRealizability.NoThreeCollinear q →
+      PlanarAngleRealizability.SameCircularOrders p q →
+        (PlanarAngleRealizability.IsConvexQuad4 p ↔ PlanarAngleRealizability.IsConvexQuad4 q) ∧
+          ∀ (a b c d' : Fin 4),
+            PlanarAngleRealizability.IsConvexCycle4 p a b c d' → PlanarAngleRealizability.IsConvexCycle4 q a b c d'
+'PlanarAngleRealizability.four_point_circular_orders_determine_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlanarAngleRealizability.extreme_sector_propagation : ∀ {N : ℕ},
+  4 ≤ N →
+    ∀ {p q : Fin N → ℝ × ℝ},
+      PlanarAngleRealizability.NoThreeCollinear p →
+        PlanarAngleRealizability.NoThreeCollinear q →
+          PlanarAngleRealizability.SameCircularOrders p q →
+            ∀ {v u w x : Fin N},
+              PlanarAngleRealizability.IsHullSector p v u w →
+                PlanarAngleRealizability.IsExtremeVertex p x →
+                  x ≠ v →
+                    x ≠ u →
+                      x ≠ w →
+                        PlanarAngleRealizability.IsHullSector q v u w ∧
+                          PlanarAngleRealizability.chirotope q = PlanarAngleRealizability.chirotope p
+'PlanarAngleRealizability.extreme_sector_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.unsigned_short_arc_iff : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N},
+  PlanarAngleRealizability.IsValidAngleData θ →
+    ∀ {v u w x : Fin N} (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v),
+      u ≠ w →
+        u ≠ x →
+          w ≠ x →
+            ∀ {ray : { i // i ≠ v } → ℝ × ℝ},
+              (∀ (i : { i // i ≠ v }), PlanarAngleRealizability.normSq2 (ray i) = 1) →
+                (∀ (i j : { i // i ≠ v }),
+                    i ≠ j →
+                      PlanarAngleRealizability.dot2 (ray i) (ray j) =
+                        Real.cos (PlanarAngleRealizability.angleAt θ v ↑i ↑j)) →
+                  0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨w, hwv⟩) →
+                    (0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨x, hxv⟩) ∧
+                        0 < PlanarAngleRealizability.det2 (ray ⟨x, hxv⟩) (ray ⟨w, hwv⟩) ↔
+                      PlanarAngleRealizability.angleAt θ v u x + PlanarAngleRealizability.angleAt θ v x w =
+                        PlanarAngleRealizability.angleAt θ v u w)
+'PlanarAngleRealizability.unsigned_short_arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleRealizability.theorem4_part1_circular_orders : (∀ (p q : Fin 4 → ℝ × ℝ),
+    PlanarAngleRealizability.NoThreeCollinear p →
+      PlanarAngleRealizability.NoThreeCollinear q →
+        PlanarAngleRealizability.SameCircularOrders p q →
+          (PlanarAngleRealizability.IsConvexQuad4 p ↔ PlanarAngleRealizability.IsConvexQuad4 q) ∧
+            ∀ (a b c d' : Fin 4),
+              PlanarAngleRealizability.IsConvexCycle4 p a b c d' → PlanarAngleRealizability.IsConvexCycle4 q a b c d') ∧
+  (∀ {N : ℕ},
+      4 ≤ N →
+        ∀ (p q : Fin N → ℝ × ℝ),
+          PlanarAngleRealizability.NoThreeCollinear p →
+            PlanarAngleRealizability.NoThreeCollinear q →
+              PlanarAngleRealizability.SameCircularOrders p q →
+                ∀ (v u w x : Fin N),
+                  PlanarAngleRealizability.IsHullSector p v u w →
+                    PlanarAngleRealizability.IsExtremeVertex p x →
+                      x ≠ v →
+                        x ≠ u →
+                          x ≠ w →
+                            PlanarAngleRealizability.IsHullSector q v u w ∧
+                              PlanarAngleRealizability.chirotope q = PlanarAngleRealizability.chirotope p) ∧
+    (∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N),
+        PlanarAngleRealizability.IsValidAngleData θ →
+          ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v),
+            u ≠ w →
+              u ≠ x →
+                w ≠ x →
+                  ∀ (ray : { i // i ≠ v } → ℝ × ℝ),
+                    (∀ (i : { i // i ≠ v }), PlanarAngleRealizability.normSq2 (ray i) = 1) →
+                      (∀ (i j : { i // i ≠ v }),
+                          i ≠ j →
+                            PlanarAngleRealizability.dot2 (ray i) (ray j) =
+                              Real.cos (PlanarAngleRealizability.angleAt θ v ↑i ↑j)) →
+                        0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨w, hwv⟩) →
+                          (0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨x, hxv⟩) ∧
+                              0 < PlanarAngleRealizability.det2 (ray ⟨x, hxv⟩) (ray ⟨w, hwv⟩) ↔
+                            PlanarAngleRealizability.angleAt θ v u x + PlanarAngleRealizability.angleAt θ v x w =
+                              PlanarAngleRealizability.angleAt θ v u w)) ∧
+      (PlanarAngleRealizability.SameCircularOrders PlanarAngleRealizability.twinConfig1
+            PlanarAngleRealizability.twinConfig2 ∧
+          ¬∀ (i j k : Fin 4),
+              PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1 i j k =
+                PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig2 i j k) ∧
+        ∃ θ rays,
+          PlanarAngleRealizability.IsValidAngleData θ ∧
+            PlanarAngleRealizability.SatisfiesT θ ∧
+              (∀ (i : Fin 4) (j : { j // j ≠ i }), PlanarAngleRealizability.normSq2 (rays i j) = 1) ∧
+                (∀ (i : Fin 4) (j k : { j // j ≠ i }),
+                    j ≠ k →
+                      PlanarAngleRealizability.dot2 (rays i j) (rays i k) =
+                        Real.cos (PlanarAngleRealizability.angleAt θ i ↑j ↑k)) ∧
+                  (∀ (q : PlanarAngleRealizability.QuadIdx 4),
+                      PlanarAngleRealizability.PassesHubSpec θ (q, 0) ∧
+                        PlanarAngleRealizability.PassesHubSpec θ (q, 1)) ∧
+                    (∃ p_conv,
+                        PlanarAngleRealizability.IsConvexCycle4 p_conv 0 1 2 3 ∧
+                          ∀ (i a b c : Fin 4) (ha : a ≠ i) (hb : b ≠ i) (hc : c ≠ i),
+                            a ≠ b →
+                              a ≠ c →
+                                b ≠ c →
+                                  have s :=
+                                    ((if 0 < PlanarAngleRealizability.det2 (rays i ⟨a, ha⟩) (rays i ⟨b, hb⟩) then 1
+                                        else -1) +
+                                        if 0 < PlanarAngleRealizability.det2 (rays i ⟨b, hb⟩) (rays i ⟨c, hc⟩) then 1
+                                        else -1) +
+                                      if 0 < PlanarAngleRealizability.det2 (rays i ⟨c, hc⟩) (rays i ⟨a, ha⟩) then 1
+                                      else -1;
+                                  0 < s ↔ PlanarAngleRealizability.IsCCWTripleAt p_conv i a b c) ∧
+                      PlanarAngleRealizability.angleAt θ 1 0 3 + PlanarAngleRealizability.angleAt θ 1 3 2 ≠
+                        PlanarAngleRealizability.angleAt θ 1 0 2
+'PlanarAngleRealizability.theorem4_part1_circular_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.lowerBoundM_lt_upperBoundM : ∀ {P Q : ℝ},
+  0 < P → P < Real.pi → 0 < Q → Q < Real.pi → |P - Q| < min (P + Q) (2 * Real.pi - P - Q)
+'PlanarAngleRealizability.lowerBoundM_lt_upperBoundM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.arccos_dot_of_ref_ray : ∀ {uv uj uk : ℝ × ℝ} {P Q : ℝ},
+  PlanarAngleRealizability.normSq2 uv = 1 →
+    PlanarAngleRealizability.normSq2 uj = 1 →
+      PlanarAngleRealizability.normSq2 uk = 1 →
+        0 < P →
+          P < Real.pi →
+            0 < Q →
+              Q < Real.pi →
+                PlanarAngleRealizability.dot2 uv uj = Real.cos P →
+                  PlanarAngleRealizability.dot2 uv uk = Real.cos Q →
+                    (0 < PlanarAngleRealizability.det2 uv uj * PlanarAngleRealizability.det2 uv uk →
+                        Real.arccos (PlanarAngleRealizability.dot2 uj uk) = |P - Q|) ∧
+                      (PlanarAngleRealizability.det2 uv uj * PlanarAngleRealizability.det2 uv uk < 0 →
+                        Real.arccos (PlanarAngleRealizability.dot2 uj uk) = min (P + Q) (2 * Real.pi - P - Q))
+'PlanarAngleRealizability.arccos_dot_of_ref_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.three_distinct_angles_sum_pi : ∀ {A B C : ℝ × ℝ},
+  A ≠ B →
+    A ≠ C →
+      B ≠ C →
+        Real.arccos
+                (PlanarAngleRealizability.dot2 (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 B A))
+                  (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 C A))) +
+              Real.arccos
+                (PlanarAngleRealizability.dot2 (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 A B))
+                  (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 C B))) +
+            Real.arccos
+              (PlanarAngleRealizability.dot2 (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 A C))
+                (PlanarAngleRealizability.unit2 (PlanarAngleRealizability.sub2 B C))) =
+          Real.pi
+'PlanarAngleRealizability.three_distinct_angles_sum_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.star_reconstruct_from_pivot : ∀ {N : ℕ} {θ : PlanarAngleRealizability.AngleData N}
+  {v s : Fin N},
+  s ≠ v →
+    PlanarAngleRealizability.IsValidAngleData θ →
+      PlanarAngleRealizability.SatisfiesT θ →
+        ∀ {u : { i // i ≠ v } → ℝ × ℝ},
+          (∀ (i : { i // i ≠ v }), PlanarAngleRealizability.normSq2 (u i) = 1) →
+            (∀ (i j : { i // i ≠ v }),
+                i ≠ j →
+                  PlanarAngleRealizability.dot2 (u i) (u j) = Real.cos (PlanarAngleRealizability.angleAt θ v ↑i ↑j)) →
+              (∀ (i j : Fin N),
+                  i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) →
+                ∃ q r,
+                  q v = (0, 0) ∧
+                    (∀ (i : { i // i ≠ v }), 0 < r i ∧ q ↑i = (r i * (u i).1, r i * (u i).2)) ∧
+                      ∀ (i j : Fin N),
+                        i ≠ v →
+                          j ≠ v →
+                            i ≠ j →
+                              PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (q i) (q v))
+                                    (PlanarAngleRealizability.sub2 (q j) (q v)) ≠
+                                  0 ∧
+                                PlanarAngleRealizability.realizedAngle q v i j =
+                                    PlanarAngleRealizability.angleAt θ v i j ∧
+                                  PlanarAngleRealizability.realizedAngle q i v j =
+                                      PlanarAngleRealizability.angleAt θ i v j ∧
+                                    PlanarAngleRealizability.realizedAngle q j v i =
+                                      PlanarAngleRealizability.angleAt θ j v i
+'PlanarAngleRealizability.star_reconstruct_from_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees : ∀ {N : ℕ},
+  3 ≤ N →
+    (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i // i ≠ v }),
+        PlanarAngleRealizability.SingleFanAssumptions v θ →
+          PlanarAngleRealizability.IsSemicircleFanOrder θ v ord →
+            ∀ (s : Fin N),
+              s ≠ v →
+                (PlanarAngleRealizability.IsRealizable θ ↔
+                  (∀ (i j : Fin N),
+                      i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) ∧
+                    ∀ (a b c : Fin (N - 1)),
+                      a < b → b < c → PlanarAngleRealizability.SatisfiesM θ v ↑(ord a) ↑(ord b) ↑(ord c))) ∧
+      (∀ (p : Fin N → ℝ × ℝ),
+          PlanarAngleRealizability.NoThreeCollinear p →
+            ∃ v ord,
+              PlanarAngleRealizability.IsExtremeVertex p v ∧
+                PlanarAngleRealizability.IsSemicircleFanOrder (PlanarAngleRealizability.realizedTable p) v ord) ∧
+        (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i // i ≠ v }),
+            PlanarAngleRealizability.IsValidAngleData θ →
+              PlanarAngleRealizability.SatisfiesT θ →
+                (∀ (i : Fin N), PlanarAngleRealizability.HasFan θ i) →
+                  PlanarAngleRealizability.IsSemicircleFanOrder θ v ord →
+                    ∀ (s : Fin N),
+                      s ≠ v →
+                        ∀ (trees : Fin (N - 1) → Finset (Fin (N - 1) × Fin (N - 1))),
+                          (∀ (b : Fin (N - 1)),
+                              0 < ↑b → ↑b + 1 < N - 1 → PlanarAngleRealizability.IsConnectedCrossGraph b (trees b)) →
+                            (∀ (i j : Fin N),
+                                i ≠ v →
+                                  j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) →
+                              (∀ (b : Fin (N - 1)),
+                                  0 < ↑b →
+                                    ↑b + 1 < N - 1 →
+                                      ∀ e ∈ trees b,
+                                        PlanarAngleRealizability.upperBoundM θ v ↑(ord b) ↑(ord e.1) ↑(ord e.2) ≤
+                                          PlanarAngleRealizability.angleAt θ ↑(ord b) ↑(ord e.1) ↑(ord e.2)) →
+                                PlanarAngleRealizability.IsRealizable θ) ∧
+          (∀ (b : Fin (N - 1)),
+              0 < ↑b → ↑b + 1 < N - 1 → ∃ T, PlanarAngleRealizability.IsConnectedCrossGraph b T ∧ T.card = N - 3) ∧
+            {b | 0 < ↑b ∧ ↑b + 1 < N - 1}.card * (N - 3) = (N - 3) ^ 2
+'PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

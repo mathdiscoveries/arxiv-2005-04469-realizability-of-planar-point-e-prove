@@ -1,0 +1,113 @@
+{
+  "title": "Planar Angle Realizability on Fixed Branches and from a Single Fan (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization resolving Conjecture 1 of Dumbgen, El Helou, and Scholefield (arXiv:2005.04469v1) on fixed reference branches, characterizing sharp pivot cycle-space tests, exact linear rank and local affine-hull density, four-point clockwise-list ambiguity, the reference-free single-fan rank criterion and smooth fixed-fan submanifold codimension (including higher-dimensional non-realizability), uniform four-set hub budgets via permutation averaging and Rado selection, the exact 37 = 7 + 30 four-point branch-code classification and 2*delta/3 local radius, directed circular-order propagation, and the reference-free semicircular middle-comparison and bipartite spanning-tree criterion. All 9 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "discrete geometry",
+    "planar point configurations",
+    "angle realizability",
+    "chirotope",
+    "sine law"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2005.04469",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/ICASSP40776.2020.9053903",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0218195916600037",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://publications.ist.tugraz.at/files/publications/geometry/acklv-rpsot.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/S0895480194264010",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TAC.2020.3025539",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1908.01542",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TAC.2021.3061980",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.01665",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.02764",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1502.07869",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0218195917600044",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1507.08080",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/MSP.2015.2398954",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1502.07541",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1093/qmath/os-13.1.83",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00009-022-02092-5",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

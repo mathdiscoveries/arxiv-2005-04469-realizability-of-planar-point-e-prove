@@ -1,0 +1,428 @@
+module
+
+public import PlanarAngleRealizability
+
+/-!
+# Axiom Audit for `PlanarAngleRealizability`
+
+Audits all explicitly listed library declarations across all library modules to verify that only
+Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are used.
+-/
+
+/-! ## TrigGeom.lean -/
+#check @PlanarAngleRealizability.angleAt_symm
+#print axioms PlanarAngleRealizability.angleAt_symm
+#check @PlanarAngleRealizability.angleAt_eq_of_lt
+#print axioms PlanarAngleRealizability.angleAt_eq_of_lt
+#check @PlanarAngleRealizability.angleAt_eq_of_gt
+#print axioms PlanarAngleRealizability.angleAt_eq_of_gt
+#check @PlanarAngleRealizability.angleAt_self_left
+#print axioms PlanarAngleRealizability.angleAt_self_left
+#check @PlanarAngleRealizability.angleAt_self_right
+#print axioms PlanarAngleRealizability.angleAt_self_right
+#check @PlanarAngleRealizability.angleAt_self_pair
+#print axioms PlanarAngleRealizability.angleAt_self_pair
+#check @PlanarAngleRealizability.angleAt_zero
+#print axioms PlanarAngleRealizability.angleAt_zero
+#check @PlanarAngleRealizability.angleAt_add
+#print axioms PlanarAngleRealizability.angleAt_add
+#check @PlanarAngleRealizability.angleAt_sub
+#print axioms PlanarAngleRealizability.angleAt_sub
+#check @PlanarAngleRealizability.angleAt_smul
+#print axioms PlanarAngleRealizability.angleAt_smul
+#check @PlanarAngleRealizability.IsValidAngleData.pos
+#print axioms PlanarAngleRealizability.IsValidAngleData.pos
+#check @PlanarAngleRealizability.IsValidAngleData.lt_pi
+#print axioms PlanarAngleRealizability.IsValidAngleData.lt_pi
+#check @PlanarAngleRealizability.IsValidAngleData.sin_pos
+#print axioms PlanarAngleRealizability.IsValidAngleData.sin_pos
+#check @PlanarAngleRealizability.card_strict_pairs
+#print axioms PlanarAngleRealizability.card_strict_pairs
+#check @PlanarAngleRealizability.card_strict_triples
+#print axioms PlanarAngleRealizability.card_strict_triples
+#check @PlanarAngleRealizability.card_strict_quads
+#print axioms PlanarAngleRealizability.card_strict_quads
+#check @PlanarAngleRealizability.card_edgeIdx
+#print axioms PlanarAngleRealizability.card_edgeIdx
+#check @PlanarAngleRealizability.card_triIdx
+#print axioms PlanarAngleRealizability.card_triIdx
+#check @PlanarAngleRealizability.card_angleTriple
+#print axioms PlanarAngleRealizability.card_angleTriple
+#check @PlanarAngleRealizability.card_wEdge
+#print axioms PlanarAngleRealizability.card_wEdge
+#check @PlanarAngleRealizability.card_wTri
+#print axioms PlanarAngleRealizability.card_wTri
+#check @PlanarAngleRealizability.dot2_comm
+#print axioms PlanarAngleRealizability.dot2_comm
+#check @PlanarAngleRealizability.det2_anticomm
+#print axioms PlanarAngleRealizability.det2_anticomm
+#check @PlanarAngleRealizability.det2_self
+#print axioms PlanarAngleRealizability.det2_self
+#check @PlanarAngleRealizability.normSq2_nonneg
+#print axioms PlanarAngleRealizability.normSq2_nonneg
+#check @PlanarAngleRealizability.normSq2_eq_zero_iff
+#print axioms PlanarAngleRealizability.normSq2_eq_zero_iff
+#check @PlanarAngleRealizability.normSq2_pos_of_ne_zero
+#print axioms PlanarAngleRealizability.normSq2_pos_of_ne_zero
+#check @PlanarAngleRealizability.norm2_sq
+#print axioms PlanarAngleRealizability.norm2_sq
+#check @PlanarAngleRealizability.norm2_pos_of_ne_zero
+#print axioms PlanarAngleRealizability.norm2_pos_of_ne_zero
+#check @PlanarAngleRealizability.lagrange_identity_2d
+#print axioms PlanarAngleRealizability.lagrange_identity_2d
+#check @PlanarAngleRealizability.ne_zero_of_det2_ne_zero_left
+#print axioms PlanarAngleRealizability.ne_zero_of_det2_ne_zero_left
+#check @PlanarAngleRealizability.ne_zero_of_det2_ne_zero_right
+#print axioms PlanarAngleRealizability.ne_zero_of_det2_ne_zero_right
+#check @PlanarAngleRealizability.sub2_eq_zero_iff
+#print axioms PlanarAngleRealizability.sub2_eq_zero_iff
+#check @PlanarAngleRealizability.sub2_neg
+#print axioms PlanarAngleRealizability.sub2_neg
+#check @PlanarAngleRealizability.det2_triangle_cyclic
+#print axioms PlanarAngleRealizability.det2_triangle_cyclic
+#check @PlanarAngleRealizability.det2_triangle_swap
+#print axioms PlanarAngleRealizability.det2_triangle_swap
+#check @PlanarAngleRealizability.normSq2_sub2_comm
+#print axioms PlanarAngleRealizability.normSq2_sub2_comm
+#check @PlanarAngleRealizability.norm2_sub2_comm
+#print axioms PlanarAngleRealizability.norm2_sub2_comm
+#check @PlanarAngleRealizability.normSq2_uVec
+#print axioms PlanarAngleRealizability.normSq2_uVec
+#check @PlanarAngleRealizability.dot2_uVec
+#print axioms PlanarAngleRealizability.dot2_uVec
+#check @PlanarAngleRealizability.det2_uVec
+#print axioms PlanarAngleRealizability.det2_uVec
+#check @PlanarAngleRealizability.exists_uVec_of_normSq2_eq_one
+#print axioms PlanarAngleRealizability.exists_uVec_of_normSq2_eq_one
+#check @PlanarAngleRealizability.uVec_eq_iff
+#print axioms PlanarAngleRealizability.uVec_eq_iff
+#check @PlanarAngleRealizability.normSq2_unit2
+#print axioms PlanarAngleRealizability.normSq2_unit2
+#check @PlanarAngleRealizability.dot2_unit2
+#print axioms PlanarAngleRealizability.dot2_unit2
+#check @PlanarAngleRealizability.det2_unit2
+#print axioms PlanarAngleRealizability.det2_unit2
+#check @PlanarAngleRealizability.cos_ratio_bounds
+#print axioms PlanarAngleRealizability.cos_ratio_bounds
+#check @PlanarAngleRealizability.realizedAngle_pos_and_lt_pi
+#print axioms PlanarAngleRealizability.realizedAngle_pos_and_lt_pi
+#check @PlanarAngleRealizability.realizedAngle_symm
+#print axioms PlanarAngleRealizability.realizedAngle_symm
+#check @PlanarAngleRealizability.cos_realizedAngle
+#print axioms PlanarAngleRealizability.cos_realizedAngle
+#check @PlanarAngleRealizability.sin_realizedAngle
+#print axioms PlanarAngleRealizability.sin_realizedAngle
+#check @PlanarAngleRealizability.realizedTable_valid
+#print axioms PlanarAngleRealizability.realizedTable_valid
+#check @PlanarAngleRealizability.angleAt_realizedTable
+#print axioms PlanarAngleRealizability.angleAt_realizedTable
+#check @PlanarAngleRealizability.polar_diff_of_det2_ne_zero
+#print axioms PlanarAngleRealizability.polar_diff_of_det2_ne_zero
+#check @PlanarAngleRealizability.planar_law_of_sines
+#print axioms PlanarAngleRealizability.planar_law_of_sines
+#check @PlanarAngleRealizability.realizableInDim_implies_length_consistent
+#print axioms PlanarAngleRealizability.realizableInDim_implies_length_consistent
+#check @PlanarAngleRealizability.sas_triangle_angles
+#print axioms PlanarAngleRealizability.sas_triangle_angles
+#check @PlanarAngleRealizability.orthoOfPair_spec
+#print axioms PlanarAngleRealizability.orthoOfPair_spec
+#check @PlanarAngleRealizability.fan_rigidity
+#print axioms PlanarAngleRealizability.fan_rigidity
+#check @PlanarAngleRealizability.realizes_unique_similar
+#print axioms PlanarAngleRealizability.realizes_unique_similar
+#check @PlanarAngleRealizability.invStarAngle_bounds
+#print axioms PlanarAngleRealizability.invStarAngle_bounds
+#check @PlanarAngleRealizability.log_sin_ratio_invStarAngle
+#print axioms PlanarAngleRealizability.log_sin_ratio_invStarAngle
+#check @PlanarAngleRealizability.invStarAngle_log_sin_ratio
+#print axioms PlanarAngleRealizability.invStarAngle_log_sin_ratio
+#check @PlanarAngleRealizability.contDiff_invStarAngle
+#print axioms PlanarAngleRealizability.contDiff_invStarAngle
+#check @PlanarAngleRealizability.isOpen_triLogDomain
+#print axioms PlanarAngleRealizability.isOpen_triLogDomain
+#check @PlanarAngleRealizability.invFreeAngles_cos_bounds
+#print axioms PlanarAngleRealizability.invFreeAngles_cos_bounds
+#check @PlanarAngleRealizability.invFreeAngles_spec
+#print axioms PlanarAngleRealizability.invFreeAngles_spec
+#check @PlanarAngleRealizability.invFreeAngles_log_sin_ratios
+#print axioms PlanarAngleRealizability.invFreeAngles_log_sin_ratios
+#check @PlanarAngleRealizability.contDiffOn_invFreeAngles
+#print axioms PlanarAngleRealizability.contDiffOn_invFreeAngles
+
+/-! ## SinglePoint.lean -/
+#check @PlanarAngleRealizability.chirotope_isAltSign
+#print axioms PlanarAngleRealizability.chirotope_isAltSign
+#check @PlanarAngleRealizability.chirotope_eq_one_iff
+#print axioms PlanarAngleRealizability.chirotope_eq_one_iff
+#check @PlanarAngleRealizability.chirotope_eq_neg_one_iff
+#print axioms PlanarAngleRealizability.chirotope_eq_neg_one_iff
+#check @PlanarAngleRealizability.altSign_swap_first_two
+#print axioms PlanarAngleRealizability.altSign_swap_first_two
+#check @PlanarAngleRealizability.altSign_cyclic2
+#print axioms PlanarAngleRealizability.altSign_cyclic2
+#check @PlanarAngleRealizability.eq_zero_of_int_mul_two_pi
+#print axioms PlanarAngleRealizability.eq_zero_of_int_mul_two_pi
+#check @PlanarAngleRealizability.eq_two_pi_of_int_mul_two_pi
+#print axioms PlanarAngleRealizability.eq_two_pi_of_int_mul_two_pi
+#check @PlanarAngleRealizability.eq_neg_two_pi_of_int_mul_two_pi
+#print axioms PlanarAngleRealizability.eq_neg_two_pi_of_int_mul_two_pi
+#check @PlanarAngleRealizability.realizedTable_satisfiesS
+#print axioms PlanarAngleRealizability.realizedTable_satisfiesS
+#check @PlanarAngleRealizability.realizedTable_satisfiesT
+#print axioms PlanarAngleRealizability.realizedTable_satisfiesT
+#check @PlanarAngleRealizability.realizedTable_satisfiesTr
+#print axioms PlanarAngleRealizability.realizedTable_satisfiesTr
+#check @PlanarAngleRealizability.sineLogF_eq_zero_iff_sineRatioProd
+#print axioms PlanarAngleRealizability.sineLogF_eq_zero_iff_sineRatioProd
+#check @PlanarAngleRealizability.realizedTable_sineLogF_eq_zero
+#print axioms PlanarAngleRealizability.realizedTable_sineLogF_eq_zero
+#check @PlanarAngleRealizability.satisfiesS_angle
+#print axioms PlanarAngleRealizability.satisfiesS_angle
+#check @PlanarAngleRealizability.aligned_angles_of_linear
+#print axioms PlanarAngleRealizability.aligned_angles_of_linear
+#check @PlanarAngleRealizability.reconstruct_from_aligned_angles
+#print axioms PlanarAngleRealizability.reconstruct_from_aligned_angles
+#check @PlanarAngleRealizability.chirotope_eq_of_eq_distinct
+#print axioms PlanarAngleRealizability.chirotope_eq_of_eq_distinct
+#check @PlanarAngleRealizability.sineLogY_antisymm
+#print axioms PlanarAngleRealizability.sineLogY_antisymm
+#check @PlanarAngleRealizability.sineLogF_cycle_swap
+#print axioms PlanarAngleRealizability.sineLogF_cycle_swap
+#check @PlanarAngleRealizability.sineLogF_cycle_rot
+#print axioms PlanarAngleRealizability.sineLogF_cycle_rot
+#check @PlanarAngleRealizability.hub_equiv_of_aligned_angles
+#print axioms PlanarAngleRealizability.hub_equiv_of_aligned_angles
+#check @PlanarAngleRealizability.sineLogF_eq_zero_perm_of_aligned
+#print axioms PlanarAngleRealizability.sineLogF_eq_zero_perm_of_aligned
+#check @PlanarAngleRealizability.inner_coboundaryW_eq_incMapW
+#print axioms PlanarAngleRealizability.inner_coboundaryW_eq_incMapW
+#check @PlanarAngleRealizability.mem_range_coboundaryW_iff
+#print axioms PlanarAngleRealizability.mem_range_coboundaryW_iff
+#check @PlanarAngleRealizability.triBoundaryW_mem_cycleSpaceW
+#print axioms PlanarAngleRealizability.triBoundaryW_mem_cycleSpaceW
+#check @PlanarAngleRealizability.inner_triBoundaryW_sineLogY
+#print axioms PlanarAngleRealizability.inner_triBoundaryW_sineLogY
+#check @PlanarAngleRealizability.star_triples_basis_cycleSpaceW
+#print axioms PlanarAngleRealizability.star_triples_basis_cycleSpaceW
+#check @PlanarAngleRealizability.edgeArgChange_angleAt
+#print axioms PlanarAngleRealizability.edgeArgChange_angleAt
+#check @PlanarAngleRealizability.edgeArgChange_mem_LinearHomSpace
+#print axioms PlanarAngleRealizability.edgeArgChange_mem_LinearHomSpace
+#check @PlanarAngleRealizability.theorem1_part1_reference_conjecture
+#print axioms PlanarAngleRealizability.theorem1_part1_reference_conjecture
+#check @PlanarAngleRealizability.theorem1_part2_pivot_cycle_span
+#print axioms PlanarAngleRealizability.theorem1_part2_pivot_cycle_span
+
+/-! ## RankAffine.lean -/
+#check @PlanarAngleRealizability.ker_edgeArgLin
+#print axioms PlanarAngleRealizability.ker_edgeArgLin
+#check @PlanarAngleRealizability.range_edgeArgLin_eq_LinearHomSpace
+#print axioms PlanarAngleRealizability.range_edgeArgLin_eq_LinearHomSpace
+#check @PlanarAngleRealizability.finrank_LinearHomSpace
+#print axioms PlanarAngleRealizability.finrank_LinearHomSpace
+#check @PlanarAngleRealizability.hasDerivAt_ray_angle_shift
+#print axioms PlanarAngleRealizability.hasDerivAt_ray_angle_shift
+#check @PlanarAngleRealizability.coeff_eq_zero_of_rational_vanish
+#print axioms PlanarAngleRealizability.coeff_eq_zero_of_rational_vanish
+#check @PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull
+#print axioms PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull
+#check @PlanarAngleRealizability.witnessTablePi6_valid
+#print axioms PlanarAngleRealizability.witnessTablePi6_valid
+#check @PlanarAngleRealizability.witnessTablePi6_satisfiesT
+#print axioms PlanarAngleRealizability.witnessTablePi6_satisfiesT
+#check @PlanarAngleRealizability.sin_pi_div_six_multiples
+#print axioms PlanarAngleRealizability.sin_pi_div_six_multiples
+#check @PlanarAngleRealizability.witnessTablePi6_hub0_pass
+#print axioms PlanarAngleRealizability.witnessTablePi6_hub0_pass
+#check @PlanarAngleRealizability.witnessTablePi6_hub1_pass
+#print axioms PlanarAngleRealizability.witnessTablePi6_hub1_pass
+#check @PlanarAngleRealizability.witnessTablePi6_hub2_fail
+#print axioms PlanarAngleRealizability.witnessTablePi6_hub2_fail
+#check @PlanarAngleRealizability.witnessTablePi6_hub3_fail
+#print axioms PlanarAngleRealizability.witnessTablePi6_hub3_fail
+#check @PlanarAngleRealizability.witnessTablePi6_not_realizable
+#print axioms PlanarAngleRealizability.witnessTablePi6_not_realizable
+#check @PlanarAngleRealizability.twinConfig1_noThreeCollinear
+#print axioms PlanarAngleRealizability.twinConfig1_noThreeCollinear
+#check @PlanarAngleRealizability.twinConfig2_noThreeCollinear
+#print axioms PlanarAngleRealizability.twinConfig2_noThreeCollinear
+#check @PlanarAngleRealizability.twinConfigs_sameCircularOrders
+#print axioms PlanarAngleRealizability.twinConfigs_sameCircularOrders
+#check @PlanarAngleRealizability.offDiagAngle4_eq
+#print axioms PlanarAngleRealizability.offDiagAngle4_eq
+#check @PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity
+#print axioms PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity
+
+/-! ## SingleFan.lean -/
+#check @PlanarAngleRealizability.ker_lengthDiffMap
+#print axioms PlanarAngleRealizability.ker_lengthDiffMap
+#check @PlanarAngleRealizability.sortedTri_iff
+#print axioms PlanarAngleRealizability.sortedTri_iff
+#check @PlanarAngleRealizability.inner_yCoeff_logSineDiffVec
+#print axioms PlanarAngleRealizability.inner_yCoeff_logSineDiffVec
+#check @PlanarAngleRealizability.inner_yCoeff_lengthDiffMap
+#print axioms PlanarAngleRealizability.inner_yCoeff_lengthDiffMap
+#check @PlanarAngleRealizability.hubTuple_distinct
+#print axioms PlanarAngleRealizability.hubTuple_distinct
+#check @PlanarAngleRealizability.inner_hubRow_logSineDiffVec
+#print axioms PlanarAngleRealizability.inner_hubRow_logSineDiffVec
+#check @PlanarAngleRealizability.inner_hubRow_lengthDiffMap
+#print axioms PlanarAngleRealizability.inner_hubRow_lengthDiffMap
+#check @PlanarAngleRealizability.choose_R_identity
+#print axioms PlanarAngleRealizability.choose_R_identity
+#check @PlanarAngleRealizability.hubTuple_mkHubSpec
+#print axioms PlanarAngleRealizability.hubTuple_mkHubSpec
+#check @PlanarAngleRealizability.explicitBasisHubs_spec
+#print axioms PlanarAngleRealizability.explicitBasisHubs_spec
+#check @PlanarAngleRealizability.mem_range_lengthDiffMap_iff
+#print axioms PlanarAngleRealizability.mem_range_lengthDiffMap_iff
+#check @PlanarAngleRealizability.singleFan_realizable_iff
+#print axioms PlanarAngleRealizability.singleFan_realizable_iff
+#check @PlanarAngleRealizability.fixedFanTable_properties
+#print axioms PlanarAngleRealizability.fixedFanTable_properties
+#check @PlanarAngleRealizability.toFixedFanCoord_spec
+#print axioms PlanarAngleRealizability.toFixedFanCoord_spec
+#check @PlanarAngleRealizability.isOpen_fixedFanOpenDomain
+#print axioms PlanarAngleRealizability.isOpen_fixedFanOpenDomain
+#check @PlanarAngleRealizability.fixedFan_smooth_chart
+#print axioms PlanarAngleRealizability.fixedFan_smooth_chart
+#check @PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness
+#print axioms PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness
+
+/-! ## HubBudgets.lean -/
+#check @PlanarAngleRealizability.rado_linear_selection
+#print axioms PlanarAngleRealizability.rado_linear_selection
+#check @PlanarAngleRealizability.permHub_fst
+#print axioms PlanarAngleRealizability.permHub_fst
+#check @PlanarAngleRealizability.inner_yCoeff_permTriAct
+#print axioms PlanarAngleRealizability.inner_yCoeff_permTriAct
+#check @PlanarAngleRealizability.permTriAct_trans_hubRow
+#print axioms PlanarAngleRealizability.permTriAct_trans_hubRow
+#check @PlanarAngleRealizability.dim_span_quads_ge
+#print axioms PlanarAngleRealizability.dim_span_quads_ge
+#check @PlanarAngleRealizability.hubRow_four_sum_zero
+#print axioms PlanarAngleRealizability.hubRow_four_sum_zero
+#check @PlanarAngleRealizability.theorem3_uniform_hub_budgets
+#print axioms PlanarAngleRealizability.theorem3_uniform_hub_budgets
+
+/-! ## FourPoint.lean -/
+#check @PlanarAngleRealizability.quadIdx4_eq
+#print axioms PlanarAngleRealizability.quadIdx4_eq
+#check @PlanarAngleRealizability.chiSign4_pm_one
+#print axioms PlanarAngleRealizability.chiSign4_pm_one
+#check @PlanarAngleRealizability.det4_alternating_sum
+#print axioms PlanarAngleRealizability.det4_alternating_sum
+#check @PlanarAngleRealizability.chiSign4_not_all_eq
+#print axioms PlanarAngleRealizability.chiSign4_not_all_eq
+#check @PlanarAngleRealizability.chirotope_in_chiSign4
+#print axioms PlanarAngleRealizability.chirotope_in_chiSign4
+#check @PlanarAngleRealizability.branchCodeOf4_mem_ref
+#print axioms PlanarAngleRealizability.branchCodeOf4_mem_ref
+#check @PlanarAngleRealizability.satisfiesS_iff_branchCodeOf4
+#print axioms PlanarAngleRealizability.satisfiesS_iff_branchCodeOf4
+#check @PlanarAngleRealizability.three_ray_fan_iff
+#print axioms PlanarAngleRealizability.three_ray_fan_iff
+#check @PlanarAngleRealizability.hasFan_four_iff_exists_code_row
+#print axioms PlanarAngleRealizability.hasFan_four_iff_exists_code_row
+#check @PlanarAngleRealizability.hasFan_of_branchCode4
+#print axioms PlanarAngleRealizability.hasFan_of_branchCode4
+#check @PlanarAngleRealizability.exists_branchCode4_of_allFans
+#print axioms PlanarAngleRealizability.exists_branchCode4_of_allFans
+#check @PlanarAngleRealizability.offDiagAngle4_eq_angleAt
+#print axioms PlanarAngleRealizability.offDiagAngle4_eq_angleAt
+#check @PlanarAngleRealizability.offDiagAngle4_bounds
+#print axioms PlanarAngleRealizability.offDiagAngle4_bounds
+#check @PlanarAngleRealizability.colSum_offDiagAngle4_eq_pi
+#print axioms PlanarAngleRealizability.colSum_offDiagAngle4_eq_pi
+#check @PlanarAngleRealizability.branchCode4_unique
+#print axioms PlanarAngleRealizability.branchCode4_unique
+#check @PlanarAngleRealizability.angleAt_permAngleData4
+#print axioms PlanarAngleRealizability.angleAt_permAngleData4
+#check @PlanarAngleRealizability.permAngleData4_symm_cancel
+#print axioms PlanarAngleRealizability.permAngleData4_symm_cancel
+#check @PlanarAngleRealizability.permAngleData4_valid
+#print axioms PlanarAngleRealizability.permAngleData4_valid
+#check @PlanarAngleRealizability.permAngleData4_satisfiesT
+#print axioms PlanarAngleRealizability.permAngleData4_satisfiesT
+#check @PlanarAngleRealizability.permAngleData4_hasFan
+#print axioms PlanarAngleRealizability.permAngleData4_hasFan
+#check @PlanarAngleRealizability.permAngleData4_realizable_iff
+#print axioms PlanarAngleRealizability.permAngleData4_realizable_iff
+#check @PlanarAngleRealizability.offDiagAngle4_permAngleData4
+#print axioms PlanarAngleRealizability.offDiagAngle4_permAngleData4
+#check @PlanarAngleRealizability.satisfiesBranchCode4_permAngleData4
+#print axioms PlanarAngleRealizability.satisfiesBranchCode4_permAngleData4
+#check @PlanarAngleRealizability.sineLogF_eq_zero_of_perm3
+#print axioms PlanarAngleRealizability.sineLogF_eq_zero_of_perm3
+#check @PlanarAngleRealizability.passesHubSpec_permAngleData4
+#print axioms PlanarAngleRealizability.passesHubSpec_permAngleData4
+#check @PlanarAngleRealizability.permTo01_spec
+#print axioms PlanarAngleRealizability.permTo01_spec
+#check @PlanarAngleRealizability.witnessTablePi6_branchCode
+#print axioms PlanarAngleRealizability.witnessTablePi6_branchCode
+#check @PlanarAngleRealizability.witnessTablePi6_allFans
+#print axioms PlanarAngleRealizability.witnessTablePi6_allFans
+#check @PlanarAngleRealizability.witnessTablePi6_hubs
+#print axioms PlanarAngleRealizability.witnessTablePi6_hubs
+#check @PlanarAngleRealizability.witnessTablePi6_fails_all_ref
+#print axioms PlanarAngleRealizability.witnessTablePi6_fails_all_ref
+#check @PlanarAngleRealizability.witnessTable2311_feasible
+#print axioms PlanarAngleRealizability.witnessTable2311_feasible
+#check @PlanarAngleRealizability.squareConfig_noThreeCollinear
+#print axioms PlanarAngleRealizability.squareConfig_noThreeCollinear
+#check @PlanarAngleRealizability.squareConfig_branchCode
+#print axioms PlanarAngleRealizability.squareConfig_branchCode
+#check @PlanarAngleRealizability.refCode_realizable
+#print axioms PlanarAngleRealizability.refCode_realizable
+#check @PlanarAngleRealizability.feasibleCodes4_cards
+#print axioms PlanarAngleRealizability.feasibleCodes4_cards
+#check @PlanarAngleRealizability.nonref_code_orbit
+#print axioms PlanarAngleRealizability.nonref_code_orbit
+#check @PlanarAngleRealizability.mem_feasibleCodes4_iff
+#print axioms PlanarAngleRealizability.mem_feasibleCodes4_iff
+#check @PlanarAngleRealizability.missingVertex4_ne
+#print axioms PlanarAngleRealizability.missingVertex4_ne
+#check @PlanarAngleRealizability.offDiagAngle4_eq_missing
+#print axioms PlanarAngleRealizability.offDiagAngle4_eq_missing
+#check @PlanarAngleRealizability.ker_branchLinMap4
+#print axioms PlanarAngleRealizability.ker_branchLinMap4
+#check @PlanarAngleRealizability.inner_branchLinMap4_eq_dual
+#print axioms PlanarAngleRealizability.inner_branchLinMap4_eq_dual
+#check @PlanarAngleRealizability.branchCodeRank4_eq_eight_sub_ker
+#print axioms PlanarAngleRealizability.branchCodeRank4_eq_eight_sub_ker
+#check @PlanarAngleRealizability.mem_ker_branchDualMap4_iff
+#print axioms PlanarAngleRealizability.mem_ker_branchDualMap4_iff
+#check @PlanarAngleRealizability.finrank_ker_branchDualMap4_le_one
+#print axioms PlanarAngleRealizability.finrank_ker_branchDualMap4_le_one
+#check @PlanarAngleRealizability.branchCodeRank4_ref
+#print axioms PlanarAngleRealizability.branchCodeRank4_ref
+#check @PlanarAngleRealizability.branchCodeRank4_nonref
+#print axioms PlanarAngleRealizability.branchCodeRank4_nonref
+#check @PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius
+#print axioms PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius
+
+/-! ## CircularAndMiddle.lean -/
+#check @PlanarAngleRealizability.isCCWTripleAt_four_iff
+#print axioms PlanarAngleRealizability.isCCWTripleAt_four_iff
+#check @PlanarAngleRealizability.chirotope_four_eq_sign_chiSign4
+#print axioms PlanarAngleRealizability.chirotope_four_eq_sign_chiSign4
+#check @PlanarAngleRealizability.isConvexQuad4_iff_chiSign4_sum_zero
+#print axioms PlanarAngleRealizability.isConvexQuad4_iff_chiSign4_sum_zero
+#check @PlanarAngleRealizability.four_point_circular_orders_determine_convex
+#print axioms PlanarAngleRealizability.four_point_circular_orders_determine_convex
+#check @PlanarAngleRealizability.extreme_sector_propagation
+#print axioms PlanarAngleRealizability.extreme_sector_propagation
+#check @PlanarAngleRealizability.unsigned_short_arc_iff
+#print axioms PlanarAngleRealizability.unsigned_short_arc_iff
+#check @PlanarAngleRealizability.theorem4_part1_circular_orders
+#print axioms PlanarAngleRealizability.theorem4_part1_circular_orders
+#check @PlanarAngleRealizability.lowerBoundM_lt_upperBoundM
+#print axioms PlanarAngleRealizability.lowerBoundM_lt_upperBoundM
+#check @PlanarAngleRealizability.arccos_dot_of_ref_ray
+#print axioms PlanarAngleRealizability.arccos_dot_of_ref_ray
+#check @PlanarAngleRealizability.three_distinct_angles_sum_pi
+#print axioms PlanarAngleRealizability.three_distinct_angles_sum_pi
+#check @PlanarAngleRealizability.star_reconstruct_from_pivot
+#print axioms PlanarAngleRealizability.star_reconstruct_from_pivot
+#check @PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees
+#print axioms PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees

@@ -1,0 +1,306 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Planar Angle Realizability on Fixed Branches and from a Single Fan"
+  description: >-
+    Unconditional pure-kernel Lean 4 + Mathlib formalization establishing 9
+    compared core theorems on planar angle realizability on fixed reference
+    branches and from a single planar fan (resolving Conjecture 1 of Dümbgen,
+    El Helou, and Scholefield, arXiv:2005.04469v1). Proves sufficiency and
+    uniqueness up to similarity for reference linear equations (S) + (T_r) and
+    four-set sine-law tests (including arbitrary alternating signs),
+    characterizes exact pivot cycle-space sufficiency with sharp minimum
+    C(N - 2, 2), determines exact linear rank L and local affine-span equality,
+    and exhibits four-point clockwise-list ambiguity. Establishes the
+    reference-free rank criterion R, explicit basis of ker B^T, smooth
+    fixed-fan submanifold codimensions with higher-dimensional
+    non-realizability, uniform four-set hub budgets via permutation averaging
+    and Rado selection, the exact 37 = 7 + 30 four-point branch-code
+    classification and 2*delta/3 local radius, circular-order propagation, and
+    the semicircular middle-comparison spanning-tree test. All 9 proved
+    theorems use zero sorry, zero native_decide, and standard axioms only.
+    https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG", "cs.CG"]
+  msc2020: ["52C35", "51M04", "05B35"]
+
+sources:
+  - title: "Planar angle realizability on fixed branches and from a single fan"
+    authors:
+      - "Tyler B. Hughes"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove"
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original formalization establishing 9 compared core theorems in pure-kernel
+      Lean 4 + Mathlib resolving Conjecture 1 of Dümbgen, El Helou, and
+      Scholefield (arXiv:2005.04469v1) on fixed reference branches together with
+      reference-free single-fan, uniform hub-budget, four-point branch-code,
+      circular-order, and semicircular middle-comparison criteria. AI systems
+      generated and checked this work. No human mathematician has yet refereed
+      the proof.
+  - title: "Realizability of Planar Point Embeddings from Angle Measurements"
+    authors:
+      - "Frederike Dümbgen"
+      - "Majed El Helou"
+      - "Adam Scholefield"
+    id: "https://arxiv.org/abs/2005.04469"
+    type: paper
+    location: "arXiv:2005.04469v1 (Proc. ICASSP 2020, DOI:10.1109/ICASSP40776.2020.9053903), Sections 3.1 and 4.1-4.4, Conjecture 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Originates the planar angle realizability linear and sine-law constraints,
+      proves necessity, and poses sufficiency as Conjecture 1. Problem
+      formulation and Conjecture 1 verified from the arXiv preprint PDF.
+  - title: "A Solution to Two Old Problems by Menger Concerning Angle Spaces"
+    authors:
+      - "Luis Felipe Prieto-Martínez"
+    id: "https://doi.org/10.1007/s00009-022-02092-5"
+    type: paper
+    location: "Mediterr. J. Math. 19(4) (2022), Art. 194 (Zbl 1496.51005; open-access preprint arXiv:2011.12152v3, 2021)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Solves Menger's problems on conformal embeddability of angle spaces via
+      four-point distance compatibility (Lemma 5, Theorem 6, Proposition 7(c)
+      (EC3)/(EC4)) and planar adjacent-angle / cosine Gram determinant criteria
+      (Theorem 9, Eq. (11), Section 5 generalization to E^n). Full open-access
+      arXiv:2011.12152v3 preprint read verbatim; paywalled Springer PDF unread.
+  - title: "Reconstructing Point Set Order Types from Radial Orderings"
+    authors:
+      - "Oswin Aichholzer"
+      - "Jean Cardinal"
+      - "Vincent Kusters"
+      - "Stefan Langerman"
+      - "Pavel Valtr"
+    id: "https://doi.org/10.1142/S0218195916600037"
+    type: paper
+    location: "Internat. J. Comput. Geom. Appl. 26(3-4) (2016), 167-184 (preliminary version in ISAAC 2014; open-access preprint acklv-rpsot.pdf)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies reconstruction of point-set order types from directed radial
+      orderings; C8 gives a self-contained proof of extreme-vertex sector
+      propagation and separates it from independent unsigned fans. Open-access
+      author preprint (acklv-rpsot.pdf) inspected.
+  - title: "An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings"
+    authors:
+      - "Oswin Aichholzer"
+      - "Vincent Kusters"
+      - "Wolfgang Mulzer"
+      - "Alexander Pilz"
+      - "Manuel Wettstein"
+    id: "https://doi.org/10.1142/S0218195917600044"
+    type: paper
+    location: "Internat. J. Comput. Geom. Appl. 27(1-2) (2017), 57-83 (preprint arXiv:1507.08080v2)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Optimal linear-time algorithm reconstructing convex-hull representations
+      and order types from directed radial systems. Open-access arXiv:1507.08080v2
+      abstract and introduction inspected.
+  - title: "Angles of Planar Triangular Graphs"
+    authors:
+      - "Giuseppe Di Battista"
+      - "Luca Vismara"
+    id: "https://doi.org/10.1137/S0895480194264010"
+    type: paper
+    location: "SIAM J. Discrete Math. 9(3) (1996), 349-359 (Zbl 0862.05033)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Characterizes angle assignments of a fixed planar triangulation via linear
+      and per-wheel sine-law conditions. Abstract, zbMATH review, and secondary
+      citation in arXiv:2005.04469v1 inspected; paywalled SIAM full text not
+      read.
+  - title: "Angle Rigidity and Its Usage to Stabilize Multiagent Formations in 2-D"
+    authors:
+      - "Liangming Chen"
+      - "Ming Cao"
+      - "Chuanjiang Li"
+    id: "https://doi.org/10.1109/TAC.2020.3025539"
+    type: paper
+    location: "IEEE Trans. Autom. Control 66(8) (2021), 3667-3681 (preprint arXiv:1908.01542v1)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Develops angle rigidity for planar multi-agent formations and local
+      uniqueness rather than realizability of a given complete inner-angle
+      table. Open-access arXiv:1908.01542v1 abstract and introduction inspected.
+  - title: "Angle-Based Sensor Network Localization"
+    authors:
+      - "Gangshan Jing"
+      - "Changhuang Wan"
+      - "Ran Dai"
+    id: "https://doi.org/10.1109/TAC.2021.3061980"
+    type: paper
+    location: "IEEE Trans. Autom. Control 67(2) (2022), 840-855 (preprint arXiv:1912.01665v4, 2021)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies angle-based localization and uniqueness up to similarity via
+      bilateration orderings rather than sufficiency for realizability.
+      Open-access arXiv:1912.01665v4 abstract and introduction inspected.
+  - title: "Equivalent Graphical Conditions for Angle Rigidity and Angle-Based Network Localization"
+    authors:
+      - "Jinpeng Huang"
+      - "Gangshan Jing"
+      - "Kai Zhao"
+      - "Yongduan Song"
+    id: "https://arxiv.org/abs/2611.02764"
+    type: paper
+    location: "arXiv:2611.02764v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Establishes equivalence between angle constraints and bearing constraints
+      for rigidity and localization, characterizing minimal global angle
+      rigidity via Laman graphs. Open-access arXiv:2611.02764v1 abstract and
+      introduction inspected.
+  - title: "Subtended Angles"
+    authors:
+      - "Paul Balister"
+      - "Béla Bollobás"
+      - "Zoltán Füredi"
+      - "Imre Leader"
+      - "Mark Walters"
+    id: "https://arxiv.org/abs/1502.07869"
+    type: paper
+    location: "arXiv:1502.07869v1 (2015)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies extremal bounds on realizing prescribed subtended angles in
+      Euclidean space. Open-access arXiv:1502.07869v1 abstract and introduction
+      inspected.
+  - title: "Euclidean Distance Matrices: Essential Theory, Algorithms, and Applications"
+    authors:
+      - "Ivan Dokmanić"
+      - "Reza Parhizkar"
+      - "Juri Ranieri"
+      - "Martin Vetterli"
+    id: "https://doi.org/10.1109/MSP.2015.2398954"
+    type: paper
+    location: "IEEE Signal Process. Mag. 32(6) (2015), 12-30 (preprint arXiv:1502.07541v2)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Classical Euclidean distance matrix realizability framework motivating
+      the inner-angle analogue of arXiv:2005.04469v1. Open-access
+      arXiv:1502.07541v2 abstract and introduction inspected.
+  - title: "A theorem on independence relations"
+    authors:
+      - "Richard Rado"
+    id: "https://doi.org/10.1093/qmath/os-13.1.83"
+    type: paper
+    location: "Quart. J. Math. os-13(1) (1942), 83-89"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Originates the independent-transversal theorem for independence
+      relations; the vector-space case driving the sharp uniform hub-budget
+      construction in HubBudgets.lean (C6) is reproved self-contained
+      internally without external hypotheses. Bibliographic metadata verified
+      via Crossref; paywalled full text not read.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved in Lean 4 + Mathlib with standard axioms only (zero sorry in
+    Solution.lean and the PlanarAngleRealizability library, zero native_decide;
+    Challenge.lean intentionally holds 9 Palomar Comparator sorry
+    placeholders). Coverage by this package's Palomar comparison: all 9
+    compared core theorems in Challenge.lean are proved in Solution.lean and
+    backed by PlanarAngleRealizability/*.lean and
+    PlanarAngleRealizability/Verify.lean (202 explicitly listed #print axioms
+    queries audited), with 0 outside-Lean barriers documented in
+    PlanarAngleRealizability/BARRIERS.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. The archived receipt (PlanarAngleRealizability/receipt.json) records a cloud Lean 4 kernel audit of the PlanarAngleRealizability library (via PlanarAngleRealizability/Verify.lean) and a local specification comparison against Challenge.lean (which holds Palomar Comparator sorry placeholders). Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped the 9 formal Lean 4 theorem statements and all 72 trusted definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in PlanarAngleRealizability/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 9 compared core theorems. Scope boundaries (nondegenerate strict-angle regime, printed typos/conventions in arXiv:2005.04469v1, and N=4 specificity of the 37-code census) are documented in PlanarAngleRealizability/BARRIERS.md and README.md."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 9 compared core theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the audited PlanarAngleRealizability library modules
+    listed in PlanarAngleRealizability/Verify.lean (zero sorry in Solution.lean
+    and the audited library, zero native_decide, standard axioms only);
+    comparator.json restricts all 9 compared theorems to the standard axioms.
+    The archived receipt (PlanarAngleRealizability/receipt.json) records a Lean
+    4 kernel audit of the PlanarAngleRealizability library (via
+    PlanarAngleRealizability/Verify.lean) and a specification comparison
+    against Challenge.lean; independent Palomar Comparator verification of
+    Solution.lean against Challenge.lean will take place in the Palomar
+    submission pipeline after submission. An automated statement-fidelity
+    assessment mapped all 9 formal Lean theorem statements and 72 trusted
+    definitions against their informal mathematical statements; the pinned
+    PlanarAngleRealizability/fidelity.json records the claim-mapping ledger,
+    domain-modeling checks (discipline pure-math), and
+    hypothesis-satisfiability witness references backed by
+    PlanarAngleRealizability/Sanity.lean (internal auditor session entries and
+    raw verdicts are omitted from public exports). No human mathematician has
+    yet refereed the proof.
+
+alignment:
+  namespace: "PlanarAngleRealizability"
+  theorems:
+    - name: "theorem1_part1_reference_conjecture"
+      informal: "For every N >= 3, every noncollinear reference p_ref, every root r, and every choice of one ordering per four-set, the linear system (S) + (T_r) and four-set sine-law equations (5) hold iff there is a planar realization with signs chirotope p_ref, unique up to similarity including reflection; existence of a passing branch equals unrestricted planar realizability; and sufficiency holds for arbitrary alternating +/-1 signs."
+    - name: "theorem1_part2_pivot_cycle_span"
+      informal: "The linear system (S) + (T_r) implies all triangle sums (T) and makes all hub choices on each four-set equivalent; for any pivot o, tests on {o} union t (t in J) suffice iff the oriented boundaries of J span the real cycle space of K_W, with sharp minimum C(N-2, 2) attained by star triangles through any s != o, and non-spanning J admitting arbitrarily close false positives."
+    - name: "theorem1_part3_rank_and_affine_hull"
+      informal: "On any reference branch, M = N * C(N-1, 2) and linear rank L = N * C(N-2, 2) + C(N-1, 2) = M - C(N, 2) + 1; the affine hull of realizable tables on the branch inside any epsilon-neighborhood of p_ref equals the full affine solution space of A_chi theta = b_chi."
+    - name: "theorem1_part4_clockwise_ambiguity"
+      informal: "At N = 4, twinConfig1 = ((0,0),(9,0),(0,9),(3,3)) and twinConfig2 = ((0,0),(0,9),(3,3),(9,0)) share identical directed circular lists yet have distinct branch codes (444* vs 33*3); the affine hull of their union is exactly (T), and witnessTablePi6 satisfies (T) and one sine-law test without being realizable."
+    - name: "theorem2_rank_criterion_and_local_sharpness"
+      informal: "ker B consists of constants (dim 1) and ker B^T has dimension R = 2*C(N,3) - C(N,2) + 1 = C(N-2,2) + 2*C(N-1,3) with explicit basis explicitBasisHubs o s; under SingleFanAssumptions o theta, realizability is equivalent to logSineDiffVec theta in range B and a hub set Q guarantees realizability iff testRank Q = R; explicit smooth fixed-fan charts give codimensions r(Q) and R - r(Q), and rank deficiency yields arbitrarily close fixed-fan perturbations unrealizable in any Euclidean dimension R^d."
+    - name: "theorem3_uniform_hub_budgets"
+      informal: "For N >= 4 and 1 <= k <= 4, the maximum rank with at most k hubs per four-set is min(R, k * C(N, 4)), giving exact threshold budgets 3 (N = 4, 5), 2 (6 <= N <= 9), and 1 (N >= 10); every 3-hub choice suffices globally, while deficient 2-hub choices exist for all N >= 4."
+    - name: "theorem3_four_point_branches_and_local_radius"
+      informal: "At N = 4 with all four fans and (T), every pair of hubs admits false positives while any 3 suffice; locally around any realizable theta0 with margin delta, any single hub suffices within L_infty radius 2*delta/3; exactly 37 of 256 branch codes are feasible (7 reference codes of rank 7 and 30 non-realizable codes of rank 8 forming the S_4-orbits of 2311 and 2341); and witnessTablePi6 (code 3142) passes hubs 0, 1, fails 2, 3, and fails A_chi theta = b_chi for every realizable chi."
+    - name: "theorem4_part1_circular_orders"
+      informal: "Four-point directed circular orders distinguish convex quads from interior triangles and fix the CCW hull cycle; an extreme vertex v with bounding hull neighbors (u, w) and fourth extreme x fixes the entire chirotope from circular lists alone; unsigned fan short-arc additivity characterizes sector membership; and twinConfig1/twinConfig2 plus reflected independent fans of witnessTablePi6 separate these hypotheses."
+    - name: "theorem4_part2_middle_comparison_and_spanning_trees"
+      informal: "Under SingleFanAssumptions v theta with a semicircular fan order, realizability is equivalent to the C(N-2, 2) star hub tests at v plus triple inequalities (M); every noncollinear configuration has an extreme semicircular vertex; and with all fans, in addition to the C(N-2, 2) star hub tests at v, testing U_b <= A_b on any connected bipartite spanning tree of size N - 3 at each of the N - 3 interior positions ((N - 3)^2 middle comparisons total) guarantees realizability."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

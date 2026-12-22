@@ -1,0 +1,97 @@
+# Outside-Lean Barriers (`PlanarAngleRealizability`)
+
+**Outside-Lean barriers: 0** (9/9 tracked core claims formalized in pure-kernel Lean 4).
+
+AI systems generated and checked this work. No human mathematician has yet refereed the proof.
+
+All 9 tracked core claims (`C1`–`C9`, corresponding one-to-one to **Theorems 1–9** of the
+companion paper and resolving Conjecture 1 of Dümbgen, El Helou, and Scholefield
+`arXiv:2005.04469v1`) are formalized unconditionally in pure-kernel Lean 4 (`v4.35.0` + targeted
+Mathlib imports) with zero external hypotheses, zero `sorry` outside `Challenge.lean` Comparator
+stubs, zero `native_decide`, and Lean's standard three axioms (`propext`, `Classical.choice`,
+`Quot.sound`) only.
+
+## Scope Limits and Non-Claims
+
+- **Nondegenerate strict-angle regime:** Following §3.1 of `arXiv:2005.04469v1`, the data are
+  complete labeled inner angles strictly in `(0, π)` and realizations are planar configurations
+  of distinct points with no three collinear, determined up to similarity including reflection.
+  Degenerate (`0` or `π`) angles and partial/missing angle tables are outside the specification.
+- **Reference equations vs. clockwise equivalency class:** Theorems 1–3 (`C1`–`C3`) establish
+  Conjecture 1 under the fixed-branch single-point adjacent-sum equations `(S)` and rooted
+  triangle equations `(T_r)` (correcting four printed typos/conventions in `arXiv:2005.04469v1`:
+  the single-point rank sum in Eq. (3), the off-by-one upper index and reflex-branch term in
+  §4.1, the augmented sample matrix in §4.2, and the independent sine-law count `C(N - 2, 2)`
+  in Eq. (6)). Theorem 4 (`C4`) proves that pooling configurations sharing only directed
+  clockwise neighbor lists leaves the affine system strictly weaker (`(T)` alone at `N = 4`) and
+  admits false positives.
+- **Exact branch-code census is `N = 4`-specific:** The exact `37 = 7 + 30` branch-code
+  classification and quantitative `2δ/3` local sufficiency radius in Theorem 7 (`C7`) are specific
+  to `N = 4`; general-`N` reference-free criteria are established by Theorems 5, 6, 8, and 9
+  (`C5`, `C6`, `C8`, `C9`).
+
+## Primary Antecedents and Literature Scope (Not Lean Hypotheses)
+
+None of the works below is assumed as an external hypothesis in any Lean theorem; every theorem
+in `PlanarAngleRealizability` is proved from scratch in pure-kernel Lean 4:
+
+- **Frederike Dümbgen, Majed El Helou, and Adam Scholefield**, *Realizability of Planar Point
+  Embeddings from Angle Measurements*, `arXiv:2005.04469v1` (Proc. IEEE ICASSP 2020, 5710–5714,
+  `https://doi.org/10.1109/ICASSP40776.2020.9053903`): originates the planar angle realizability
+  system (§§3.1, 4.1–4.4) and poses Conjecture 1. Problem formulation and Conjecture 1 verified
+  from the full open-access arXiv preprint PDF.
+- **Luis Felipe Prieto-Martínez**, *A Solution to Two Old Problems by Menger Concerning Angle
+  Spaces*, *Mediterr. J. Math.* **19**(4) (2022), Art. 194,
+  `https://doi.org/10.1007/s00009-022-02092-5` (Zbl 1496.51005; open-access preprint
+  `https://arxiv.org/abs/2011.12152`, `arXiv:2011.12152v3`, 2021): characterizes Euclidean-compatible
+  distances on angle spaces via four-point restrictions (Lemma 5, Theorem 6, Proposition 7(c)
+  `(EC3)`/`(EC4)`), planar conformal embeddability via adjacent-angle conditions and 3-simplex
+  cosine Gram determinants (Theorem 9, Eq. (11)), and generalization to `E^n` (§5). Full open-access
+  arXiv preprint read verbatim; paywalled Springer journal PDF unread.
+- **Oswin Aichholzer, Jean Cardinal, Vincent Kusters, Stefan Langerman, and Pavel Valtr**,
+  *Reconstructing Point Set Order Types from Radial Orderings*
+  (*Internat. J. Comput. Geom. Appl.* **26**(3–4) (2016), 167–184,
+  `https://doi.org/10.1142/S0218195916600037`; open-access preprint
+  `https://publications.ist.tugraz.at/files/publications/geometry/acklv-rpsot.pdf`): studies
+  reconstruction of point-set order types from directed radial orderings; `C8` gives a
+  self-contained proof of the extreme-vertex propagation fact and separates it from independent
+  unsigned fans. Open-access author preprint inspected.
+- **Oswin Aichholzer, Vincent Kusters, Wolfgang Mulzer, Alexander Pilz, and Manuel Wettstein**,
+  *An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings*
+  (*Internat. J. Comput. Geom. Appl.* **27**(1–2) (2017), 57–83,
+  `https://doi.org/10.1142/S0218195917600044`; preprint `https://arxiv.org/abs/1507.08080`):
+  optimal linear-time algorithm for reconstructing order types from directed radial systems.
+  Open-access arXiv preprint abstract and introduction inspected.
+- **Giuseppe Di Battista and Luca Vismara**, *Angles of Planar Triangular Graphs*, *SIAM J.
+  Discrete Math.* **9**(3) (1996), 349–359, `https://doi.org/10.1137/S0895480194264010`
+  (Zbl 0862.05033): characterizes angle assignments on a fixed planar triangulation via linear
+  and per-wheel sine-law conditions. Abstract, zbMATH review, and secondary citation in
+  `arXiv:2005.04469v1` inspected; paywalled SIAM full text not read.
+- **Liangming Chen, Ming Cao, and Chuanjiang Li**, *Angle Rigidity and Its Usage to Stabilize
+  Multiagent Formations in 2-D*, *IEEE Trans. Autom. Control* **66**(8) (2021), 3667–3681,
+  `https://doi.org/10.1109/TAC.2020.3025539` (preprint `https://arxiv.org/abs/1908.01542`):
+  develops planar angle rigidity and formation stabilization rather than global angle-table
+  realizability. Open-access arXiv preprint abstract and introduction inspected.
+- **Gangshan Jing, Changhuang Wan, and Ran Dai**, *Angle-Based Sensor Network Localization*,
+  *IEEE Trans. Autom. Control* **67**(2) (2022), 840–855,
+  `https://doi.org/10.1109/TAC.2021.3061980` (preprint `https://arxiv.org/abs/1912.01665`, 2021):
+  studies angle-based localization and uniqueness up to similarity rather than sufficiency for
+  realizability. Open-access arXiv preprint abstract and introduction inspected.
+- **Jinpeng Huang, Gangshan Jing, Kai Zhao, and Yongduan Song**, *Equivalent Graphical Conditions
+  for Angle Rigidity and Angle-Based Network Localization*, `https://arxiv.org/abs/2611.02764`
+  (2026): establishes equivalence between angle constraints and bearing constraints for rigidity
+  and localization. Open-access arXiv preprint abstract and introduction inspected.
+- **Paul Balister, Béla Bollobás, Zoltán Füredi, Imre Leader, and Mark Walters**, *Subtended
+  Angles*, `https://arxiv.org/abs/1502.07869` (2015): extremal bounds for point sets realizing
+  prescribed subtended angles. Open-access arXiv preprint abstract and introduction inspected.
+- **Ivan Dokmanić, Reza Parhizkar, Juri Ranieri, and Martin Vetterli**, *Euclidean Distance
+  Matrices: Essential Theory, Algorithms, and Applications*, *IEEE Signal Process. Mag.*
+  **32**(6) (2015), 12–30, `https://doi.org/10.1109/MSP.2015.2398954` (preprint
+  `https://arxiv.org/abs/1502.07541`): classical Euclidean distance matrix realizability
+  framework motivating the inner-angle analogue. Open-access arXiv preprint abstract and
+  introduction inspected.
+- **Richard Rado**, *A theorem on independence relations*, *The Quarterly Journal of
+  Mathematics* **os-13**(1) (1942), 83–89, `https://doi.org/10.1093/qmath/os-13.1.83`:
+  independent-transversal theorem for independence relations; the vector-space case used in
+  `HubBudgets.lean` (`C6`) is reproved self-contained internally without external hypotheses.
+  Bibliographic metadata verified via Crossref; paywalled full text not read.

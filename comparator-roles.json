@@ -1,0 +1,13 @@
+{
+  "roles": {
+    "PlanarAngleRealizability.theorem1_part1_reference_conjecture": "core",
+    "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span": "core",
+    "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull": "core",
+    "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity": "core",
+    "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness": "core",
+    "PlanarAngleRealizability.theorem3_uniform_hub_budgets": "core",
+    "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius": "core",
+    "PlanarAngleRealizability.theorem4_part1_circular_orders": "core",
+    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees": "core"
+  }
+}
