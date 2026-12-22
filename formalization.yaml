@@ -36,7 +36,7 @@ sources:
     authors:
       - "Tyler B. Hughes"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove"
+    location: "https://doi.org/10.5281/zenodo.25520337"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -47,6 +47,8 @@ sources:
       circular-order, and semicircular middle-comparison criteria. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
+      Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove.
+    id: "https://doi.org/10.5281/zenodo.25520337"
   - title: "Realizability of Planar Point Embeddings from Angle Measurements"
     authors:
       - "Frederike Dümbgen"
