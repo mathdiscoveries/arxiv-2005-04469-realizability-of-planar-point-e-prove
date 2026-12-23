@@ -15,10 +15,14 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # Palomar Comparator Challenge Specification for Planar Angle Realizability
 
-Public definitions and 9 compared theorem signatures covering Theorems 1–4 of
-"Planar angle realizability on fixed branches and from a single fan"
+Public definitions and 9 compared theorem signatures (`C1`–`C9`) covering Theorems 1–9 of the
+companion paper "Planar angle realizability on fixed branches and from a single fan"
 (resolving Conjecture 1 of F. Dümbgen, M. El Helou, and A. Scholefield,
 `arXiv:2005.04469v1`).
+
+Theorem numbers below are those of the companion paper. The declaration names (`theorem1_part1_…`
+to `theorem4_part2_…`) and the library docstrings instead follow `sources/target.md`, which groups
+the same results into four theorems; its number is given beside each compared theorem.
 -/
 
 open scoped BigOperators
@@ -316,7 +320,7 @@ def PassesHubSpec {N : ℕ} (θ : AngleData N) (h : HubSpec N) : Prop :=
   let t := hubTuple h
   sineLogF θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0
 
-/-- Explicit basis of `ker Bᵀ` in Theorem 2 for pivot `o` and star vertex `s ≠ o`:
+/-- Explicit basis of `ker Bᵀ` in Theorem 5 for pivot `o` and star vertex `s ≠ o`:
 first group `F(o; s, i, j)` for `i < j` in `W \ {s}`, plus second group
 `F(i; o, j, k)` and `F(j; o, i, k)` for `i < j < k` in `W`. -/
 def explicitBasisHubs {N : ℕ} (o s : Fin N) : Finset (HubSpec N) :=
@@ -546,7 +550,7 @@ def ReferenceCodes4 : Finset BranchCode4 :=
   { ![1, 0, 3, 2], ![2, 3, 0, 1], ![3, 2, 1, 0],
     ![0, 0, 0, 0], ![1, 1, 1, 1], ![2, 2, 2, 2], ![3, 3, 3, 3] }
 
-/-- Explicit `π/6` witness table from Theorem 3: rows `(1,2,1), (2,1,3), (3,1,2), (3,4,1)`
+/-- Explicit `π/6` witness table from Theorem 7: rows `(1,2,1), (2,1,3), (3,1,2), (3,4,1)`
 in units of `π/6` (code `3142` in 1-based indexing, `![2, 0, 3, 1]` in 0-based). -/
 noncomputable def witnessTablePi6 : AngleData 4 :=
   fun t =>
@@ -566,11 +570,11 @@ noncomputable def witnessTablePi6 : AngleData 4 :=
     | 3, 1, 2 => 1 * unit
     | _, _, _ => 0
 
-/-- First four-point configuration of Theorem 1(4): `((0,0), (9,0), (0,9), (3,3))`. -/
+/-- First four-point configuration of Theorem 4: `((0,0), (9,0), (0,9), (3,3))`. -/
 def twinConfig1 : Fin 4 → ℝ × ℝ :=
   ![(0, 0), (9, 0), (0, 9), (3, 3)]
 
-/-- Second four-point configuration of Theorem 1(4): `((0,0), (0,9), (3,3), (9,0))`. -/
+/-- Second four-point configuration of Theorem 4: `((0,0), (0,9), (3,3), (9,0))`. -/
 def twinConfig2 : Fin 4 → ℝ × ℝ :=
   ![(0, 0), (0, 9), (3, 3), (9, 0)]
 
@@ -619,11 +623,11 @@ def IsSemicircleFanOrder {N : ℕ} (θ : AngleData N) (v : Fin N)
     (∀ i j, i ≠ j → dot2 (u i) (u j) = Real.cos (angleAt θ v i.1 j.1)) ∧
     (∀ a b : Fin (N - 1), a < b → 0 < det2 (u (ord a)) (u (ord b)))
 
-/-- Lower comparison bound `L_i = |θ_i(v, j) - θ_i(v, k)|` of Theorem 4. -/
+/-- Lower comparison bound `L_i = |θ_i(v, j) - θ_i(v, k)|` of Theorem 9. -/
 def lowerBoundM {N : ℕ} (θ : AngleData N) (v i j k : Fin N) : ℝ :=
   |angleAt θ i v j - angleAt θ i v k|
 
-/-- Upper comparison bound `U_i = min(P_i + Q_i, 2π - P_i - Q_i)` of Theorem 4. -/
+/-- Upper comparison bound `U_i = min(P_i + Q_i, 2π - P_i - Q_i)` of Theorem 9. -/
 noncomputable def upperBoundM {N : ℕ} (θ : AngleData N) (v i j k : Fin N) : ℝ :=
   min (angleAt θ i v j + angleAt θ i v k)
       (2 * Real.pi - angleAt θ i v j - angleAt θ i v k)
@@ -645,7 +649,7 @@ def IsConnectedCrossGraph {M : ℕ} (b : Fin M)
 
 /-! ### Compared Theorems (`C1`–`C9`) -/
 
-/-- **C1 (Theorem 1, part 1):** Reference-based Conjecture 1, uniqueness up to similarity,
+/-- **C1 (Theorem 1; `sources/target.md`: Theorem 1, part 1):** Reference-based Conjecture 1, uniqueness up to similarity,
 unrestricted realizability via passing branches, and sufficiency for arbitrary alternating signs. -/
 theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
     (∀ (p_ref : Fin N → ℝ × ℝ), NoThreeCollinear p_ref →
@@ -680,7 +684,7 @@ theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
             sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0)) := by
   sorry
 
-/-- **C2 (Theorem 1, part 2):** Implication of `(T)`, hub equivalence on four-sets,
+/-- **C2 (Theorem 2; `sources/target.md`: Theorem 1, part 2):** Implication of `(T)`, hub equivalence on four-sets,
 exact pivot cycle-space spanning criterion, minimum `(N - 2).choose 2` attained by star triples
 through `s ∈ W`, and local false positives arbitrarily close to every realization when spanning fails. -/
 theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
@@ -720,7 +724,7 @@ theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
       Submodule.span ℝ (triBoundaryW o '' (Jstar : Set (WTri o))) = cycleSpaceW o) := by
   sorry
 
-/-- **C3 (Theorem 1, part 3):** Exact linear rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`
+/-- **C3 (Theorem 3; `sources/target.md`: Theorem 1, part 3):** Exact linear rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`
 and affine-hull density from any open neighborhood of the reference configuration. -/
 theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
     (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) (r : Fin N) :
@@ -741,7 +745,7 @@ theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
       SatisfiesLinear (chirotope p_ref) r θ) := by
   sorry
 
-/-- **C4 (Theorem 1, part 4):** Four-point clockwise-list ambiguity: `twinConfig1` and `twinConfig2`
+/-- **C4 (Theorem 4; `sources/target.md`: Theorem 1, part 4):** Four-point clockwise-list ambiguity: `twinConfig1` and `twinConfig2`
 share identical directed circular neighbor lists, have different branch codes (`444*` vs `33*3`),
 the affine hull of the union of their branches is exactly `(T)`, and a valid non-realizable
 angle table satisfies `(T)` while passing a four-set sine-law test. -/
@@ -762,7 +766,7 @@ theorem theorem1_part4_clockwise_ambiguity :
       sineRatioProd witnessTablePi6 0 1 2 3 = 0 ∧ ¬ IsRealizable witnessTablePi6) := by
   sorry
 
-/-- **C5 (Theorem 2):** Exact rank criterion `R = 2 * C(N, 3) - C(N, 2) + 1`, explicit basis of
+/-- **C5 (Theorem 5; `sources/target.md`: Theorem 2):** Exact rank criterion `R = 2 * C(N, 3) - C(N, 2) + 1`, explicit basis of
 `ker Bᵀ`, single-fan realizability equivalence, arbitrary-collection sufficiency iff `testRank Q = R`,
 fixed-fan smooth submanifold chart of codimensions `r(Q)` and `R - r(Q)`, and local perturbations
 with fixed fan failing realization in every Euclidean dimension `ℝ^k`. -/
@@ -815,7 +819,7 @@ theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
                 (∀ d : ℕ, ¬ RealizableInDim d θ))) := by
   sorry
 
-/-- **C6 (Theorem 3, part 1):** Maximum possible rank with uniform budget `≤ k` hubs per four-set
+/-- **C6 (Theorem 6; `sources/target.md`: Theorem 3, part 1):** Maximum possible rank with uniform budget `≤ k` hubs per four-set
 is `min(R, k * C(N, 4))`, giving exact threshold budgets `3` (`N = 4, 5`), `2` (`6 ≤ N ≤ 9`),
 and `1` (`N ≥ 10`); every 3-hub choice suffices globally, and deficient 2-hub choices exist for all `N ≥ 4`. -/
 theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
@@ -838,7 +842,7 @@ theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
       testRank Q < R) := by
   sorry
 
-/-- **C7 (Theorem 3, parts 2–3):** Four-point all-fans pair failure vs 3-hub sufficiency,
+/-- **C7 (Theorem 7; `sources/target.md`: Theorem 3, parts 2–3):** Four-point all-fans pair failure vs 3-hub sufficiency,
 quantitative local radius `2δ/3`, exact `37 = 7 + 30` branch-code classification with ranks `7` and `8`,
 and the explicit `π/6` witness `3142`. -/
 theorem theorem3_four_point_branches_and_local_radius :
@@ -885,7 +889,7 @@ theorem theorem3_four_point_branches_and_local_radius :
         ∀ r : Fin 4, ¬ SatisfiesLinear (chirotope p_ref) r witnessTablePi6)) := by
   sorry
 
-/-- **C8 (Theorem 4, parts 1–2):** Four-point circular orders separate convex quads from
+/-- **C8 (Theorem 8; `sources/target.md`: Theorem 4, parts 1–2):** Four-point circular orders separate convex quads from
 interior-point triangles and determine the hull cycle; extreme-vertex sector propagation
 fixes all oriented triple signs; unsigned short-arc additivity; and same-lists / independent-fans
 counterexamples. -/
@@ -928,7 +932,7 @@ theorem theorem4_part1_circular_orders :
       angleAt θ 1 0 3 + angleAt θ 1 3 2 ≠ angleAt θ 1 0 2) := by
   sorry
 
-/-- **C9 (Theorem 4, part 3):** Reference-free semicircular middle comparison `(M)`,
+/-- **C9 (Theorem 9; `sources/target.md`: Theorem 4, part 3):** Reference-free semicircular middle comparison `(M)`,
 existence of a semicircular extreme vertex in every noncollinear configuration, and
 reduction under all fans to `(N - 2).choose 2` hub tests plus `(N - 3)^2` bipartite
 spanning-tree middle comparisons. -/

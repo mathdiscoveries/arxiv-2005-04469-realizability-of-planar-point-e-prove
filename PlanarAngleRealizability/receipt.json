@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 402,
+      "line": 406,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.FixedFanOpenDomain",
       "snippet": "(∀ e : WEdge o, 0 < u (Sum.inl e) ∧ u (Sum.inl e) < Real.pi - angleAt θ₀ o e.1.1 e.1.2) ∧",
@@ -17,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 616,
+      "line": 620,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.IsSemicircleFanOrder",
       "snippet": "(ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}) : Prop :=",
@@ -31,7 +31,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 109,
+      "line": 113,
       "kind": "division_operator",
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "snippet": "Real.arccos (dot / (Real.sqrt nj * Real.sqrt nk)) = angleAt θ i j k",
@@ -46,7 +46,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 109,
+      "line": 113,
       "kind": "junk_value_api",
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "api": "Real.sqrt",
@@ -61,7 +61,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 105,
+      "line": 109,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "snippet": "let dot := ∑ m : Fin d, (p j m - p i m) * (p k m - p i m)",
@@ -72,7 +72,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 541,
+      "line": 545,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.branchCodeRank4",
       "snippet": "12 - Module.finrank ℝ (BranchCodeHomSpace4 code)",
@@ -86,7 +86,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 422,
+      "line": 426,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.fixedFanTable",
       "snippet": "Real.pi - angleAt θ₀ o c a -",
@@ -97,7 +97,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 249,
+      "line": 253,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.lengthDiffMap",
       "snippet": "x ⟨(j, k), c.1.2.2⟩ - x base",
@@ -108,7 +108,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 266,
+      "line": 270,
       "kind": "junk_value_api",
       "declaration": "PlanarAngleRealizability.logSineDiffVec",
       "api": "Real.log",
@@ -123,7 +123,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 266,
+      "line": 270,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.logSineDiffVec",
       "snippet": "Real.log (Real.sin (angleAt θ i j k)) - Real.log (Real.sin (angleAt θ k i j))",
@@ -134,7 +134,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 624,
+      "line": 628,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.lowerBoundM",
       "snippet": "|angleAt θ i v j - angleAt θ i v k|",
@@ -145,7 +145,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 46,
+      "line": 50,
       "kind": "junk_value_api",
       "declaration": "PlanarAngleRealizability.norm2",
       "api": "Real.sqrt",
@@ -160,7 +160,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 57,
+      "line": 61,
       "kind": "division_operator",
       "declaration": "PlanarAngleRealizability.realizedAngle",
       "snippet": "(dot2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) /",
@@ -175,7 +175,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 218,
+      "line": 222,
       "kind": "junk_value_api",
       "declaration": "PlanarAngleRealizability.sineLogY",
       "api": "Real.log",
@@ -190,7 +190,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 218,
+      "line": 222,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.sineLogY",
       "snippet": "Real.log (Real.sin (angleAt θ b a c)) - Real.log (Real.sin (angleAt θ c a b))",
@@ -201,7 +201,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 212,
+      "line": 216,
       "kind": "division_operator",
       "declaration": "PlanarAngleRealizability.sineRatioProd",
       "snippet": "(Real.sin (angleAt θ b a c) / Real.sin (angleAt θ b a d')) *",
@@ -216,7 +216,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 214,
+      "line": 218,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.sineRatioProd",
       "snippet": "(Real.sin (angleAt θ d' a b) / Real.sin (angleAt θ d' a c)) - 1",
@@ -227,7 +227,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 707,
+      "line": 711,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
       "snippet": "(N - 2).choose 2 ≤ J.card) ∧",
@@ -241,7 +241,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 728,
+      "line": 732,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
       "snippet": "let L := M - Module.finrank ℝ (LinearHomSpace (chirotope p_ref) r)",
@@ -255,7 +255,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 770,
+      "line": 774,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
       "snippet": "let R := 2 * N.choose 3 + 1 - N.choose 2",
@@ -269,7 +269,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 859,
+      "line": 863,
       "kind": "division_operator",
       "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
       "snippet": "(∀ idx : AngleTriple 4, |θ idx - θ₀ idx| < 2 * δ / 3) →",
@@ -284,7 +284,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 856,
+      "line": 860,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
       "snippet": "∀ δ : ℝ, (∀ idx : AngleTriple 4, δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) →",
@@ -295,7 +295,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 822,
+      "line": 826,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
       "snippet": "let R := 2 * N.choose 3 + 1 - N.choose 2",
@@ -309,7 +309,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 936,
+      "line": 940,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
       "snippet": "(∀ (θ : AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),",
@@ -323,7 +323,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 629,
+      "line": 633,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.upperBoundM",
       "snippet": "(2 * Real.pi - angleAt θ i v j - angleAt θ i v k)",
@@ -334,7 +334,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 553,
+      "line": 557,
       "kind": "division_operator",
       "declaration": "PlanarAngleRealizability.witnessTablePi6",
       "snippet": "let unit := Real.pi / 6",
@@ -349,7 +349,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 298,
+      "line": 302,
       "kind": "nat_truncating_sub",
       "declaration": "PlanarAngleRealizability.yCoeff",
       "snippet": "pos_b - pos_c",
