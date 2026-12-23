@@ -11,6 +11,12 @@ and establishing complete reference-free criteria from a single planar fan, unif
 hub budgets, exact four-point branch-code classification, directed circular-order propagation,
 and a reduced semicircular middle-comparison criterion.
 
+**Form of the linear system.** Conjecture 1 states its single-point equations as sums of adjacent
+angles along arcs. The compared theorems take them in the signed form `(S)` (`SatisfiesS` in
+`Challenge.lean`), with one equation for each vertex and each triple of its neighbors. The
+companion paper argues in prose, in its section on single-point equivalence, that the two
+descriptions agree. That step is not formalized here.
+
 `Solution.lean` and the audited library modules under `PlanarAngleRealizability/` prove all `9`
 compared theorems (`C1`–`C9`) with `0 sorry`, `0 native_decide`, `0` external hypotheses, and
 only Lean's three standard axioms `{propext, Quot.sound, Classical.choice}`. Independent

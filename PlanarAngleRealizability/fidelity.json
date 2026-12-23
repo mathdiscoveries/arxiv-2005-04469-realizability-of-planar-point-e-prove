@@ -1,118 +1,119 @@
 {
   "schema_version": 2,
-  "target": "PlanarAngleRealizability",
-  "spec_module": "Challenge",
-  "sources_sha256": "22ff49b2c38c327f3b6049b845b7ac49f43c01f1f427a57a82c210b5fea8b147",
   "discipline": "pure-math",
+  "sources_sha256": "22ff49b2c38c327f3b6049b845b7ac49f43c01f1f427a57a82c210b5fea8b147",
   "scope": {
     "axiom_reports": 202,
-    "specification_definitions": 72,
+    "specification_definitions": 75,
     "compared_theorems": 9,
     "supporting": 193,
-    "note": "axiom_reports counts the 202 explicitly listed #print axioms queries in Verify.lean, not every public declaration in Mathlib or Sanity."
+    "note": "Verify.lean lists 202 distinct axiom queries for 9 compared and 193 supporting results. Private helpers and definitions need not have standalone queries. The receipt counts 75 specification definition checks. The packet and backtranslation expose 72 named definitions and abbreviations. Grades cover C1–C9 in the informal claim ledger with (S) as the branch rule."
   },
-  "open_problems": [],
-  "external_hypotheses": [],
-  "out_of_scope_note": "Complete strict inner angles and general position only. Degeneracies and missing angles are excluded. Reference equations use the corrected adjacent sums and rooted triangles on a fixed branch. Clockwise pooling can fail. The 37-code census and 2δ/3 radius are four-point results.",
   "verdict": "PASS",
   "blocking_reds": 0,
   "claims": [
     {
+      "id": "C1",
       "claim_id": "C1",
-      "informal_statement": "For every `N ≥ 3`, every noncollinear reference configuration `p_ref` with signs `χ = chirotope p_ref`, every root `r`, every choice of one ordering per four-set, and every valid angle table `θ`: `SatisfiesS χ θ ∧ SatisfiesTr r θ` plus the sine-law test `(5)` on all four-sets holds if and only if there is a noncollinear planar realization `p` of `θ` with `chirotope p = χ`, and any two realizations of `θ` are similar (translations, positive scaling, orthogonal maps including reflections). Unrestricted planar realizability is equivalent to existence of a passing branch, and sufficiency holds for `(S)` defined by any alternating triple-sign assignment `χ` without presupposing realizability of `χ`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `N ≥ 3`, every noncollinear reference configuration `p_ref` with signs `χ = chirotope p_ref`, every root `r`, every choice of one ordering per four-set, and every valid angle table `θ`: `SatisfiesS χ θ ∧ SatisfiesTr r θ` plus the sine-law test `(5)` on all four-sets holds if and only if there is a noncollinear planar realization `p` of `θ` with `chirotope p = χ`, and any two realizations of `θ` are similar (translations, positive scaling, orthogonal maps including reflections). Unrestricted planar realizability is equivalent to existence of a passing branch, and sufficiency holds for `(S)` defined by any alternating triple-sign assignment `χ` without presupposing realizability of `χ`.",
       "lean_theorem": "PlanarAngleRealizability.theorem1_part1_reference_conjecture",
       "lean_statement_sha256": "e6814816c7daf5ced6d059bb433080ecb548b967a4387f77b671479447897e55",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem1_part1_reference_conjecture"
     },
     {
+      "id": "C2",
       "claim_id": "C2",
-      "informal_statement": "For every `N ≥ 3`, alternating `χ`, root `r`, and valid `θ`: `SatisfiesS χ θ ∧ SatisfiesTr r θ` implies all triangle sums `(T)` and makes all hub choices on each four-set equivalent as zero tests (`sineLogF = 0`). Fix any pivot `o` and subset `J` of triples in `W = V \\ {o}` (with one arbitrary hub per `{o} ∪ t`). On every reference branch `χ = chirotope p_ref`, passing `A_χ θ = b_χ` and the tests on `J` guarantees realizability for all valid inputs on that branch if and only if the oriented boundaries of `J` span the real cycle space of `K_W`. The minimum cardinality of a sufficient `J` is `(N - 2).choose 2`, attained by all triples through any fixed `s ∈ W`. Whenever the boundaries of `J` fail to span the cycle space, every realizable table `θ₀` on that branch has valid non-realizable inputs on that branch passing all tests on `J` (at any chosen hub per four-set) arbitrarily close to `θ₀` in `L∞`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `N ≥ 3`, alternating `χ`, root `r`, and valid `θ`: `SatisfiesS χ θ ∧ SatisfiesTr r θ` implies all triangle sums `(T)` and makes all hub choices on each four-set equivalent as zero tests (`sineLogF = 0`). Fix any pivot `o` and subset `J` of triples in `W = V \\ {o}` (with one arbitrary hub per `{o} ∪ t`). On every reference branch `χ = chirotope p_ref`, passing `A_χ θ = b_χ` and the tests on `J` guarantees realizability for all valid inputs on that branch if and only if the oriented boundaries of `J` span the real cycle space of `K_W`. The minimum cardinality of a sufficient `J` is `(N - 2).choose 2`, attained by all triples through any fixed `s ∈ W`. Whenever the boundaries of `J` fail to span the cycle space, every realizable table `θ₀` on that branch has valid non-realizable inputs on that branch passing all tests on `J` (at any chosen hub per four-set) arbitrarily close to `θ₀` in `L∞`.",
       "lean_theorem": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
       "lean_statement_sha256": "ba49b81e88e6a3d0796bb56a99495f4cec55247ff0566501e5d160f523fea6a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem1_part2_pivot_cycle_span"
     },
     {
+      "id": "C3",
       "claim_id": "C3",
-      "informal_statement": "On any reference branch `χ = chirotope p_ref` (`N ≥ 3`), the linear system `A_χ` has exact real rank `L = N * (N - 2).choose 2 + (N - 1).choose 2 = M - N.choose 2 + 1` (with `M = N * (N - 1).choose 2`). Moreover, the full affine solution space `{θ : AngleData N | SatisfiesS χ θ ∧ SatisfiesTr r θ}` (before angle bounds) equals the affine hull (`affineSpan ℝ`) of the realizable angle tables on branch `χ`, even when restricted to configurations in any open neighborhood `∀ i, norm2 (p i - p_ref i) < ε` of `p_ref`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "On any reference branch `χ = chirotope p_ref` (`N ≥ 3`), the linear system `A_χ` has exact real rank `L = N * (N - 2).choose 2 + (N - 1).choose 2 = M - N.choose 2 + 1` (with `M = N * (N - 1).choose 2`). Moreover, the full affine solution space `{θ : AngleData N | SatisfiesS χ θ ∧ SatisfiesTr r θ}` (before angle bounds) equals the affine hull (`affineSpan ℝ`) of the realizable angle tables on branch `χ`, even when restricted to configurations in any open neighborhood `∀ i, norm2 (p i - p_ref i) < ε` of `p_ref`.",
       "lean_theorem": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
       "lean_statement_sha256": "cf48daec6cf3db5c64de9148ed9806c95f7b5ed2813bb620797a697542486ef3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem1_part3_rank_and_affine_hull"
     },
     {
+      "id": "C4",
       "claim_id": "C4",
-      "informal_statement": "At `N = 4`, the ordered point sets `((0,0), (9,0), (0,9), (3,3))` and `((0,0), (0,9), (3,3), (9,0))` are noncollinear, have identical directed circular/clockwise neighbor lists at every vertex, have distinct linear branch systems (`444*` vs `33*3`), and the affine hull of the union of their two branch affine spaces equals exactly `{θ : AngleData 4 | SatisfiesT θ}`. Furthermore, there exists a valid angle table satisfying `(T)` and passing a four-set test (indeed two hubs) that is not planar-realizable.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "At `N = 4`, the ordered point sets `((0,0), (9,0), (0,9), (3,3))` and `((0,0), (0,9), (3,3), (9,0))` are noncollinear, have identical directed circular/clockwise neighbor lists at every vertex, have distinct linear branch systems (`444*` vs `33*3`), and the affine hull of the union of their two branch affine spaces equals exactly `{θ : AngleData 4 | SatisfiesT θ}`. Furthermore, there exists a valid angle table satisfying `(T)` and passing a four-set test that is not planar-realizable.",
       "lean_theorem": "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity",
       "lean_statement_sha256": "9142c6ea78896fece777e15b22542f19c68cd5d806129f96b152170eaf063416",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C5",
-      "informal_statement": "For every `N ≥ 3`, `ker B` consists exactly of constant edge vectors (`finrank = 1`), the hub-test rows `(F)` span `ker Bᵀ` of dimension `R = 2 * N.choose 3 + 1 - N.choose 2 = (N - 2).choose 2 + 2 * (N - 1).choose 3`, and for every `o : Fin N` and `s ≠ o`, the explicit family `{F(o; s, i, j) | i < j in W \\ {s}} ∪ {F(i; o, j, k), F(j; o, i, k) | i < j < k in W}` is a basis of `ker Bᵀ`. Under the single-fan assumptions (`HasFan θ o ∧ SatisfiesT θ`), valid `θ` is planar-realizable if and only if `∃ x, B x = d(θ)`, unique up to similarity including reflection; for every collection `Q` of hub tests, passing `Q` guarantees realizability for all valid single-fan inputs if and only if `testRank Q = R`. More precisely, for every realizable `θ₀` and every `Q`, in the open fixed-fan domain of triangle angle domains subject to `(T)` and the fixed fan table at `o`, there is a global smooth (`C^∞`) diffeomorphism on the entire open fixed-fan domain (containing `θ₀`) straightening the `Q`-passing locus to a linear subspace of codimension `testRank Q` and the realizable locus inside it to a linear subspace of codimension `R - testRank Q` (realizable dimension `N - 2`); whenever `testRank Q < R`, there exist valid single-fan tables arbitrarily close to `θ₀` with the exact same fan at `o`, passing `Q`, that admit no realization in any Euclidean dimension `ℝ^k`.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
       "is_main": true,
+      "informal_statement": "For every `N ≥ 3`, `ker B` consists exactly of constant edge vectors (`finrank = 1`), the hub-test rows `(F)` span `ker Bᵀ` of dimension `R = 2 * N.choose 3 + 1 - N.choose 2 = (N - 2).choose 2 + 2 * (N - 1).choose 3`, and for every `o : Fin N` and `s ≠ o`, the explicit family `{F(o; s, i, j) | i < j in W \\ {s}} ∪ {F(i; o, j, k), F(j; o, i, k) | i < j < k in W}` is a basis of `ker Bᵀ`. Under the single-fan assumptions (`HasFan θ o ∧ SatisfiesT θ`), valid `θ` is planar-realizable if and only if `∃ x, B x = d(θ)`, unique up to similarity including reflection; for every collection `Q` of hub tests, passing `Q` guarantees realizability for all valid single-fan inputs if and only if `testRank Q = R`. More precisely, for every realizable `θ₀` and every `Q`, in the open fixed-fan domain of triangle angle domains subject to `(T)` and the fixed fan table at `o`, there is a global real-analytic (`C^ω`, in particular `C^∞`) diffeomorphism on the entire open fixed-fan domain (containing `θ₀`) straightening the `Q`-passing locus to a linear subspace of codimension `testRank Q` and the realizable locus inside it to a linear subspace of codimension `R - testRank Q` (realizable dimension `N - 2`); whenever `testRank Q < R`, there exist valid single-fan tables arbitrarily close to `θ₀` with the exact same fan at `o`, passing `Q`, that admit no realization in any Euclidean dimension `ℝ^k`.",
       "lean_theorem": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
       "lean_statement_sha256": "b8d111b5b0e2c43a936373abd90a55353f688a4f66e66363bc1c66c11dfcaa39",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem2_rank_criterion_and_local_sharpness"
     },
     {
+      "id": "C6",
       "claim_id": "C6",
-      "informal_statement": "For every `N ≥ 4` and `k ∈ {1, 2, 3, 4}`, the maximum possible rank `testRank Q` over collections `Q` selecting at most `k` hubs per four-set equals `min R (k * N.choose 4)`. Consequently, the smallest uniform budget `k ∈ {1, 2, 3, 4}` admitting a full-rank (sufficient) choice is `3` for `N ∈ {4, 5}`, `2` for `6 ≤ N ≤ 9`, and `1` for `N ≥ 10`. Every choice of `3` distinct hubs per four-set suffices globally, whereas for every `N ≥ 4` there exists a deficient choice using `2` distinct hubs per four-set.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every `N ≥ 4` and `k ∈ {1, 2, 3, 4}`, the maximum possible rank `testRank Q` over collections `Q` selecting at most `k` hubs per four-set equals `min R (k * N.choose 4)`. Consequently, the smallest uniform budget `k ∈ {1, 2, 3, 4}` admitting a full-rank (sufficient) choice is `3` for `N ∈ {4, 5}`, `2` for `6 ≤ N ≤ 9`, and `1` for `N ≥ 10`. Every choice of `3` distinct hubs per four-set suffices globally, whereas for every `N ≥ 4` there exists a deficient choice using `2` distinct hubs per four-set.",
       "lean_theorem": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
       "lean_statement_sha256": "906aa0916df8f44ac08da74a25b9f825e7bd4b2aa6d2e188c63f6cbab76b1d89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem3_uniform_hub_budgets"
     },
     {
+      "id": "C7",
       "claim_id": "C7",
-      "informal_statement": "At `N = 4`, even with fans at all four vertices and `(T)`: every specified pair of distinct hubs admits a valid non-realizable all-fans table passing those two hubs, while any three hubs suffice. Locally, for every realizable table `θ⁰` with margin `δ = min_m {θ⁰_m, π - θ⁰_m}`, any valid table `θ` with all four fans, `(T)`, `‖θ - θ⁰‖_∞ < 2 * δ / 3`, and any single passing hub is realizable. Among the `4^4 = 256` branch codes, exactly `37` admit valid angles in `(0, π)` satisfying `(T)`: exactly `7` have rank `7` with `(T)` (`2143, 3412, 4321, *111, 2*22, 33*3, 444*`, precisely the realizable reference branches), and the remaining `30` have rank `8` with `(T)` and are the `S₄` relabelings of `2311` (24 codes) and `2341` (6 codes). The explicit `π/6` table `(1,2,1), (2,1,3), (3,1,2), (3,4,1)` is valid, satisfies `(T)` and all four fans, has code `3142`, passes hubs `0` and `1` (1-indexed `1` and `2`), fails hubs `2` and `3`, and fails `A_χ θ = b_χ` for every realizable `χ` and every `r`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "At `N = 4`, even with fans at all four vertices and `(T)`: every specified pair of distinct hubs admits a valid non-realizable all-fans table passing those two hubs, while any three hubs suffice. Locally, for every realizable table `θ⁰` with margin `δ = min_m {θ⁰_m, π - θ⁰_m}`, any valid table `θ` with all four fans, `(T)`, `‖θ - θ⁰‖_∞ < 2 * δ / 3`, and any single passing hub is realizable. Among the `4^4 = 256` branch codes, exactly `37` admit valid angles in `(0, π)` satisfying `(T)`: the `7` reference codes `2143, 3412, 4321, *111, 2*22, 33*3, 444*` have rank `7` with `(T)` and are each realized by a noncollinear configuration, and the remaining `30` have rank `8` with `(T)` and are each an `S₄` relabeling of `2311` or `2341`. The explicit `π/6` table `(1,2,1), (2,1,3), (3,1,2), (3,4,1)` is valid, satisfies `(T)` and all four fans, has code `3142`, passes hubs `0` and `1` (1-indexed `1` and `2`), fails hubs `2` and `3`, and fails `A_χ θ = b_χ` for every realizable `χ` and every `r`.",
       "lean_theorem": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
       "lean_statement_sha256": "d6de19a297617c17a5fd6c134168096a178fcb980f31b03b0f7cc08cf7f41ee1",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C8",
-      "informal_statement": "On `N = 4` noncollinear configurations, the four directed circular neighbor lists distinguish convex position from a triangle with an interior point, and in convex position uniquely determine the cyclic hull order. For general `N ≥ 4` in general position, if `v` is extreme with successive CCW bounding hull neighbors `u, w` and there is a fourth extreme vertex `x`, then in every noncollinear configuration `q` with the same directed circular neighbor lists at every vertex, the CCW sector from `u` to `w` at `v` containing `x` is short (`< π`) and strictly contains every other neighbor, and all oriented triple signs agree (`chirotope q = chirotope p`). For an unsigned fan at `v`, membership of ray `x` in the open short arc between `u` and `w` is equivalent to `θ_v(u, x) + θ_v(x, w) = θ_v(u, w)`. Moreover, identical directed circular lists can occur for different triangular hulls, and at `N = 4` independent fans with the circular lists of a convex quadrilateral, `(T)`, and two passing hub tests need not obey the convex short arcs.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
       "is_main": true,
+      "informal_statement": "On `N = 4` noncollinear configurations, the four directed circular neighbor lists distinguish convex position from a triangle with an interior point, and in convex position uniquely determine the cyclic hull order. For general `N ≥ 4` in general position, if `v` is extreme with successive CCW bounding hull neighbors `u, w` and there is a fourth extreme vertex `x`, then in every noncollinear configuration `q` with the same directed circular neighbor lists at every vertex, the CCW sector from `u` to `w` at `v` containing `x` is short (`< π`) and strictly contains every other neighbor, and all oriented triple signs agree (`chirotope q = chirotope p`). For an unsigned fan at `v`, membership of ray `x` in the open short arc between `u` and `w` is equivalent to `θ_v(u, x) + θ_v(x, w) = θ_v(u, w)`. Moreover, the configurations `twinConfig1` and `twinConfig2` of `C4` have identical directed circular lists but different chirotopes, and at `N = 4` there exist a valid table satisfying `(T)` and passing two hub tests, and independent fans for it with the circular lists of a convex quadrilateral, for which the convex short-arc equation fails at one vertex.",
       "lean_theorem": "PlanarAngleRealizability.theorem4_part1_circular_orders",
       "lean_statement_sha256": "2efa7f83883882c92e386c6c64dd095b6795448e0d03ab51934b021383afe6c4",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C9",
-      "informal_statement": "Under the single-fan assumptions at `v` (`HasFan θ v ∧ SatisfiesT θ`) with the fan lying in an open semicircle ordered along its spanning short arc by `ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}`, realizability of `θ` is equivalent to the first-group basis hub tests `F(v; s, i, j) = 0` together with `(M)` (`A_a ≥ L_a ∧ A_c ≥ L_c ∧ A_b ≥ U_b`) for every ordered triple `a < b < c` in `ord`. Every finite noncollinear configuration (`N ≥ 3`) possesses an extreme vertex `v` whose rays to all other vertices lie in an open semicircle. When all vertices have fans (`∀ i, HasFan θ i`), the endpoint inequalities `A_a ≥ L_a` and `A_c ≥ L_c` hold automatically, and at each middle position `b` with nonempty earlier and later sides it suffices to test `A_b ≥ U_b` on any spanning tree of the complete bipartite graph joining earlier to later labels, totaling `(N - 2).choose 2` hub tests and `(N - 3)^2` middle comparisons.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
       "is_main": true,
+      "informal_statement": "Under the single-fan assumptions at `v` (`HasFan θ v ∧ SatisfiesT θ`) with the fan lying in an open semicircle ordered along its spanning short arc by `ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}`, realizability of `θ` is equivalent to the first-group basis hub tests `F(v; s, i, j) = 0` together with `(M)` (`A_a ≥ L_a ∧ A_c ≥ L_c ∧ A_b ≥ U_b`) for every ordered triple `a < b < c` in `ord`. Every finite noncollinear configuration (`N ≥ 3`) possesses an extreme vertex `v` whose rays to all other vertices lie in an open semicircle. When all vertices have fans (`∀ i, HasFan θ i`), it suffices, in addition to the first-group hub tests at `v`, to test `A_b ≥ U_b` at each middle position `b` with nonempty earlier and later sides on any spanning tree of the complete bipartite graph joining earlier to later labels, totaling `(N - 2).choose 2` hub tests and `(N - 3)^2` middle comparisons.",
       "lean_theorem": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
       "lean_statement_sha256": "09de54d0ab37032c64763dead63abd8da70a5c3604f1ca1ffa9e82748057a339",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PlanarAngleRealizability.Sanity.hyp_theorem4_part2_middle_comparison_and_spanning_trees"
     }
@@ -121,787 +122,139 @@
     {
       "declaration": "PlanarAngleRealizability.FixedFanOpenDomain",
       "kind": "nat_truncating_sub",
-      "justification": "The endpoint π−θ₀ is a real difference, positive by validity of the realized pivot row."
+      "justification": "The endpoint π minus the fixed angle is real. The strict domain inequalities bound the free angle by this endpoint."
     },
     {
       "declaration": "PlanarAngleRealizability.IsSemicircleFanOrder",
       "kind": "nat_truncating_sub",
-      "justification": "The pivot itself implies N≥1 and C9 imposes N≥3. Fin (N−1) has exactly the neighbor count."
+      "justification": "A label v in Fin N entails N ≥ 1. C9 has N ≥ 3, so N − 1 counts precisely the other labels."
     },
     {
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "kind": "division_operator",
-      "justification": "Strict dot² < nj·nk with both factors sums of squares forces both square roots positive."
+      "justification": "The strict Gram inequality makes the product of the two sums of squares positive. Both norms in the divisor are therefore positive on every tested triple."
     },
     {
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "kind": "junk_value_api",
-      "justification": "Nonnegative radicands and strict Gram inequality keep the cosine in (−1,1). Dimensions zero and one cannot satisfy the strict inequality on a triple."
+      "justification": "Each square root takes a sum of real squares. Strict Gram positivity excludes a zero length even when the dimension parameter is small."
     },
     {
       "declaration": "PlanarAngleRealizability.RealizableInDim",
       "kind": "nat_truncating_sub",
-      "justification": "All coordinate differences are real. Fin d is only the summation index."
+      "justification": "The differences of coordinates of p in the dot product and both squared lengths are real subtractions."
     },
     {
       "declaration": "PlanarAngleRealizability.branchCodeRank4",
       "kind": "nat_truncating_sub",
-      "justification": "The homogeneous space is a submodule of the 12-dimensional real table space, so nullity cannot exceed 12."
+      "justification": "The homogeneous space is a submodule of the real functions on 4 times C(3,2) = 12 indices. Its dimension is at most 12."
     },
     {
       "declaration": "PlanarAngleRealizability.fixedFanTable",
       "kind": "nat_truncating_sub",
-      "justification": "All complements are real. Membership in the open domain ensures a positive remainder in every triangle."
+      "justification": "Reconstruction subtracts real angle coordinates from π. The fixed-fan domain ensures the remaining angle is positive."
     },
     {
       "declaration": "PlanarAngleRealizability.lengthDiffMap",
       "kind": "nat_truncating_sub",
-      "justification": "Edge values are real, so negative differences survive in both slots."
+      "justification": "The map subtracts the real value of the base edge from another real edge value, allowing signed differences."
     },
     {
       "declaration": "PlanarAngleRealizability.logSineDiffVec",
       "kind": "junk_value_api",
-      "justification": "The sorted triangle is distinct and C5 takes valid data, making all three sine arguments of log strictly positive."
+      "justification": "At valid tables all three sorted labels are distinct and every opposite angle is strictly between 0 and π. Both logarithm arguments are positive sines."
     },
     {
       "declaration": "PlanarAngleRealizability.logSineDiffVec",
       "kind": "nat_truncating_sub",
-      "justification": "The subtracted logarithms are real numbers and may have either order."
+      "justification": "The two log-sine coordinates and the base log-sine are real numbers. Their differences retain negative values."
     },
     {
       "declaration": "PlanarAngleRealizability.lowerBoundM",
       "kind": "nat_truncating_sub",
-      "justification": "Absolute value follows real subtraction so either ordering of P and Q works."
+      "justification": "The absolute value is taken after subtracting two real angles, so either order of the two angles is permitted."
     },
     {
       "declaration": "PlanarAngleRealizability.norm2",
       "kind": "junk_value_api",
-      "justification": "The radicand is a sum of real squares. Even at zero its square root is genuine."
+      "justification": "The radicand is the sum of two real squares and cannot be negative. The norm at zero is correctly zero."
     },
     {
       "declaration": "PlanarAngleRealizability.realizedAngle",
       "kind": "division_operator",
-      "justification": "Nonzero determinant on the indexed triple makes both norms positive and gives strict Cauchy–Schwarz. The totalized zero-ray case is excluded."
+      "justification": "On indices of a noncollinear realization the determinant is nonzero. Both ray lengths are positive and the planar Gram identity gives a normalized dot product strictly between −1 and 1."
     },
     {
       "declaration": "PlanarAngleRealizability.sineLogY",
       "kind": "junk_value_api",
-      "justification": "Valid distinct angles have positive sine. Ordering guards, hub tuples, star exclusions and the fixed-domain reconstruction ensure this for all uses."
+      "justification": "The log zero tests use distinct labels and valid angles, so both sines are strictly positive. Real.log at zero is unused in those tests."
     },
     {
       "declaration": "PlanarAngleRealizability.sineLogY",
       "kind": "nat_truncating_sub",
-      "justification": "Signed log ratios use real subtraction and preserve antisymmetry."
+      "justification": "The difference of the two real logarithms is real and can have either sign."
     },
     {
       "declaration": "PlanarAngleRealizability.sineRatioProd",
       "kind": "division_operator",
-      "justification": "C1 requires a permutation of distinct labels and valid data. C4 uses the valid π/6 table. All denominator sines are positive."
+      "justification": "Each denominator is a sine of a valid angle on distinct labels in the four-set test. Such sines are strictly positive."
     },
     {
       "declaration": "PlanarAngleRealizability.sineRatioProd",
       "kind": "nat_truncating_sub",
-      "justification": "The product is real, so subtracting one retains negative residuals."
+      "justification": "Subtracting one from a real sine ratio product gives a signed real residual."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
       "kind": "nat_truncating_sub",
-      "justification": "N≥3 permits N−2. Choosing two from one gives zero at the triangle boundary, as required."
+      "justification": "C2 assumes N ≥ 3. The argument N − 2 of the binomial count is positive, and at N = 3 there are zero pairs."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
       "kind": "nat_truncating_sub",
-      "justification": "N≥3 guards both label counts and submodule dimension is at most M. The alternative identity uses addition."
+      "justification": "N ≥ 3 protects N − 1 and N − 2. The homogeneous submodule has dimension at most M, so the codimension subtraction is exact. The alternative rank identity is additive."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
       "kind": "nat_truncating_sub",
-      "justification": "At N=3 the numerator count 2·C(N,3)+1 equals C(N,2). For N≥4 the ratio 2·C(N,3)/C(N,2)=2(N−2)/3 exceeds one. N−2 and N−1 are safe."
+      "justification": "N ≥ 3 bounds all label offsets. At N = 3 the numerator count 2 C(N,3) + 1 equals C(N,2). For N ≥ 4 even 2 C(N,3) ≥ C(N,2). The chart uses additive dimension equalities."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
       "kind": "division_operator",
-      "justification": "The radius divides a real number by 3. Taking the actual positive minimum satisfies every margin bound."
+      "justification": "The strict radius bound divides the real quantity 2δ by the positive real constant 3."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
       "kind": "nat_truncating_sub",
-      "justification": "The margin π−θ₀ and entry differences are real. The code remainder is finite-set difference."
+      "justification": "The upper margin is π minus a real realized angle. Coordinate differences inside absolute values are also real."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
       "kind": "nat_truncating_sub",
-      "justification": "N≥4 gives 2·C(N,3)≥C(N,2) by the ratio 2(N−2)/3, even before adding one."
+      "justification": "For N ≥ 4 the identity 2 C(N,3) = 2(N − 2) C(N,2)/3 gives 2 C(N,3) ≥ C(N,2). Adding one before subtracting preserves the intended rank."
     },
     {
       "declaration": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
       "kind": "nat_truncating_sub",
-      "justification": "N≥3 guards N−1 and N−3. The endpoint test adds one to a natural index value without Fin wraparound."
+      "justification": "N ≥ 3 bounds the offsets 1, 2 and 3. At equality no interior position exists and both test counts vanish."
     },
     {
       "declaration": "PlanarAngleRealizability.upperBoundM",
       "kind": "nat_truncating_sub",
-      "justification": "Both subtractions are real, and P,Q<π make the complement positive."
+      "justification": "The folded angle is obtained by real subtraction from 2π, with both inputs real angles."
     },
     {
       "declaration": "PlanarAngleRealizability.witnessTablePi6",
       "kind": "division_operator",
-      "justification": "The divisor is the nonzero real numeral 6. Each canonical multiplier is between 1 and 4."
+      "justification": "The unit uses real division of π by the nonzero constant 6."
     },
     {
       "declaration": "PlanarAngleRealizability.yCoeff",
       "kind": "nat_truncating_sub",
-      "justification": "Both indicators are real, so 0−1 gives −1 and the row orientation is preserved."
+      "justification": "The two indicators are real values. Subtraction permits the negative coefficient −1 required by the oriented row."
     }
   ],
-  "domain_model_checks": [
-    {
-      "decl": "PlanarAngleRealizability.IsRealizable",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Existential quantification over all labeled planar configurations leaves scale, placement and signs free."
-    },
-    {
-      "decl": "PlanarAngleRealizability.Realizes",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "General position and equality on the entire table enforce every angle simultaneously."
-    },
-    {
-      "decl": "PlanarAngleRealizability.realizedTable",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Every canonical triple receives its geometric angle. The enclosing reference or realization supplies general position."
-    },
-    {
-      "decl": "PlanarAngleRealizability.realizedAngle",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Independent rays give a normalized dot product strictly between −1 and 1. Principal arccosine selects the smaller angle."
-    },
-    {
-      "decl": "PlanarAngleRealizability.norm2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The nonnegative square root of squared Euclidean length gives the ordinary norm."
-    },
-    {
-      "decl": "PlanarAngleRealizability.normSq2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Both coordinate squares contribute, as in the self dot product."
-    },
-    {
-      "decl": "PlanarAngleRealizability.sub2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Componentwise first minus second gives the ray from i to j on inputs p j and p i."
-    },
-    {
-      "decl": "PlanarAngleRealizability.dot2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Both coordinate products are summed with the Euclidean metric."
-    },
-    {
-      "decl": "PlanarAngleRealizability.AngleTriple",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Only the neighbor pair is sorted. Excluding the vertex leaves N·C(N−1,2) entries."
-    },
-    {
-      "decl": "PlanarAngleRealizability.AngleData",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All real functions on the canonical indices preserve the full unbounded affine space in C3."
-    },
-    {
-      "decl": "PlanarAngleRealizability.NoThreeCollinear",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Nonzero determinants exclude collinearity and any collision by extending the pair to a third label for N≥3."
-    },
-    {
-      "decl": "PlanarAngleRealizability.det2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The ordered cross product is positive on a counterclockwise short turn."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsAltSign",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Cyclic invariance and last-pair negation generate alternation on distinct triples without requiring realizability."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SimilarConfigs",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Dot preservation on the plane gives an orthogonal endomorphism of either determinant sign. Translation and positive scaling are free."
-    },
-    {
-      "decl": "PlanarAngleRealizability.sineRatioProd",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The three directed sine quotients match (5) term by term. Subtraction of one makes zero the passing value."
-    },
-    {
-      "decl": "PlanarAngleRealizability.angleAt",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Sorting only the neighbors gives their required symmetry. Repeated labels return zero outside the angle index set."
-    },
-    {
-      "decl": "PlanarAngleRealizability.chirotope",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Three cases implement the determinant sign and force zero for repeated labels."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesLinear",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All local rows and just the chosen root triangles are combined. Validity remains separate."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesTr",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The root is first and the other two labels distinct from it and each other. Symmetry only duplicates rows."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesS",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each sorted neighbor triple contributes the signed cycle jk, kl, lj. Only three equal signs trigger the signed full turn."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsValidAngleData",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Strict bounds on every coordinate exclude zero and straight angles."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsValidQuadOrdering",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Distinctness and finite-set equality permit all 24 permutations independently on each four-set."
-    },
-    {
-      "decl": "PlanarAngleRealizability.QuadIdx",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Increasing quadruples enumerate all four-sets without choosing a hub."
-    },
-    {
-      "decl": "PlanarAngleRealizability.cycleSpaceW",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(2), pivot graph",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Zero net incidence at every nonpivot vertex is the full real cycle space."
-    },
-    {
-      "decl": "PlanarAngleRealizability.incMapW",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(2), pivot graph",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each real incidence column has +1 at the head, −1 at the tail and zero elsewhere."
-    },
-    {
-      "decl": "PlanarAngleRealizability.WEdge",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(2), pivot graph",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Increasing edges omit the pivot at both ends and orient from smaller to larger."
-    },
-    {
-      "decl": "PlanarAngleRealizability.triBoundaryW",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(2), pivot graph",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Coefficients +1 on ij and jk and −1 on ik give a closed loop whose reversal preserves span."
-    },
-    {
-      "decl": "PlanarAngleRealizability.WTri",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(2), pivot graph",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Strict ordering and three pivot exclusions give precisely the eligible triples."
-    },
-    {
-      "decl": "PlanarAngleRealizability.sineLogF",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The cyclic bc, cd, db sum logs the positive product before subtraction of one."
-    },
-    {
-      "decl": "PlanarAngleRealizability.sineLogY",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The angle at b is opposite ac and that at c opposite ab. Their log difference cancels the base."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesT",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Every distinct triple gives three angles at different vertices summing to π."
-    },
-    {
-      "decl": "PlanarAngleRealizability.LinearHomSpace",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 14–45, (S), (T), (T_r), (5) and Theorem 1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Zeroing both right sides gives exactly the kernel for the rank in Theorem 1(3)."
-    },
-    {
-      "decl": "PlanarAngleRealizability.witnessTablePi6",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All twelve cases match the lexicographic rows 121, 213, 312, 341 in π/6 units. No canonical index reaches the fallback."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesBranchCode4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each row totals 2π for a star and twice the angle opposite the designated middle ray otherwise."
-    },
-    {
-      "decl": "PlanarAngleRealizability.offDiagAngle4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Omitting i and j leaves one increasing neighbor pair. The diagonal contributes zero to row sums."
-    },
-    {
-      "decl": "PlanarAngleRealizability.BranchCode4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Four independent choices at each vertex give 256 functions. A fixed point means star."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SameCircularOrders",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Ordered neighbor triples determine the cyclic list up to rotation. Simultaneous convention reversal preserves equality."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsCCWTripleAt",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Among three cyclic gaps of a CCW triple at most one exceeds π. None equals π in general position, so the sign majority detects the direction."
-    },
-    {
-      "decl": "PlanarAngleRealizability.twinConfig2",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The second labeling places the same centroid at zero-based index 2 and (9,0) last."
-    },
-    {
-      "decl": "PlanarAngleRealizability.twinConfig1",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Labels list the specified triangle followed by its centroid (3,3)."
-    },
-    {
-      "decl": "PlanarAngleRealizability.RealizableInDim",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Finite real coordinate sums give the Euclidean metric for every d. Strict Gram positivity excludes precisely degenerate triples."
-    },
-    {
-      "decl": "PlanarAngleRealizability.fixedFanTable",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The pivot row is copied unchanged. Sorted free angles and the remaining π-complement reconstruct each triangle."
-    },
-    {
-      "decl": "PlanarAngleRealizability.FixedFanCoord",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Triangles through o have one free angle after fixing the pivot angle. Each other triangle has two."
-    },
-    {
-      "decl": "PlanarAngleRealizability.FixedFanOpenDomain",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Open intervals through o and open two-angle simplices elsewhere ensure exactly the strict triangle bounds."
-    },
-    {
-      "decl": "PlanarAngleRealizability.toFixedFanCoord",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The smaller nonpivot vertex supplies the edge slot and the first two vertices the free triangle slots, inverse to reconstruction with fixed fan and T."
-    },
-    {
-      "decl": "PlanarAngleRealizability.testRank",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Real dimension of the span of selected rows gives r(Q), insensitive to repeated rows."
-    },
-    {
-      "decl": "PlanarAngleRealizability.hubRow",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Adding three coefficient rows follows the same directed cycle as the logarithmic test."
-    },
-    {
-      "decl": "PlanarAngleRealizability.yCoeff",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "On the matching triangle the slot indicator for b minus that for c implements d_ac−d_ab with base coordinate zero."
-    },
-    {
-      "decl": "PlanarAngleRealizability.TriIdx",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Increasing triples represent every triangle once independently of the angle vertex."
-    },
-    {
-      "decl": "PlanarAngleRealizability.TriCoord",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Slots jk and ik use base ij. Every alternative base gives an invertible difference-coordinate change."
-    },
-    {
-      "decl": "PlanarAngleRealizability.hubTuple",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The selected vertex is first and the rest sorted, fixing one cyclic orientation up to row sign."
-    },
-    {
-      "decl": "PlanarAngleRealizability.HubSpec",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A four-set paired with a position selects any of its four hubs."
-    },
-    {
-      "decl": "PlanarAngleRealizability.PassesHubSpec",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Logarithmic zero on the canonical tuple is equivalent to product one for valid entries."
-    },
-    {
-      "decl": "PlanarAngleRealizability.logSineDiffVec",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Log-sines opposite jk and ik each subtract the log-sine opposite ij."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SingleFanAssumptions",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Ambient validity accompanies T and a fan at o. Additional fans are allowed."
-    },
-    {
-      "decl": "PlanarAngleRealizability.HasFan",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Simultaneous planar unit vectors match all neighbor cosines. Valid angles give two independent rays, hence Gram rank two."
-    },
-    {
-      "decl": "PlanarAngleRealizability.explicitBasisHubs",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The pivot group contains s. The other group includes o and selects precisely the two nonmaximal hubs among the other labels."
-    },
-    {
-      "decl": "PlanarAngleRealizability.lengthDiffMap",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 58–87, single fan, (F), B and Theorem 2",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Both nonbase edge values subtract x_ij in the same slot order as the data."
-    },
-    {
-      "decl": "PlanarAngleRealizability.EdgeIdx",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md lines 7–13, complete data and planar realization",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Increasing pairs represent all undirected edges exactly once."
-    },
-    {
-      "decl": "PlanarAngleRealizability.branchCodeRank4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Rank of the combined rows is twelve minus their nullity."
-    },
-    {
-      "decl": "PlanarAngleRealizability.BranchCodeHomSpace4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Homogenization removes constant full turns and triangle totals while retaining variable twice-angle terms."
-    },
-    {
-      "decl": "PlanarAngleRealizability.ReferenceCodes4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Three double transpositions and four constant functions translate to 2143, 3412, 4321, *111, 2*22, 33*3 and 444*."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsFeasibleCode4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 3, four-point codes and table",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Existence requires valid angles, T and the code equations only, preserving feasible false positives."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsExtremeVertex",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A strictly minimizing linear functional exposes precisely a vertex of a finite convex hull by strict separation."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsHullSector",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Positive endpoint determinant selects the short CCW sector. Strict interior determinants make both boundary rays supporting edges."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsConvexCycle4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The four positive turns place both remaining points left of each directed edge, giving the convex CCW cycle."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsConvexQuad4",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 1(4) and Theorem 4, directed orders and sectors",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Existence over all ordered distinct labels covers every convex hull labeling."
-    },
-    {
-      "decl": "PlanarAngleRealizability.upperBoundM",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 4, semicircular order, (M) and tree reduction",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The lesser of the sum and its full-turn complement gives the short distance for rays on opposite sides."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsConnectedCrossGraph",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 4, semicircular order, (M) and tree reduction",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Edges cross the middle position and undirected reachability covers every other position. All spanning trees qualify and a connected N−3 edge witness is a tree."
-    },
-    {
-      "decl": "PlanarAngleRealizability.SatisfiesM",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 4, semicircular order, (M) and tree reduction",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The endpoint lower expressions and middle upper expression all occur on the left of weak ≤, including equality."
-    },
-    {
-      "decl": "PlanarAngleRealizability.lowerBoundM",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 4, semicircular order, (M) and tree reduction",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Absolute difference of the two pivot angles is independent of the remaining neighbor order."
-    },
-    {
-      "decl": "PlanarAngleRealizability.IsSemicircleFanOrder",
-      "discipline": "pure-math",
-      "canonical_reference": "sources/target.md Theorem 4, semicircular order, (M) and tree reduction",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All later rays lie strictly within the next half-turn from the first. Pairwise determinants sort that interval and reflection permits reversal."
-    }
-  ]
+  "external_hypotheses": [],
+  "open_problems": []
 }

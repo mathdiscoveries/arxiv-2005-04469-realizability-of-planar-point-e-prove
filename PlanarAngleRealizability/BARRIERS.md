@@ -18,13 +18,17 @@ stubs, zero `native_decide`, and Lean's standard three axioms (`propext`, `Class
   of distinct points with no three collinear, determined up to similarity including reflection.
   Degenerate (`0` or `π`) angles and partial/missing angle tables are outside the specification.
 - **Reference equations vs. clockwise equivalency class:** Theorems 1–3 (`C1`–`C3`) establish
-  Conjecture 1 under the fixed-branch single-point adjacent-sum equations `(S)` and rooted
+  Conjecture 1 under the fixed-branch signed single-point equations `(S)` and rooted
   triangle equations `(T_r)` (correcting four printed typos/conventions in `arXiv:2005.04469v1`:
   the single-point rank sum in Eq. (3), the off-by-one upper index and reflex-branch term in
   §4.1, the augmented sample matrix in §4.2, and the independent sine-law count `C(N - 2, 2)`
   in Eq. (6)). Theorem 4 (`C4`) proves that pooling configurations sharing only directed
   clockwise neighbor lists leaves the affine system strictly weaker (`(T)` alone at `N = 4`) and
   admits false positives.
+- **Signed equations vs. adjacent-angle sums:** Conjecture 1 states its single-point equations as
+  sums of adjacent angles along arcs. The compared theorems start from the signed form `(S)`
+  (`SatisfiesS`). The companion paper argues in prose that the two descriptions agree; the Lean
+  library does not state or prove that step.
 - **Exact branch-code census is `N = 4`-specific:** The exact `37 = 7 + 30` branch-code
   classification and quantitative `2δ/3` local sufficiency radius in Theorem 7 (`C7`) are specific
   to `N = 4`; general-`N` reference-free criteria are established by Theorems 5, 6, 8, and 9

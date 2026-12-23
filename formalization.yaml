@@ -9,7 +9,8 @@ project:
     branches and from a single planar fan (resolving Conjecture 1 of Dümbgen,
     El Helou, and Scholefield, arXiv:2005.04469v1). Proves sufficiency and
     uniqueness up to similarity for reference linear equations (S) + (T_r) and
-    four-set sine-law tests (including arbitrary alternating signs),
+    four-set sine-law tests (including arbitrary alternating signs), with the
+    adjacent-angle sums taken in signed form (S),
     characterizes exact pivot cycle-space sufficiency with sharp minimum
     C(N - 2, 2), determines exact linear rank L and local affine-span equality,
     and exhibits four-point clockwise-list ambiguity. Establishes the
@@ -44,7 +45,10 @@ sources:
       Lean 4 + Mathlib resolving Conjecture 1 of Dümbgen, El Helou, and
       Scholefield (arXiv:2005.04469v1) on fixed reference branches together with
       reference-free single-fan, uniform hub-budget, four-point branch-code,
-      circular-order, and semicircular middle-comparison criteria. AI systems
+      circular-order, and semicircular middle-comparison criteria. The compared
+      theorems take the single-point equations in the signed form (S); that (S)
+      agrees with the adjacent-angle sums of Conjecture 1 is argued in the
+      companion paper and is not formalized. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
       Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove.
