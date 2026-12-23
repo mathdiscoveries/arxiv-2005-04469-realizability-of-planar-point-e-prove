@@ -10,7 +10,8 @@
     "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
     "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
     "PlanarAngleRealizability.theorem4_part1_circular_orders",
-    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees"
+    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
+    "PlanarAngleRealizability.single_point_equations_iff_adjacent_sums"
   ],
   "definition_names": [],
   "permitted_axioms": [

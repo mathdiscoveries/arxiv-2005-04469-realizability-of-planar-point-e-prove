@@ -24,15 +24,17 @@ import Mathlib.Data.Fin.VecNotation
 /-!
 # Directed Circular Orders, Semicircular Middle Comparison, and Bipartite Spanning Trees (`C8`, `C9`)
 
-Proves:
+Configurations below have no three collinear points, and tables have all angles in `(0, π)`. Proves:
 - **C8 (`theorem4_part1_circular_orders`):** Four-point circular orders separate convex quads
-  from interior-point triangles and uniquely identify the CCW hull cycle; extreme-vertex
-  sector propagation fixes the entire chirotope; unsigned fan short-arc additivity; and
-  same-lists / independent-fans counterexamples.
-- **C9 (`theorem4_part2_middle_comparison_and_spanning_trees`):** Reference-free semicircular
-  middle-comparison criterion `(M)`, existence of an extreme semicircular vertex in every
-  noncollinear planar configuration, reduction under all fans to `(N - 2).choose 2` hub tests
-  plus `(N - 3)^2` bipartite spanning-tree middle comparisons, and explicit tree construction.
+  from interior-point triangles and fix the counterclockwise hull cycle. For `N ≥ 4`, a hull sector
+  at `v` from `u` to `w` and a fourth extreme vertex fix the entire chirotope from the circular
+  orders. For unit rays with the table's angles, short-arc additivity characterizes the rays inside
+  the short arc between two others. Same-lists and independent-fans counterexamples at `N = 4`.
+- **C9 (`theorem4_part2_middle_comparison_and_spanning_trees`), `N ≥ 3`:** Under `(T)` and a fan at
+  `v` ordered in an open semicircle, realizability is equivalent to the hub tests `F(v; s, i, j)`
+  (`s ≠ v` fixed) and `(M)`. Every configuration has an extreme vertex with such a fan. When all
+  vertices have fans, the `(N - 2).choose 2` hub tests at `v` and `(N - 3)^2` middle comparisons on
+  bipartite spanning trees suffice, and such trees exist.
 -/
 
 namespace PlanarAngleRealizability
@@ -729,10 +731,18 @@ lemma unsigned_short_arc_iff {N : ℕ} {θ : AngleData N} (hθ : IsValidAngleDat
     rw [h1, h2]
     exact ⟨Real.sin_pos_of_pos_of_lt_pi hAux0 hAuxpi, Real.sin_pos_of_pos_of_lt_pi hAxw0 hAxwpi⟩
 
-/-- **C8 (Theorem 4, parts 1–2):** Four-point circular orders separate convex quads from
-interior-point triangles and determine the hull cycle; extreme-vertex sector propagation
-fixes all oriented triple signs; unsigned short-arc additivity; and same-lists / independent-fans
-counterexamples. -/
+/-- **C8 (Theorem 4, parts 1–2):** (1) If two four-point configurations with no three collinear
+points have the same directed circular neighbor lists, then both or neither are convex
+quadrilaterals, with the same counterclockwise hull cycles. (2) Let `N ≥ 4` and let `p`, `q` be
+`N`-point configurations with no three collinear points and the same lists. If at `v` all other rays
+of `p` lie strictly inside the short counterclockwise sector from `u` to `w`, and some `x ∉ {v, u,
+w}` is extreme in `p`, then the same holds for the sector in `q`, and all triple signs of `p` and
+`q` agree. (3) For a table with angles in `(0, π)`, unit rays at `v` with these angles, and distinct
+`u, w, x` with `w` less than `π` counterclockwise from `u`, the ray to `x` lies strictly between
+those to `u` and `w` iff `θ_v(u, x) + θ_v(x, w) = θ_v(u, w)`. (4) `twinConfig1` and `twinConfig2`
+have the same lists but different triple signs. (5) Some four-point table with angles in `(0, π)`
+satisfies `(T)`, passes hubs `0, 1` and has fans at all vertices with the circular lists of a convex
+quadrilateral, yet fails the short-arc equation at vertex `1`. -/
 theorem theorem4_part1_circular_orders :
     (∀ p q : Fin 4 → ℝ × ℝ, NoThreeCollinear p → NoThreeCollinear q →
       SameCircularOrders p q →
@@ -1980,10 +1990,14 @@ private lemma theorem4_part2_double_star {N : ℕ} (hN : 3 ≤ N)
       exact this.symm
     rw [hcard1, hcard2]; omega
 
-/-- **C9 (Theorem 4, part 3):** Reference-free semicircular middle comparison `(M)`,
-existence of a semicircular extreme vertex in every noncollinear configuration, and
-reduction under all fans to `(N - 2).choose 2` hub tests plus `(N - 3)^2` bipartite
-spanning-tree middle comparisons. -/
+/-- **C9 (Theorem 4, part 3):** Let `N ≥ 3`. If `θ` has angles in `(0, π)`, `(T)` and a fan at `v`
+lying in an open semicircle in the order `ord`, then for every `s ≠ v` it is realizable iff the hub
+tests `F(v; s, i, j)` vanish and `(M)` holds for every ordered triple. Every configuration with no
+three collinear points has an extreme vertex whose fan has such an order. If `θ` also has fans at
+all vertices, then the tests `F(v; s, i, j)` for one `s ≠ v`, together with the middle comparison
+`U_b ≤ A_b` on the edges of a connected graph joining earlier to later positions at each interior
+position `b`, suffice for realizability. At each `b` such a graph with `N - 3` edges exists, giving
+`(N - 3)^2` comparisons in all. -/
 theorem theorem4_part2_middle_comparison_and_spanning_trees {N : ℕ} (hN : 3 ≤ N) :
     (∀ (θ : AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),
       SingleFanAssumptions v θ → IsSemicircleFanOrder θ v ord →

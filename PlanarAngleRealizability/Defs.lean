@@ -20,7 +20,8 @@ Core mathematical definitions shared verbatim between `Challenge.lean` and
 undirected inner-angle tables, chirotopes, linear systems `(S)`, `(T)`, `(T_r)`,
 sine-law tests `(5)` / `(F)`, length-consistency matrix `B`, single-fan smooth
 domains, uniform hub budgets, four-point branch codes, circular neighbor lists,
-and semicircular middle comparisons `(M)`.
+semicircular middle comparisons `(M)`, and adjacent-angle sums along the cyclic order
+of the reference rays.
 -/
 
 open scoped BigOperators
@@ -644,5 +645,40 @@ def IsConnectedCrossGraph {M : ℕ} (b : Fin M)
   ∀ x y : {z : Fin M // z ≠ b},
     Relation.ReflTransGen
       (fun u v : {z : Fin M // z ≠ b} => (u.1, v.1) ∈ E ∨ (v.1, u.1) ∈ E) x y
+
+/-- Counterclockwise turn at vertex `i` from the reference ray to `j` to the reference ray
+to `k`. For three noncollinear points it lies in `(0, 2π)` and is never `π`. -/
+noncomputable def ccwTurn {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) : ℝ :=
+  if 0 < det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) then realizedAngle p i j k
+  else 2 * Real.pi - realizedAngle p i j k
+
+/-- `ray 0, ray 1, …` lists the `N - 1` reference rays at `i` in counterclockwise cyclic order,
+repeating with period `N - 1`: every neighbor of `i` is listed, and within one period the
+turn from any listed ray strictly increases along the list. -/
+def IsRayCycle {N : ℕ} (p : Fin N → ℝ × ℝ) (i : Fin N) (ray : ℕ → Fin N) : Prop :=
+  (∀ t, ray t ≠ i) ∧ (∀ t, ray (t + (N - 1)) = ray t) ∧
+  (∀ j, j ≠ i → ∃ t, t < N - 1 ∧ ray t = j) ∧
+  ∀ s t u, s < t → t < u → u < s + (N - 1) →
+    ccwTurn p i (ray s) (ray t) < ccwTurn p i (ray s) (ray u)
+
+/-- Sum of the `n` consecutive table angles at `i` from position `s` to `s + n` of `ray`. -/
+def arcSum {N : ℕ} (θ : AngleData N) (i : Fin N) (ray : ℕ → Fin N) (s n : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range n, angleAt θ i (ray (s + k)) (ray (s + k + 1))
+
+/-- Adjacent-angle sums at `i` for a listing `ray` of the reference rays. If the gap after
+position `g` exceeds `π`, cut there: in the linear order `g + 1, …, g + (N - 1)` each
+nonconsecutive pair has the sum of the consecutive angles between its rays. If no gap exceeds
+`π`, the consecutive angles sum to `2π`, and each cyclically nonadjacent pair has the
+consecutive sum along its shorter reference path. -/
+def SatisfiesAdjacentSums {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : AngleData N) (i : Fin N)
+    (ray : ℕ → Fin N) : Prop :=
+  (∀ g, Real.pi < ccwTurn p i (ray g) (ray (g + 1)) →
+    ∀ s t, g < s → s + 1 < t → t ≤ g + (N - 1) →
+      angleAt θ i (ray s) (ray t) = arcSum θ i ray s (t - s)) ∧
+  ((∀ g, ¬ Real.pi < ccwTurn p i (ray g) (ray (g + 1))) →
+    arcSum θ i ray 0 (N - 1) = 2 * Real.pi ∧
+    ∀ s n, 2 ≤ n → n + 2 ≤ N - 1 →
+      ccwTurn p i (ray s) (ray (s + n)) < ccwTurn p i (ray (s + n)) (ray s) →
+      angleAt θ i (ray s) (ray (s + n)) = arcSum θ i ray s n)
 
 end PlanarAngleRealizability

@@ -1,7 +1,7 @@
 {
   "title": "Planar Angle Realizability on Fixed Branches and from a Single Fan (Lean 4 Formalization)",
   "upload_type": "software",
-  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization resolving Conjecture 1 of Dumbgen, El Helou, and Scholefield (arXiv:2005.04469v1) on fixed reference branches, with its adjacent-angle sums taken in signed form (S) (their agreement is argued in the companion paper, not in Lean), characterizing sharp pivot cycle-space tests, exact linear rank and local affine-hull density, four-point clockwise-list ambiguity, the reference-free single-fan rank criterion and real-analytic fixed-fan submanifold codimension (including higher-dimensional non-realizability), uniform four-set hub budgets via permutation averaging and Rado selection, the exact 37 = 7 + 30 four-point branch-code classification and 2*delta/3 local radius, directed circular-order propagation, and the reference-free semicircular middle-comparison and bipartite spanning-tree criterion. All 9 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization resolving Conjecture 1 of Dumbgen, El Helou, and Scholefield (arXiv:2005.04469v1) on fixed reference branches. Configurations have no three collinear points, and the tables tested for realizability have all angles strictly between 0 and pi. For N >= 3 points it proves that the linear equations of a reference branch together with one sine-law equation per four-set characterize the tables realizable on that branch, uniquely up to similarity including reflection; that the signed single-point equations (S) are equivalent to the adjacent-angle sums of Conjecture 1 for every table, with no bounds on its entries; sharp pivot cycle-space tests; the exact linear rank and local affine hull; the reference-free rank criterion for tables with one planar fan and all triangle sums, with real-analytic fixed-fan charts and, below full rank, nearby tables not realizable in any Euclidean dimension; and a semicircular middle-comparison and bipartite spanning-tree criterion. For N >= 4 it proves the maximum rank with at most k hub tests per four-set, 1 <= k <= 4, and circular-order propagation from an extreme vertex. At N = 4 it proves a clockwise-list ambiguity, the exact 37 = 7 + 30 branch-code classification, in which the 7 reference codes and none of the other 30 are realized by configurations with no three collinear points, and a local radius 2*delta/3 for tables with fans at all four vertices. All 10 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove",
   "creators": [
     {
       "name": "Hughes, Tyler B.",
@@ -38,6 +38,16 @@
       "identifier": "https://doi.org/10.1109/ICASSP40776.2020.9053903",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00009-022-02092-5",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2011.12152",
+      "relation": "references",
+      "scheme": "url"
     },
     {
       "identifier": "https://doi.org/10.1142/S0218195916600037",
@@ -108,11 +118,6 @@
       "identifier": "https://doi.org/10.1093/qmath/os-13.1.83",
       "relation": "references",
       "scheme": "doi"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/s00009-022-02092-5",
-      "relation": "references",
-      "resource_type": "publication-preprint"
     }
   ]
 }

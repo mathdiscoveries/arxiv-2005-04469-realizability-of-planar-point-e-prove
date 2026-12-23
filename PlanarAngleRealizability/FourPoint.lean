@@ -23,14 +23,19 @@ import Mathlib.Data.Fin.VecNotation
 # Four-Point Branch Classification, Local Radius, and All-Fans Sharpness (`C7`)
 
 Proves `theorem3_four_point_branches_and_local_radius` (Theorem 3, parts 2–3):
-1. At `N = 4`, even with fans at all four vertices and `(T)`, every pair of hubs admits false positives.
-2. Any three distinct hubs at `N = 4` suffice for realizability.
-3. Quantitative local sufficiency radius `2δ/3` around any realizable four-point table.
-4. Exact classification of all `4^4 = 256` four-point branch codes: exactly `37` are feasible
-   (`7` reference codes of rank `7` with `(T)`, and `30` non-realizable codes of rank `8` forming
-   the `S₄`-orbits of `2311` and `2341`).
-5. Explicit `π/6` witness `witnessTablePi6` (code `3142`, passes hubs `0, 1`, fails `2, 3`, and
-   fails `SatisfiesLinear (chirotope p_ref) r` for every noncollinear `p_ref` and every `r`).
+All of 1–3 concern `N = 4` and tables with angles in `(0, π)`, `(T)` and fans at all four vertices.
+1. For every pair of distinct hubs, some non-realizable table passes both.
+2. Passing any three distinct hubs suffices for realizability.
+3. If `θ₀` is realizable with all angles in `[δ, π - δ]`, a table that differs from it by less than
+   `2δ/3` in every entry and passes one hub is realizable.
+4. Classification of all `4^4 = 256` branch codes: exactly `37` are feasible, meaning that some
+   table with angles in `(0, π)` satisfies the code and `(T)`. The `7` reference codes have rank `7`
+   with `(T)` and each is satisfied by the realized table of a configuration with no three collinear
+   points. The other `30` have rank `8` with `(T)`, form the `S₄`-orbits of `2311` and `2341`, and
+   are satisfied by no such realized table.
+5. Explicit `π/6` witness `witnessTablePi6` (angles in `(0, π)`, `(T)`, all four fans, code `3142`;
+   passes hubs `0, 1`, fails `2, 3`, and fails `SatisfiesLinear (chirotope p_ref) r` for every
+   `p_ref` with no three collinear points and every `r`).
 -/
 
 namespace PlanarAngleRealizability
@@ -2035,9 +2040,16 @@ lemma branchCodeRank4_nonref {c : BranchCode4} (hno12 : ∀ i : Fin 4, c i ≠ i
 
 /-! ### Main Theorem `C7` (`theorem3_four_point_branches_and_local_radius`) -/
 
-/-- **C7 (Theorem 3, parts 2–3):** Four-point all-fans pair failure vs 3-hub sufficiency,
-quantitative local radius `2δ/3`, exact `37 = 7 + 30` branch-code classification with ranks `7` and `8`,
-and the explicit `π/6` witness `3142`. -/
+/-- **C7 (Theorem 3, parts 2–3):** At `N = 4`, among tables with angles in `(0, π)`, `(T)` and fans
+at all four vertices: for any two distinct hubs some non-realizable table passes both, and passing
+any three hubs forces realizability. If `θ₀` is realizable with all angles in `[δ, π - δ]`, then any
+such table that differs from `θ₀` by less than `2δ/3` in every entry and passes one hub is
+realizable. Exactly `37` of the `4^4` branch codes have a table with angles in `(0, π)` satisfying
+`(T)`. The `7` reference codes have rank `7` with `(T)`, and each is satisfied by the realized table
+of a configuration with no three collinear points. The other `30` have rank `8` with `(T)`, are
+relabelings of `2311` or `2341`, and are satisfied by no such realized table. `witnessTablePi6` has
+angles in `(0, π)`, `(T)`, all four fans and code `3142`, passes hubs `0, 1`, fails hubs `2, 3`, and
+fails the linear system of every reference with no three collinear points at every root. -/
 theorem theorem3_four_point_branches_and_local_radius :
     (∀ h₁ h₂ : Fin 4, h₁ ≠ h₂ →
       ∃ θ : AngleData 4,
@@ -2068,7 +2080,8 @@ theorem theorem3_four_point_branches_and_local_radius :
         branchCodeRank4 c = 8 ∧
         (∃ σ : Equiv.Perm (Fin 4),
           (∀ i, c (σ i) = σ (![1, 2, 0, 0] i)) ∨
-          (∀ i, c (σ i) = σ (![1, 2, 3, 0] i))))) ∧
+          (∀ i, c (σ i) = σ (![1, 2, 3, 0] i))) ∧
+        ∀ p : Fin 4 → ℝ × ℝ, NoThreeCollinear p → ¬ SatisfiesBranchCode4 c (realizedTable p))) ∧
     (IsValidAngleData witnessTablePi6 ∧
       SatisfiesT witnessTablePi6 ∧
       (∀ i : Fin 4, HasFan witnessTablePi6 i) ∧
@@ -2303,7 +2316,11 @@ theorem theorem3_four_point_branches_and_local_radius :
       have hno12 : ∀ i : Fin 4, c i ≠ i ∧ c (c i) ≠ i := by
         have hm := (Finset.mem_filter.mp hc.1).2
         exact hm.resolve_left hc.2
-      exact ⟨branchCodeRank4_nonref hno12, nonref_code_orbit hno12⟩
+      refine ⟨branchCodeRank4_nonref hno12, nonref_code_orbit hno12, fun p hp h => hc.2 ?_⟩
+      -- a realized table has only one branch code, and that code is a reference code
+      rw [branchCode4_unique (realizedTable_valid hp) h
+        ((satisfiesS_iff_branchCodeOf4 hp _).mp (realizedTable_satisfiesS hp))]
+      exact branchCodeOf4_mem_ref hp
   · -- Part 5: Explicit `π/6` witness `witnessTablePi6`.
     exact ⟨witnessTablePi6_valid, witnessTablePi6_satisfiesT, witnessTablePi6_allFans,
       witnessTablePi6_branchCode, witnessTablePi6_hubs, witnessTablePi6_fails_all_ref⟩

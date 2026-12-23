@@ -11,14 +11,18 @@ import Mathlib.Tactic.FinCases
 /-!
 # Single-Point Linear System, Reconstruction, and Pivot Cycle-Space Criterion
 
-Proves Theorem 1(1) (`theorem1_part1_reference_conjecture`) and
-Theorem 1(2) (`theorem1_part2_pivot_cycle_span`):
-- `chirotope` is alternating and every noncollinear configuration satisfies `(S)`, `(T)`, `(5)`/`(F)`;
-- for any alternating `χ` (without assuming realizability), `(S) + (T_r)` constructs aligned
-  ray angles `α_{ij}`, proves `(T)`, and makes all hub choices on each four-set equivalent;
-- pivot reconstruction via log-radii and SAS gives a realization with `chirotope p = χ`;
-- cycle space of `K_W` has dimension `C(N - 2, 2)`, star basis through `s ∈ W`, and
-  non-spanning `J` admits arbitrarily close false positives via `invStarAngle`.
+Proves Theorem 1(1) (`theorem1_part1_reference_conjecture`) and Theorem 1(2)
+(`theorem1_part2_pivot_cycle_span`), both for `N ≥ 3`:
+- `chirotope` is alternating and every configuration with no three collinear points satisfies `(S)`,
+  `(T)`, `(5)`/`(F)`;
+- for any alternating `χ` (without assuming realizability) and any table with angles in `(0, π)`,
+  `(S) + (T_r)` constructs aligned ray angles `α_{ij}`, proves `(T)`, and makes all hub choices on
+  each four-set equivalent;
+- when the pivot tests also pass, reconstruction via log-radii and SAS gives a realization with
+  `chirotope p = χ`;
+- cycle space of `K_W` has dimension `C(N - 2, 2)`, star basis through `s ∈ W`, and on a reference
+  branch a non-spanning `J` admits false positives with angles in `(0, π)` arbitrarily close to
+  every realizable table, via `invStarAngle`.
 -/
 
 open scoped BigOperators
@@ -1442,8 +1446,14 @@ lemma edgeArgChange_mem_LinearHomSpace {N : ℕ} {χ : Fin N → Fin N → Fin N
 
 /-! ### Main Theorems `C1` and `C2` -/
 
-/-- **C1 (Theorem 1, part 1):** Reference-based Conjecture 1, uniqueness up to similarity,
-unrestricted realizability via passing branches, and sufficiency for arbitrary alternating signs. -/
+/-- **C1 (Theorem 1, part 1):** Let `N ≥ 3`. For every reference `p_ref` with no three collinear
+points, every root `r`, every choice `ord` of one ordering per four-set, and every table `θ` with
+all angles in `(0, π)`, the linear system `(S) + (T_r)` and the sine-law equation `(5)` on every
+four-set hold iff `θ` has a planar realization with the chirotope of `p_ref`. Any two realizations
+of one table are similar (reflections allowed). For any alternating `±1` sign assignment `χ`,
+realizable or not, a table with all angles in `(0, π)` that satisfies the same equations has a
+realization with signs `χ`. A table with all angles in `(0, π)` is realizable iff some alternating
+`χ`, root and choice of orderings pass. -/
 theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
     (∀ (p_ref : Fin N → ℝ × ℝ), NoThreeCollinear p_ref →
       ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
@@ -1588,9 +1598,15 @@ theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
       obtain ⟨p, hp, _⟩ := hsuff χ hχ r ord hord θ hθ hlin hsine
       exact ⟨p, hp⟩
 
-/-- **C2 (Theorem 1, part 2):** Implication of `(T)`, hub equivalence on four-sets,
-exact pivot cycle-space spanning criterion, minimum `(N - 2).choose 2` attained by star triples
-through `s ∈ W`, and local false positives arbitrarily close to every realization when spanning fails. -/
+/-- **C2 (Theorem 1, part 2):** Let `N ≥ 3`. For alternating signs `χ`, any root `r` and any table
+with angles in `(0, π)`, `(S) + (T_r)` implies `(T)` and makes all hub tests on four distinct points
+equivalent as zero tests. For the signs of a reference with no three collinear points, any pivot
+`o`, any set `J` of triples in `W = V \ {o}` and one hub on each `{o} ∪ t`, the tests on `J` suffice
+for every such table on the branch iff the oriented boundaries of `J` span the cycle space of `K_W`.
+A spanning `J` has at least `C(N - 2, 2)` triples, and the triples through any fixed `s ≠ o` span
+with exactly that many. If `J` does not span, then arbitrarily close to every realizable table on
+the branch there are non-realizable tables on the branch, with angles in `(0, π)`, passing the tests
+on `J`. -/
 theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
     (∀ (χ : Fin N → Fin N → Fin N → ℝ), IsAltSign χ →
       ∀ (r : Fin N) (θ : AngleData N), IsValidAngleData θ → SatisfiesLinear χ r θ →

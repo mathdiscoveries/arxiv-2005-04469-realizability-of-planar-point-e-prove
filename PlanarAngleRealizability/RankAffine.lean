@@ -13,14 +13,15 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # Linear Rank, Local Affine-Hull Density, and Four-Point Clockwise Ambiguity
 
-Proves Theorem 1(3) (`theorem1_part3_rank_and_affine_hull`) and
-Theorem 1(4) (`theorem1_part4_clockwise_ambiguity`):
+Proves Theorem 1(3) (`theorem1_part3_rank_and_affine_hull`) and Theorem 1(4)
+(`theorem1_part4_clockwise_ambiguity`), the first for `N ≥ 3` and a reference `p_ref` with no three
+collinear points, the second at `N = 4`:
 - exact parameterization `LinearHomSpace χ r = range (edgeArgLin χ)` with 1D constant kernel;
 - rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`;
-- affine-hull density from any `ε`-neighborhood of `p_ref` via 1D `arctan` derivatives and
-  vanishing of a complex rational function on an open disk;
-- four-point clockwise-ambiguity pair (`twinConfig1`, `twinConfig2`), pooled affine hull `(T)`,
-  and the `π/6` false positive `witnessTablePi6`.
+- affine-hull density from any `ε`-neighborhood of `p_ref` via 1D `arctan` derivatives and vanishing
+  of a complex rational function on an open disk;
+- four-point clockwise-ambiguity pair (`twinConfig1`, `twinConfig2`), pooled affine hull `(T)`, and
+  the `π/6` false positive `witnessTablePi6`.
 -/
 
 open scoped BigOperators
@@ -714,8 +715,11 @@ private lemma realizedTable_sub_eq_edgeArgLin {N : ℕ}
   dsimp only [diff] at hdiff0
   rcases hχ.1 t.1.1 t.1.2.1 t.1.2.2 hij hik hjk with hc | hc <;> rw [hc] at hdiff0 ⊢ <;> linarith
 
-/-- **C3 (Theorem 1, part 3):** Exact linear rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`
-and affine-hull density from any open neighborhood of the reference configuration. -/
+/-- **C3 (Theorem 1, part 3):** For `N ≥ 3`, a reference with no three collinear points and any root
+`r`, a table has `M = N * C(N - 1, 2)` entries and the linear system `(S) + (T_r)` has rank `L = N *
+C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`. For every `ε > 0`, the tables realized with the
+reference signs by configurations within `ε` of `p_ref` at every point have as affine hull the full
+solution set of the linear system (no angle bounds). -/
 theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
     (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) (r : Fin N) :
     let M := Fintype.card (AngleTriple N)
@@ -1262,10 +1266,12 @@ lemma offDiagAngle4_eq (θ : AngleData 4) :
   · have h : ((Finset.univ : Finset (Fin 4)).erase 3).erase 2 = {0, 1} := by decide
     simp [offDiagAngle4, h]
 
-/-- **C4 (Theorem 1, part 4):** Four-point clockwise-list ambiguity: `twinConfig1` and `twinConfig2`
-share identical directed circular neighbor lists, have different branch codes (`444*` vs `33*3`),
-the affine hull of the union of their branches is exactly `(T)`, and a valid non-realizable
-angle table satisfies `(T)` while passing a four-set sine-law test. -/
+/-- **C4 (Theorem 1, part 4):** At `N = 4`, `twinConfig1` and `twinConfig2` have no three collinear
+points and the same directed circular neighbor lists, but their realized tables have different
+branch codes (`444*` and `33*3`), and the table of the second fails `(S)` for the signs of the
+first. For every root `r`, the affine hull of the union of their two branches is exactly the
+solution set of `(T)`. The table `witnessTablePi6` has all angles in `(0, π)`, satisfies `(T)` and a
+sine-law test on the four points, and is not realizable. -/
 theorem theorem1_part4_clockwise_ambiguity :
     NoThreeCollinear twinConfig1 ∧
     NoThreeCollinear twinConfig2 ∧

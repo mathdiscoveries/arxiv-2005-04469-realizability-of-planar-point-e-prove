@@ -15,14 +15,12 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # Palomar Comparator Challenge Specification for Planar Angle Realizability
 
-Public definitions and 9 compared theorem signatures (`C1`–`C9`) covering Theorems 1–9 of the
-companion paper "Planar angle realizability on fixed branches and from a single fan"
-(resolving Conjecture 1 of F. Dümbgen, M. El Helou, and A. Scholefield,
-`arXiv:2005.04469v1`).
+Public definitions and 10 compared theorem signatures. `C1`–`C9` cover Theorems 1–9 of the companion paper "Planar angle realizability on fixed branches and from a single fan"
+(resolving Conjecture 1 of F. Dümbgen, M. El Helou, and A. Scholefield, `arXiv:2005.04469v1`); `C10` proves that the two forms of the single-point equations in `sources/target.md`
+agree.
 
-Theorem numbers below are those of the companion paper. The declaration names (`theorem1_part1_…`
-to `theorem4_part2_…`) and the library docstrings instead follow `sources/target.md`, which groups
-the same results into four theorems; its number is given beside each compared theorem.
+Theorem numbers below are those of the companion paper. The declaration names (`theorem1_part1_…` to `theorem4_part2_…`) and the library docstrings instead follow `sources/target.md`,
+which groups the same results into four theorems; its number is given beside each compared theorem.
 -/
 
 open scoped BigOperators
@@ -30,24 +28,19 @@ open scoped BigOperators
 namespace PlanarAngleRealizability
 
 /-- Difference of two planar vectors in `ℝ × ℝ`. -/
-def sub2 (a b : ℝ × ℝ) : ℝ × ℝ :=
-  (a.1 - b.1, a.2 - b.2)
+def sub2 (a b : ℝ × ℝ) : ℝ × ℝ := (a.1 - b.1, a.2 - b.2)
 
 /-- Euclidean inner product in `ℝ²`. -/
-def dot2 (u v : ℝ × ℝ) : ℝ :=
-  u.1 * v.1 + u.2 * v.2
+def dot2 (u v : ℝ × ℝ) : ℝ := u.1 * v.1 + u.2 * v.2
 
 /-- Oriented 2D determinant (signed area of parallelogram) in `ℝ²`. -/
-def det2 (u v : ℝ × ℝ) : ℝ :=
-  u.1 * v.2 - u.2 * v.1
+def det2 (u v : ℝ × ℝ) : ℝ := u.1 * v.2 - u.2 * v.1
 
 /-- Squared Euclidean norm in `ℝ²`. -/
-def normSq2 (u : ℝ × ℝ) : ℝ :=
-  u.1 ^ 2 + u.2 ^ 2
+def normSq2 (u : ℝ × ℝ) : ℝ := u.1 ^ 2 + u.2 ^ 2
 
 /-- Euclidean norm in `ℝ²`. -/
-noncomputable def norm2 (u : ℝ × ℝ) : ℝ :=
-  Real.sqrt (normSq2 u)
+noncomputable def norm2 (u : ℝ × ℝ) : ℝ := Real.sqrt (normSq2 u)
 
 /-- General position: no three distinct points of `p` are collinear (for `N ≥ 3`
 this also implies all points are distinct). -/
@@ -99,8 +92,7 @@ def Realizes {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : AngleData N) : Prop :=
   NoThreeCollinear p ∧ realizedTable p = θ
 
 /-- Unrestricted planar realizability of an angle table `θ`. -/
-def IsRealizable {N : ℕ} (θ : AngleData N) : Prop :=
-  ∃ p : Fin N → ℝ × ℝ, Realizes p θ
+def IsRealizable {N : ℕ} (θ : AngleData N) : Prop := ∃ p : Fin N → ℝ × ℝ, Realizes p θ
 
 /-- Euclidean realizability of an angle table `θ` in `ℝ^d` (no three collinear). -/
 def RealizableInDim {N : ℕ} (d : ℕ) (θ : AngleData N) : Prop :=
@@ -229,8 +221,7 @@ noncomputable def sineLogF {N : ℕ} (θ : AngleData N) (a b c d' : Fin N) : ℝ
 abbrev EdgeIdx (N : ℕ) := {e : Fin N × Fin N // e.1 < e.2}
 
 /-- Canonical unordered triangles `T = C(V, 3)`. -/
-abbrev TriIdx (N : ℕ) :=
-  {t : Fin N × Fin N × Fin N // t.1 < t.2.1 ∧ t.2.1 < t.2.2}
+abbrev TriIdx (N : ℕ) := {t : Fin N × Fin N × Fin N // t.1 < t.2.1 ∧ t.2.1 < t.2.2}
 
 /-- Canonical unordered four-sets `C(V, 4)`. -/
 abbrev QuadIdx (N : ℕ) :=
@@ -373,8 +364,7 @@ def incMapW {N : ℕ} (o : Fin N) :
             (if e.1.2 = v.1 then (1 : ℝ) else if e.1.1 = v.1 then -1 else 0) * f e) c).symm
 
 /-- Real cycle space of `K_W` (kernel of its oriented vertex-edge incidence matrix). -/
-def cycleSpaceW {N : ℕ} (o : Fin N) : Submodule ℝ (WEdge o → ℝ) :=
-  LinearMap.ker (incMapW o)
+def cycleSpaceW {N : ℕ} (o : Fin N) : Submodule ℝ (WEdge o → ℝ) := LinearMap.ker (incMapW o)
 
 /-- Oriented boundary vector of a triangle `t = (i, j, k)` (`i < j < k`) in `K_W`. -/
 def triBoundaryW {N : ℕ} (o : Fin N) (t : WTri o) : WEdge o → ℝ :=
@@ -571,12 +561,10 @@ noncomputable def witnessTablePi6 : AngleData 4 :=
     | _, _, _ => 0
 
 /-- First four-point configuration of Theorem 4: `((0,0), (9,0), (0,9), (3,3))`. -/
-def twinConfig1 : Fin 4 → ℝ × ℝ :=
-  ![(0, 0), (9, 0), (0, 9), (3, 3)]
+def twinConfig1 : Fin 4 → ℝ × ℝ := ![(0, 0), (9, 0), (0, 9), (3, 3)]
 
 /-- Second four-point configuration of Theorem 4: `((0,0), (0,9), (3,3), (9,0))`. -/
-def twinConfig2 : Fin 4 → ℝ × ℝ :=
-  ![(0, 0), (0, 9), (3, 3), (9, 0)]
+def twinConfig2 : Fin 4 → ℝ × ℝ := ![(0, 0), (0, 9), (3, 3), (9, 0)]
 
 /-- Directed circular orientation at vertex `i` for distinct neighbors `a, b, c`:
 true iff rays `(a, b, c)` appear in counterclockwise cyclic order around `p i`. -/
@@ -597,8 +585,7 @@ def IsConvexCycle4 (p : Fin 4 → ℝ × ℝ) (a b c d' : Fin 4) : Prop :=
   0 < det2 (sub2 (p a) (p d')) (sub2 (p b) (p d'))
 
 /-- Four points form a convex quadrilateral (some CCW hull cycle exists). -/
-def IsConvexQuad4 (p : Fin 4 → ℝ × ℝ) : Prop :=
-  ∃ a b c d' : Fin 4, IsConvexCycle4 p a b c d'
+def IsConvexQuad4 (p : Fin 4 → ℝ × ℝ) : Prop := ∃ a b c d' : Fin 4, IsConvexCycle4 p a b c d'
 
 /-- Vertex `v` is strictly separated by a line from all other points of `p` (extreme vertex). -/
 def IsExtremeVertex {N : ℕ} (p : Fin N → ℝ × ℝ) (v : Fin N) : Prop :=
@@ -647,14 +634,51 @@ def IsConnectedCrossGraph {M : ℕ} (b : Fin M)
     Relation.ReflTransGen
       (fun u v : {z : Fin M // z ≠ b} => (u.1, v.1) ∈ E ∨ (v.1, u.1) ∈ E) x y
 
-/-! ### Compared Theorems (`C1`–`C9`) -/
+/-- Counterclockwise turn at vertex `i` from the reference ray to `j` to the reference ray
+to `k`. For three noncollinear points it lies in `(0, 2π)` and is never `π`. -/
+noncomputable def ccwTurn {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) : ℝ :=
+  if 0 < det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) then realizedAngle p i j k
+  else 2 * Real.pi - realizedAngle p i j k
 
-/-- **C1 (Theorem 1; `sources/target.md`: Theorem 1, part 1):** Reference-based Conjecture 1, uniqueness up to similarity,
-unrestricted realizability via passing branches, and sufficiency for arbitrary alternating signs. -/
+/-- `ray 0, ray 1, …` lists the `N - 1` reference rays at `i` in counterclockwise cyclic order,
+repeating with period `N - 1`: every neighbor of `i` is listed, and within one period the
+turn from any listed ray strictly increases along the list. -/
+def IsRayCycle {N : ℕ} (p : Fin N → ℝ × ℝ) (i : Fin N) (ray : ℕ → Fin N) : Prop :=
+  (∀ t, ray t ≠ i) ∧ (∀ t, ray (t + (N - 1)) = ray t) ∧
+  (∀ j, j ≠ i → ∃ t, t < N - 1 ∧ ray t = j) ∧
+  ∀ s t u, s < t → t < u → u < s + (N - 1) →
+    ccwTurn p i (ray s) (ray t) < ccwTurn p i (ray s) (ray u)
+
+/-- Sum of the `n` consecutive table angles at `i` from position `s` to `s + n` of `ray`. -/
+def arcSum {N : ℕ} (θ : AngleData N) (i : Fin N) (ray : ℕ → Fin N) (s n : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range n, angleAt θ i (ray (s + k)) (ray (s + k + 1))
+
+/-- Adjacent-angle sums at `i` for a listing `ray` of the reference rays. If the gap after
+position `g` exceeds `π`, cut there: in the linear order `g + 1, …, g + (N - 1)` each
+nonconsecutive pair has the sum of the consecutive angles between its rays. If no gap exceeds
+`π`, the consecutive angles sum to `2π`, and each cyclically nonadjacent pair has the
+consecutive sum along its shorter reference path. -/
+def SatisfiesAdjacentSums {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : AngleData N) (i : Fin N)
+    (ray : ℕ → Fin N) : Prop :=
+  (∀ g, Real.pi < ccwTurn p i (ray g) (ray (g + 1)) →
+    ∀ s t, g < s → s + 1 < t → t ≤ g + (N - 1) →
+      angleAt θ i (ray s) (ray t) = arcSum θ i ray s (t - s)) ∧
+  ((∀ g, ¬ Real.pi < ccwTurn p i (ray g) (ray (g + 1))) →
+    arcSum θ i ray 0 (N - 1) = 2 * Real.pi ∧
+    ∀ s n, 2 ≤ n → n + 2 ≤ N - 1 →
+      ccwTurn p i (ray s) (ray (s + n)) < ccwTurn p i (ray (s + n)) (ray s) →
+      angleAt θ i (ray s) (ray (s + n)) = arcSum θ i ray s n)
+
+/-! ### Compared Theorems (`C1`–`C10`) -/
+
+/-- **C1 (Theorem 1; `sources/target.md`: Theorem 1, part 1):** Let `N ≥ 3`. For every reference `p_ref` with no three collinear points, every root `r`, every choice `ord` of one
+ordering per four-set, and every table `θ` with all angles in `(0, π)`, the linear system `(S) + (T_r)` and the sine-law equation `(5)` on every four-set hold iff `θ` has a planar
+realization with the chirotope of `p_ref`. Any two realizations of one table are similar (reflections allowed). For any alternating `±1` sign assignment `χ`, realizable or not, a table
+with all angles in `(0, π)` that satisfies the same equations has a realization with signs `χ`. A table with all angles in `(0, π)` is realizable iff some alternating `χ`, root and
+choice of orderings pass. -/
 theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
     (∀ (p_ref : Fin N → ℝ × ℝ), NoThreeCollinear p_ref →
-      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
-        IsValidQuadOrdering ord →
+      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N), IsValidQuadOrdering ord →
         ∀ (θ : AngleData N), IsValidAngleData θ →
           ((SatisfiesLinear (chirotope p_ref) r θ ∧
               ∀ q : QuadIdx N,
@@ -664,8 +688,7 @@ theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
     (∀ (θ : AngleData N) (p q : Fin N → ℝ × ℝ),
       Realizes p θ → Realizes q θ → SimilarConfigs p q) ∧
     (∀ (χ : Fin N → Fin N → Fin N → ℝ), IsAltSign χ →
-      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
-        IsValidQuadOrdering ord →
+      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N), IsValidQuadOrdering ord →
         ∀ (θ : AngleData N), IsValidAngleData θ →
           SatisfiesLinear χ r θ →
           (∀ q : QuadIdx N,
@@ -684,9 +707,11 @@ theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
             sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0)) := by
   sorry
 
-/-- **C2 (Theorem 2; `sources/target.md`: Theorem 1, part 2):** Implication of `(T)`, hub equivalence on four-sets,
-exact pivot cycle-space spanning criterion, minimum `(N - 2).choose 2` attained by star triples
-through `s ∈ W`, and local false positives arbitrarily close to every realization when spanning fails. -/
+/-- **C2 (Theorem 2; `sources/target.md`: Theorem 1, part 2):** Let `N ≥ 3`. For alternating signs `χ`, any root `r` and any table with angles in `(0, π)`, `(S) + (T_r)` implies `(T)`
+and makes all hub tests on four distinct points equivalent as zero tests. For the signs of a reference with no three collinear points, any pivot `o`, any set `J` of triples in `W = V \
+{o}` and one hub on each `{o} ∪ t`, the tests on `J` suffice for every such table on the branch iff the oriented boundaries of `J` span the cycle space of `K_W`. A spanning `J` has at
+least `C(N - 2, 2)` triples, and the triples through any fixed `s ≠ o` span with exactly that many. If `J` does not span, then arbitrarily close to every realizable table on the branch
+there are non-realizable tables on the branch, with angles in `(0, π)`, passing the tests on `J`. -/
 theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
     (∀ (χ : Fin N → Fin N → Fin N → ℝ), IsAltSign χ →
       ∀ (r : Fin N) (θ : AngleData N), IsValidAngleData θ → SatisfiesLinear χ r θ →
@@ -724,19 +749,16 @@ theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
       Submodule.span ℝ (triBoundaryW o '' (Jstar : Set (WTri o))) = cycleSpaceW o) := by
   sorry
 
-/-- **C3 (Theorem 3; `sources/target.md`: Theorem 1, part 3):** Exact linear rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`
-and affine-hull density from any open neighborhood of the reference configuration. -/
+/-- **C3 (Theorem 3; `sources/target.md`: Theorem 1, part 3):** For `N ≥ 3`, a reference with no three collinear points and any root `r`, a table has `M = N * C(N - 1, 2)` entries and
+the linear system `(S) + (T_r)` has rank `L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1`. For every `ε > 0`, the tables realized with the reference signs by configurations within
+`ε` of `p_ref` at every point have as affine hull the full solution set of the linear system (no angle bounds). -/
 theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
     (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) (r : Fin N) :
     let M := Fintype.card (AngleTriple N)
     let L := M - Module.finrank ℝ (LinearHomSpace (chirotope p_ref) r)
-    M = N * (N - 1).choose 2 ∧
-    L = N * (N - 2).choose 2 + (N - 1).choose 2 ∧
+    M = N * (N - 1).choose 2 ∧ L = N * (N - 2).choose 2 + (N - 1).choose 2 ∧
     L + N.choose 2 = M + 1 ∧
-    (∀ ε : ℝ, 0 < ε →
-      affineSpan ℝ
-        {θ : AngleData N |
-          ∃ p : Fin N → ℝ × ℝ,
+    (∀ ε : ℝ, 0 < ε → affineSpan ℝ {θ : AngleData N | ∃ p : Fin N → ℝ × ℝ,
             Realizes p θ ∧ chirotope p = chirotope p_ref ∧
             ∀ i : Fin N, norm2 (sub2 (p i) (p_ref i)) < ε} =
       (affineSpan ℝ {θ : AngleData N | SatisfiesLinear (chirotope p_ref) r θ})) ∧
@@ -745,31 +767,29 @@ theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
       SatisfiesLinear (chirotope p_ref) r θ) := by
   sorry
 
-/-- **C4 (Theorem 4; `sources/target.md`: Theorem 1, part 4):** Four-point clockwise-list ambiguity: `twinConfig1` and `twinConfig2`
-share identical directed circular neighbor lists, have different branch codes (`444*` vs `33*3`),
-the affine hull of the union of their branches is exactly `(T)`, and a valid non-realizable
-angle table satisfies `(T)` while passing a four-set sine-law test. -/
+/-- **C4 (Theorem 4; `sources/target.md`: Theorem 1, part 4):** At `N = 4`, `twinConfig1` and `twinConfig2` have no three collinear points and the same directed circular neighbor lists,
+but their realized tables have different branch codes (`444*` and `33*3`), and the table of the second fails `(S)` for the signs of the first. For every root `r`, the affine hull of the
+union of their two branches is exactly the solution set of `(T)`. The table `witnessTablePi6` has all angles in `(0, π)`, satisfies `(T)` and a sine-law test on the four points, and is
+not realizable. -/
 theorem theorem1_part4_clockwise_ambiguity :
-    NoThreeCollinear twinConfig1 ∧
-    NoThreeCollinear twinConfig2 ∧
+    NoThreeCollinear twinConfig1 ∧ NoThreeCollinear twinConfig2 ∧
     SameCircularOrders twinConfig1 twinConfig2 ∧
     SatisfiesBranchCode4 ![3, 3, 3, 3] (realizedTable twinConfig1) ∧
     SatisfiesBranchCode4 ![2, 2, 2, 2] (realizedTable twinConfig2) ∧
-    ¬ SatisfiesS (chirotope twinConfig1) (realizedTable twinConfig2) ∧
-    (∀ r : Fin 4,
+    ¬ SatisfiesS (chirotope twinConfig1) (realizedTable twinConfig2) ∧ (∀ r : Fin 4,
       ∀ θ : AngleData 4,
-        θ ∈ affineSpan ℝ
-          ({θ' : AngleData 4 | SatisfiesLinear (chirotope twinConfig1) r θ'} ∪
+        θ ∈ affineSpan ℝ ({θ' : AngleData 4 | SatisfiesLinear (chirotope twinConfig1) r θ'} ∪
            {θ' : AngleData 4 | SatisfiesLinear (chirotope twinConfig2) r θ'}) ↔
         SatisfiesT θ) ∧
     (IsValidAngleData witnessTablePi6 ∧ SatisfiesT witnessTablePi6 ∧
       sineRatioProd witnessTablePi6 0 1 2 3 = 0 ∧ ¬ IsRealizable witnessTablePi6) := by
   sorry
 
-/-- **C5 (Theorem 5; `sources/target.md`: Theorem 2):** Exact rank criterion `R = 2 * C(N, 3) - C(N, 2) + 1`, explicit basis of
-`ker Bᵀ`, single-fan realizability equivalence, arbitrary-collection sufficiency iff `testRank Q = R`,
-fixed-fan smooth submanifold chart of codimensions `r(Q)` and `R - r(Q)`, and local perturbations
-with fixed fan failing realization in every Euclidean dimension `ℝ^k`. -/
+/-- **C5 (Theorem 5; `sources/target.md`: Theorem 2):** Let `N ≥ 3`. `ker B` consists of the constant edge vectors. The hub rows span `ker Bᵀ`, of dimension `R = 2 * C(N, 3) - C(N, 2) +
+1 = C(N - 2, 2) + 2 * C(N - 1, 3)`, and for `s ≠ o` the rows of `explicitBasisHubs o s` are a basis. Among tables with angles in `(0, π)`, `(T)` and a fan at `o`, a table is realizable
+iff `B x = d(θ)` is solvable, and passing a hub collection `Q` guarantees realizability for all of them iff `testRank Q = R`. For every realizable table and every `Q`, on the open
+domain with its fan at `o` fixed, real-analytic charts turn the `Q`-passing and the realizable loci into linear subspaces of codimensions `testRank Q` and `R`, the second inside the
+first. If `testRank Q < R`, tables of that domain that pass `Q` and have no realization in any `ℝ^d` lie arbitrarily close to the given one. -/
 theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
     let R := 2 * N.choose 3 + 1 - N.choose 2
     (∀ x : EdgeIdx N → ℝ,
@@ -805,8 +825,7 @@ theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
           ContDiffOn ℝ ⊤ Φ U ∧ ContDiffOn ℝ ⊤ Ψ V ∧
           S_real ≤ S_pass ∧
           Module.finrank ℝ (FixedFanCoord o → ℝ) = (N - 2) + R ∧
-          Module.finrank ℝ S_pass + testRank Q = (N - 2) + R ∧
-          Module.finrank ℝ S_real = N - 2 ∧
+          Module.finrank ℝ S_pass + testRank Q = (N - 2) + R ∧ Module.finrank ℝ S_real = N - 2 ∧
           (∀ u ∈ U, (∀ h ∈ Q, PassesHubSpec (fixedFanTable o θ₀ u) h) ↔ Φ u ∈ S_pass) ∧
           (∀ u ∈ U, IsRealizable (fixedFanTable o θ₀ u) ↔ Φ u ∈ S_real) ∧
           (testRank Q < R →
@@ -819,9 +838,9 @@ theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
                 (∀ d : ℕ, ¬ RealizableInDim d θ))) := by
   sorry
 
-/-- **C6 (Theorem 6; `sources/target.md`: Theorem 3, part 1):** Maximum possible rank with uniform budget `≤ k` hubs per four-set
-is `min(R, k * C(N, 4))`, giving exact threshold budgets `3` (`N = 4, 5`), `2` (`6 ≤ N ≤ 9`),
-and `1` (`N ≥ 10`); every 3-hub choice suffices globally, and deficient 2-hub choices exist for all `N ≥ 4`. -/
+/-- **C6 (Theorem 6; `sources/target.md`: Theorem 3, part 1):** Let `N ≥ 4` and `R = 2 * C(N, 3) - C(N, 2) + 1`. For `1 ≤ k ≤ 4`, the maximum of `testRank Q` over collections with at
+most `k` hubs on each four-set is `min(R, k * C(N, 4))`. The numerical comparisons with `R` make the least `k` reaching rank `R` equal to `3` for `N = 4, 5`, `2` for `6 ≤ N ≤ 9`, and
+`1` for `N ≥ 10`. Every collection with at least `3` hubs on each four-set has rank `R`, and some collection with exactly `2` hubs on each four-set has smaller rank. -/
 theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
     let R := 2 * N.choose 3 + 1 - N.choose 2
     (∀ k : ℕ, 1 ≤ k → k ≤ 4 →
@@ -837,37 +856,34 @@ theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
     (∀ Q : Finset (HubSpec N),
       (∀ q : QuadIdx N, 3 ≤ (Q.filter (fun h => h.1 = q)).card) →
       testRank Q = R) ∧
-    (∃ Q : Finset (HubSpec N),
-      (∀ q : QuadIdx N, (Q.filter (fun h => h.1 = q)).card = 2) ∧
+    (∃ Q : Finset (HubSpec N), (∀ q : QuadIdx N, (Q.filter (fun h => h.1 = q)).card = 2) ∧
       testRank Q < R) := by
   sorry
 
-/-- **C7 (Theorem 7; `sources/target.md`: Theorem 3, parts 2–3):** Four-point all-fans pair failure vs 3-hub sufficiency,
-quantitative local radius `2δ/3`, exact `37 = 7 + 30` branch-code classification with ranks `7` and `8`,
-and the explicit `π/6` witness `3142`. -/
+/-- **C7 (Theorem 7; `sources/target.md`: Theorem 3, parts 2–3):** At `N = 4`, among tables with angles in `(0, π)`, `(T)` and fans at all four vertices: for any two distinct hubs some
+non-realizable table passes both, and passing any three hubs forces realizability. If `θ₀` is realizable with all angles in `[δ, π - δ]`, then any such table that differs from `θ₀` by
+less than `2δ/3` in every entry and passes one hub is realizable. Exactly `37` of the `4^4` branch codes have a table with angles in `(0, π)` satisfying `(T)`. The `7` reference codes
+have rank `7` with `(T)`, and each is satisfied by the realized table of a configuration with no three collinear points. The other `30` have rank `8` with `(T)`, are relabelings of
+`2311` or `2341`, and are satisfied by no such realized table. `witnessTablePi6` has angles in `(0, π)`, `(T)`, all four fans and code `3142`, passes hubs `0, 1`, fails hubs `2, 3`, and
+fails the linear system of every reference with no three collinear points at every root. -/
 theorem theorem3_four_point_branches_and_local_radius :
-    (∀ h₁ h₂ : Fin 4, h₁ ≠ h₂ →
-      ∃ θ : AngleData 4,
+    (∀ h₁ h₂ : Fin 4, h₁ ≠ h₂ → ∃ θ : AngleData 4,
         IsValidAngleData θ ∧ SatisfiesT θ ∧ (∀ i : Fin 4, HasFan θ i) ∧
         (∀ q : QuadIdx 4, PassesHubSpec θ (q, h₁) ∧ PassesHubSpec θ (q, h₂)) ∧
         ¬ IsRealizable θ) ∧
     (∀ (θ : AngleData 4) (S : Finset (Fin 4)),
       IsValidAngleData θ → SatisfiesT θ → (∀ i : Fin 4, HasFan θ i) →
-      3 ≤ S.card → (∀ h ∈ S, ∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) →
-      IsRealizable θ) ∧
+      3 ≤ S.card → (∀ h ∈ S, ∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) → IsRealizable θ) ∧
     (∀ (p₀ : Fin 4 → ℝ × ℝ), NoThreeCollinear p₀ →
       let θ₀ := realizedTable p₀
       ∀ δ : ℝ, (∀ idx : AngleTriple 4, δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) →
       ∀ (θ : AngleData 4) (h : Fin 4),
         IsValidAngleData θ → SatisfiesT θ → (∀ i : Fin 4, HasFan θ i) →
         (∀ idx : AngleTriple 4, |θ idx - θ₀ idx| < 2 * δ / 3) →
-        (∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) →
-        IsRealizable θ) ∧
+        (∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) → IsRealizable θ) ∧
     (∃ F : Finset BranchCode4,
       (∀ c : BranchCode4, c ∈ F ↔ IsFeasibleCode4 c) ∧
-      F.card = 37 ∧
-      ReferenceCodes4 ⊆ F ∧
-      ReferenceCodes4.card = 7 ∧
+      F.card = 37 ∧ ReferenceCodes4 ⊆ F ∧ ReferenceCodes4.card = 7 ∧
       (∀ c ∈ ReferenceCodes4,
         branchCodeRank4 c = 7 ∧
         ∃ p : Fin 4 → ℝ × ℝ, NoThreeCollinear p ∧ SatisfiesBranchCode4 c (realizedTable p)) ∧
@@ -875,10 +891,10 @@ theorem theorem3_four_point_branches_and_local_radius :
         branchCodeRank4 c = 8 ∧
         (∃ σ : Equiv.Perm (Fin 4),
           (∀ i, c (σ i) = σ (![1, 2, 0, 0] i)) ∨
-          (∀ i, c (σ i) = σ (![1, 2, 3, 0] i))))) ∧
+          (∀ i, c (σ i) = σ (![1, 2, 3, 0] i))) ∧
+        ∀ p : Fin 4 → ℝ × ℝ, NoThreeCollinear p → ¬ SatisfiesBranchCode4 c (realizedTable p))) ∧
     (IsValidAngleData witnessTablePi6 ∧
-      SatisfiesT witnessTablePi6 ∧
-      (∀ i : Fin 4, HasFan witnessTablePi6 i) ∧
+      SatisfiesT witnessTablePi6 ∧ (∀ i : Fin 4, HasFan witnessTablePi6 i) ∧
       SatisfiesBranchCode4 ![2, 0, 3, 1] witnessTablePi6 ∧
       (∀ q : QuadIdx 4,
         PassesHubSpec witnessTablePi6 (q, 0) ∧
@@ -889,25 +905,24 @@ theorem theorem3_four_point_branches_and_local_radius :
         ∀ r : Fin 4, ¬ SatisfiesLinear (chirotope p_ref) r witnessTablePi6)) := by
   sorry
 
-/-- **C8 (Theorem 8; `sources/target.md`: Theorem 4, parts 1–2):** Four-point circular orders separate convex quads from
-interior-point triangles and determine the hull cycle; extreme-vertex sector propagation
-fixes all oriented triple signs; unsigned short-arc additivity; and same-lists / independent-fans
-counterexamples. -/
+/-- **C8 (Theorem 8; `sources/target.md`: Theorem 4, parts 1–2):** (1) If two four-point configurations with no three collinear points have the same directed circular neighbor lists,
+then both or neither are convex quadrilaterals, with the same counterclockwise hull cycles. (2) Let `N ≥ 4` and let `p`, `q` be `N`-point configurations with no three collinear points
+and the same lists. If at `v` all other rays of `p` lie strictly inside the short counterclockwise sector from `u` to `w`, and some `x ∉ {v, u, w}` is extreme in `p`, then the same
+holds for the sector in `q`, and all triple signs of `p` and `q` agree. (3) For a table with angles in `(0, π)`, unit rays at `v` with these angles, and distinct `u, w, x` with `w` less
+than `π` counterclockwise from `u`, the ray to `x` lies strictly between those to `u` and `w` iff `θ_v(u, x) + θ_v(x, w) = θ_v(u, w)`. (4) `twinConfig1` and `twinConfig2` have the same
+lists but different triple signs. (5) Some four-point table with angles in `(0, π)` satisfies `(T)`, passes hubs `0, 1` and has fans at all vertices with the circular lists of a convex
+quadrilateral, yet fails the short-arc equation at vertex `1`. -/
 theorem theorem4_part1_circular_orders :
-    (∀ p q : Fin 4 → ℝ × ℝ, NoThreeCollinear p → NoThreeCollinear q →
-      SameCircularOrders p q →
+    (∀ p q : Fin 4 → ℝ × ℝ, NoThreeCollinear p → NoThreeCollinear q → SameCircularOrders p q →
       (IsConvexQuad4 p ↔ IsConvexQuad4 q) ∧
       (∀ a b c d' : Fin 4, IsConvexCycle4 p a b c d' → IsConvexCycle4 q a b c d')) ∧
     (∀ {N : ℕ}, 4 ≤ N →
-      ∀ (p q : Fin N → ℝ × ℝ), NoThreeCollinear p → NoThreeCollinear q →
-        SameCircularOrders p q →
+      ∀ (p q : Fin N → ℝ × ℝ), NoThreeCollinear p → NoThreeCollinear q → SameCircularOrders p q →
         ∀ v u w x : Fin N,
-          IsHullSector p v u w → IsExtremeVertex p x →
-          x ≠ v → x ≠ u → x ≠ w →
+          IsHullSector p v u w → IsExtremeVertex p x → x ≠ v → x ≠ u → x ≠ w →
           IsHullSector q v u w ∧ chirotope q = chirotope p) ∧
     (∀ {N : ℕ} (θ : AngleData N), IsValidAngleData θ →
-      ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v),
-        u ≠ w → u ≠ x → w ≠ x →
+      ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v), u ≠ w → u ≠ x → w ≠ x →
         ∀ (ray : {i : Fin N // i ≠ v} → ℝ × ℝ),
           (∀ i, normSq2 (ray i) = 1) →
           (∀ i j, i ≠ j → dot2 (ray i) (ray j) = Real.cos (angleAt θ v i.1 j.1)) →
@@ -932,10 +947,11 @@ theorem theorem4_part1_circular_orders :
       angleAt θ 1 0 3 + angleAt θ 1 3 2 ≠ angleAt θ 1 0 2) := by
   sorry
 
-/-- **C9 (Theorem 9; `sources/target.md`: Theorem 4, part 3):** Reference-free semicircular middle comparison `(M)`,
-existence of a semicircular extreme vertex in every noncollinear configuration, and
-reduction under all fans to `(N - 2).choose 2` hub tests plus `(N - 3)^2` bipartite
-spanning-tree middle comparisons. -/
+/-- **C9 (Theorem 9; `sources/target.md`: Theorem 4, part 3):** Let `N ≥ 3`. If `θ` has angles in `(0, π)`, `(T)` and a fan at `v` lying in an open semicircle in the order `ord`, then
+for every `s ≠ v` it is realizable iff the hub tests `F(v; s, i, j)` vanish and `(M)` holds for every ordered triple. Every configuration with no three collinear points has an extreme
+vertex whose fan has such an order. If `θ` also has fans at all vertices, then the tests `F(v; s, i, j)` for one `s ≠ v`, together with the middle comparison `U_b ≤ A_b` on the edges of
+a connected graph joining earlier to later positions at each interior position `b`, suffice for realizability. At each `b` such a graph with `N - 3` edges exists, giving `(N - 3)^2`
+comparisons in all. -/
 theorem theorem4_part2_middle_comparison_and_spanning_trees {N : ℕ} (hN : 3 ≤ N) :
     (∀ (θ : AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),
       SingleFanAssumptions v θ → IsSemicircleFanOrder θ v ord →
@@ -953,10 +969,8 @@ theorem theorem4_part2_middle_comparison_and_spanning_trees {N : ℕ} (hN : 3 �
       IsSemicircleFanOrder θ v ord →
       ∀ (s : Fin N), s ≠ v →
       ∀ (trees : Fin (N - 1) → Finset (Fin (N - 1) × Fin (N - 1))),
-        (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 →
-          IsConnectedCrossGraph b (trees b)) →
-        (∀ i j : Fin N, i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j →
-          sineLogF θ v s i j = 0) →
+        (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 → IsConnectedCrossGraph b (trees b)) →
+        (∀ i j : Fin N, i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → sineLogF θ v s i j = 0) →
         (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 →
           ∀ e ∈ trees b,
             upperBoundM θ v (ord b).1 (ord e.1).1 (ord e.2).1 ≤
@@ -967,6 +981,18 @@ theorem theorem4_part2_middle_comparison_and_spanning_trees {N : ℕ} (hN : 3 �
         IsConnectedCrossGraph b T ∧ T.card = N - 3) ∧
     ((Finset.univ.filter (fun b : Fin (N - 1) => 0 < b.1 ∧ b.1 + 1 < N - 1)).card * (N - 3) =
       (N - 3) ^ 2) := by
+  sorry
+
+/-- **C10 (single-point equations; `sources/target.md`: the branch convention before `(S)`):** For
+`N ≥ 3` and a reference with no three collinear points, every vertex has a counterclockwise listing
+of its `N - 1` rays, and for every choice of such listings and every table `θ` (no bounds on `θ`
+are assumed) the adjacent-angle sums hold at every vertex iff `θ` satisfies the signed rows `(S)`. -/
+theorem single_point_equations_iff_adjacent_sums {N : ℕ} (hN : 3 ≤ N)
+    (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) :
+    (∀ i : Fin N, ∃ ray : ℕ → Fin N, IsRayCycle p_ref i ray) ∧
+    ∀ ray : Fin N → ℕ → Fin N, (∀ i, IsRayCycle p_ref i (ray i)) →
+      ∀ θ : AngleData N,
+        (∀ i, SatisfiesAdjacentSums p_ref θ i (ray i)) ↔ SatisfiesS (chirotope p_ref) θ := by
   sorry
 
 end PlanarAngleRealizability

@@ -1,0 +1,175 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "dba4e05e609637005ac4d28e148c6631e30a7eb35907ca936b0f5839cd27429a",
+    "lake-manifest.json": "aa346c824a4d158aeaeeb4259c8ae0c435fca6ccb42fb83cb3bb9a6f18cfa581",
+    "lakefile.toml": "340cef7f5608372aaa27ebd6df1778571261cb105ad49c61f81e0960a180eb2b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "b60d87b6288b62754f85f84af0a34b22f298ba89ec32b437d654fe32476ad86b",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PlanarAngleRealizability.IsRayCycle",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.IsSemicircleFanOrder",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.RealizableInDim",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.RealizableInDim",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.SatisfiesAdjacentSums",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.branchCodeRank4",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.logSineDiffVec",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.norm2",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.realizedAngle",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.sineLogY",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.sineRatioProd",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleRealizability.witnessTablePi6",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "PlanarAngleRealizability.single_point_equations_iff_adjacent_sums": "∃ (N : ℕ) (_ : 3 ≤ N) (p_ref : Fin N → ℝ × ℝ) (_ : PlanarAngleRealizability.NoThreeCollinear p_ref), True",
+      "PlanarAngleRealizability.theorem1_part1_reference_conjecture": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull": "∃ (N : ℕ) (_ : 3 ≤ N) (p_ref : Fin N → ℝ × ℝ) (_ : PlanarAngleRealizability.NoThreeCollinear p_ref) (r : Fin N), True",
+      "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity": "True",
+      "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius": "True",
+      "PlanarAngleRealizability.theorem3_uniform_hub_budgets": "∃ (N : ℕ) (_ : 4 ≤ N), True",
+      "PlanarAngleRealizability.theorem4_part1_circular_orders": "True",
+      "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees": "∃ (N : ℕ) (_ : 3 ≤ N), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PlanarAngleRealizability.single_point_equations_iff_adjacent_sums": "3e2dbea660da3afb63e9dc9eba83dba85fdb7f61f5b3822c3046bae9cbf8d2f8",
+      "PlanarAngleRealizability.theorem1_part1_reference_conjecture": "e6814816c7daf5ced6d059bb433080ecb548b967a4387f77b671479447897e55",
+      "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span": "ba49b81e88e6a3d0796bb56a99495f4cec55247ff0566501e5d160f523fea6a0",
+      "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull": "cf48daec6cf3db5c64de9148ed9806c95f7b5ed2813bb620797a697542486ef3",
+      "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity": "9142c6ea78896fece777e15b22542f19c68cd5d806129f96b152170eaf063416",
+      "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness": "b8d111b5b0e2c43a936373abd90a55353f688a4f66e66363bc1c66c11dfcaa39",
+      "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius": "d970429186c788d695f1b1aa30472a16d0a15335c5cf29b4cf10571c723c621e",
+      "PlanarAngleRealizability.theorem3_uniform_hub_budgets": "906aa0916df8f44ac08da74a25b9f825e7bd4b2aa6d2e188c63f6cbab76b1d89",
+      "PlanarAngleRealizability.theorem4_part1_circular_orders": "2efa7f83883882c92e386c6c64dd095b6795448e0d03ab51934b021383afe6c4",
+      "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees": "09de54d0ab37032c64763dead63abd8da70a5c3604f1ca1ffa9e82748057a339"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PlanarAngleRealizability"
+}

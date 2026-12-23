@@ -426,3 +426,51 @@ Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are u
 #print axioms PlanarAngleRealizability.star_reconstruct_from_pivot
 #check @PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees
 #print axioms PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees
+
+/-! ## AdjacentSums.lean -/
+#check @PlanarAngleRealizability.ccwTurn_mem
+#print axioms PlanarAngleRealizability.ccwTurn_mem
+#check @PlanarAngleRealizability.ccwTurn_lt_pi_iff
+#print axioms PlanarAngleRealizability.ccwTurn_lt_pi_iff
+#check @PlanarAngleRealizability.ccwTurn_swap
+#print axioms PlanarAngleRealizability.ccwTurn_swap
+#check @PlanarAngleRealizability.uVec_add_ccwTurn
+#print axioms PlanarAngleRealizability.uVec_add_ccwTurn
+#check @PlanarAngleRealizability.exists_polar
+#print axioms PlanarAngleRealizability.exists_polar
+#check @PlanarAngleRealizability.ccwTurn_eq_of_uVec
+#print axioms PlanarAngleRealizability.ccwTurn_eq_of_uVec
+#check @PlanarAngleRealizability.ccwTurn_add
+#print axioms PlanarAngleRealizability.ccwTurn_add
+#check @PlanarAngleRealizability.ccwTurn_lt_of_ccw
+#print axioms PlanarAngleRealizability.ccwTurn_lt_of_ccw
+#check @PlanarAngleRealizability.IsRayCycle.ray_mod
+#print axioms PlanarAngleRealizability.IsRayCycle.ray_mod
+#check @PlanarAngleRealizability.IsRayCycle.ray_ne
+#print axioms PlanarAngleRealizability.IsRayCycle.ray_ne
+#check @PlanarAngleRealizability.IsRayCycle.turn_add
+#print axioms PlanarAngleRealizability.IsRayCycle.turn_add
+#check @PlanarAngleRealizability.exists_isRayCycle
+#print axioms PlanarAngleRealizability.exists_isRayCycle
+#check @PlanarAngleRealizability.turn_lt_pi_after_gap
+#print axioms PlanarAngleRealizability.turn_lt_pi_after_gap
+#check @PlanarAngleRealizability.arc_split
+#print axioms PlanarAngleRealizability.arc_split
+#check @PlanarAngleRealizability.adjacent_sums_of_additive
+#print axioms PlanarAngleRealizability.adjacent_sums_of_additive
+#check @PlanarAngleRealizability.additive_of_adjacent_sums
+#print axioms PlanarAngleRealizability.additive_of_adjacent_sums
+#check @PlanarAngleRealizability.signedRow_rotate
+#print axioms PlanarAngleRealizability.signedRow_rotate
+#check @PlanarAngleRealizability.signedRow_swap
+#print axioms PlanarAngleRealizability.signedRow_swap
+#check @PlanarAngleRealizability.signedRow_of_sorted
+#print axioms PlanarAngleRealizability.signedRow_of_sorted
+#check @PlanarAngleRealizability.chirotope_eq_ite_turn
+#print axioms PlanarAngleRealizability.chirotope_eq_ite_turn
+#check @PlanarAngleRealizability.signedRow_iff_lifted_add
+#print axioms PlanarAngleRealizability.signedRow_iff_lifted_add
+#check @PlanarAngleRealizability.adjacentSums_iff_signedRows
+#print axioms PlanarAngleRealizability.adjacentSums_iff_signedRows
+#check @PlanarAngleRealizability.single_point_equations_iff_adjacent_sums
+#print axioms PlanarAngleRealizability.single_point_equations_iff_adjacent_sums

@@ -8,6 +8,7 @@
     "PlanarAngleRealizability.theorem3_uniform_hub_budgets": "core",
     "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius": "core",
     "PlanarAngleRealizability.theorem4_part1_circular_orders": "core",
-    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees": "core"
+    "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees": "core",
+    "PlanarAngleRealizability.single_point_equations_iff_adjacent_sums": "core"
   }
 }

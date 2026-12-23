@@ -10,13 +10,15 @@ public import Mathlib.Data.Fintype.Perm
 /-!
 # Uniform Hub Budgets on Four-Sets (Theorem 3, Part 1)
 
-Proves `theorem3_uniform_hub_budgets` (`C6`):
+Proves `theorem3_uniform_hub_budgets` (`C6`) for `N ≥ 4`:
 - linear matroid / Rado selection lemma (`rado_linear_selection`),
 - `S_N` permutation symmetry on `TriCoord N` and `HubSpec N` giving `R * |J| ≤ C(N, 4) * dim D_J`,
-- exact maximum rank `min R (k * C(N, 4))` for uniform budget `k ∈ {1, 2, 3, 4}`,
+- exact maximum rank `min R (k * C(N, 4))` for collections with at most `k` hubs on each four-set,
+  `k ∈ {1, 2, 3, 4}`,
 - exact cutoffs `3` (`N = 4, 5`), `2` (`6 ≤ N ≤ 9`), `1` (`N ≥ 10`),
-- global sufficiency of every 3-hub choice via `hubRow (q, 0) - hubRow (q, 1) + hubRow (q, 2) - hubRow (q, 3) = 0`,
-- universal deficient 2-hub choice for every `N ≥ 4`.
+- full rank `R` of every collection with at least 3 hubs on each four-set, via `hubRow (q, 0) -
+  hubRow (q, 1) + hubRow (q, 2) - hubRow (q, 3) = 0`,
+- a collection with exactly 2 hubs on each four-set and rank below `R`, for every `N ≥ 4`.
 -/
 
 open scoped BigOperators
@@ -942,9 +944,12 @@ lemma hubRow_four_sum_zero {N : ℕ} (q : QuadIdx N) :
 
 /-! ### Main Theorem `C6` (`theorem3_uniform_hub_budgets`) -/
 
-/-- **C6 (Theorem 3, part 1):** Maximum possible rank with uniform budget `≤ k` hubs per four-set
-is `min(R, k * C(N, 4))`, giving exact threshold budgets `3` (`N = 4, 5`), `2` (`6 ≤ N ≤ 9`),
-and `1` (`N ≥ 10`); every 3-hub choice suffices globally, and deficient 2-hub choices exist for all `N ≥ 4`. -/
+/-- **C6 (Theorem 3, part 1):** Let `N ≥ 4` and `R = 2 * C(N, 3) - C(N, 2) + 1`. For `1 ≤ k ≤ 4`,
+the maximum of `testRank Q` over collections with at most `k` hubs on each four-set is `min(R, k *
+C(N, 4))`. The numerical comparisons with `R` make the least `k` reaching rank `R` equal to `3` for
+`N = 4, 5`, `2` for `6 ≤ N ≤ 9`, and `1` for `N ≥ 10`. Every collection with at least `3` hubs on
+each four-set has rank `R`, and some collection with exactly `2` hubs on each four-set has smaller
+rank. -/
 theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
     let R := 2 * N.choose 3 + 1 - N.choose 2
     (∀ k : ℕ, 1 ≤ k → k ≤ 4 →

@@ -8,3 +8,4 @@ public import PlanarAngleRealizability.SingleFan
 public import PlanarAngleRealizability.HubBudgets
 public import PlanarAngleRealizability.FourPoint
 public import PlanarAngleRealizability.CircularAndMiddle
+public import PlanarAngleRealizability.AdjacentSums

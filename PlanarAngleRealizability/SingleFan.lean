@@ -9,14 +9,18 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 /-!
 # Single-Fan Rank Criterion, Explicit Basis of `ker Bᵀ`, and Fixed-Fan Smooth Submanifold
 
-Proves Theorem 2 (`theorem2_rank_criterion_and_local_sharpness`):
+Proves Theorem 2 (`theorem2_rank_criterion_and_local_sharpness`) for `N ≥ 3`:
 - `ker (lengthDiffMap N)` = constant edge vectors (`finrank = 1`),
-- `hubRow` annihilates `range (lengthDiffMap N)` and `explicitBasisHubs o s` forms an explicit
-  basis of `ker Bᵀ` of exact size `R = 2 * C(N, 3) - C(N, 2) + 1 = C(N - 2, 2) + 2 * C(N - 1, 3)`,
-- single-fan realizability equivalence `IsRealizable θ ↔ ∃ x, lengthDiffMap N x = logSineDiffVec θ`,
-- explicit `C^∞` triangular local diffeomorphism `(Φ, Ψ)` on `FixedFanOpenDomain o θ₀` straightening
-  the `Q`-passing locus to codimension `testRank Q` and the realizable locus to dimension `N - 2`,
-- local fixed-fan perturbations failing `RealizableInDim d` for every Euclidean dimension `d`.
+- `hubRow` annihilates `range (lengthDiffMap N)` and `explicitBasisHubs o s` forms an explicit basis
+  (for `s ≠ o`) of `ker Bᵀ` of exact size `R = 2 * C(N, 3) - C(N, 2) + 1 = C(N - 2, 2) + 2 * C(N -
+  1, 3)`,
+- single-fan realizability equivalence `IsRealizable θ ↔ ∃ x, lengthDiffMap N x = logSineDiffVec θ`
+  for tables with angles in `(0, π)`, `(T)` and a fan at `o` (`SingleFanAssumptions o θ`),
+- explicit real-analytic triangular diffeomorphism `(Φ, Ψ)` on `FixedFanOpenDomain o θ₀`
+  straightening the `Q`-passing locus to codimension `testRank Q` and the realizable locus to
+  dimension `N - 2`,
+- when `testRank Q` is below `R`, local fixed-fan perturbations passing `Q` but failing
+  `RealizableInDim d` for every Euclidean dimension `d`.
 -/
 
 open scoped BigOperators
@@ -2412,10 +2416,15 @@ lemma fixedFan_smooth_chart {N : ℕ} (hN : 3 ≤ N) (o : Fin N)
   rw [hΦ_eq] at hmem_r
   exact hv_not_real hmem_r
 
-/-- **C5 (Theorem 2):** Exact rank criterion `R = 2 * C(N, 3) - C(N, 2) + 1`, explicit basis of
-`ker Bᵀ`, single-fan realizability equivalence, arbitrary-collection sufficiency iff `testRank Q = R`,
-fixed-fan smooth submanifold chart of codimensions `r(Q)` and `R - r(Q)`, and local perturbations
-with fixed fan failing realization in every Euclidean dimension `ℝ^k`. -/
+/-- **C5 (Theorem 2):** Let `N ≥ 3`. `ker B` consists of the constant edge vectors. The hub rows
+span `ker Bᵀ`, of dimension `R = 2 * C(N, 3) - C(N, 2) + 1 = C(N - 2, 2) + 2 * C(N - 1, 3)`, and for
+`s ≠ o` the rows of `explicitBasisHubs o s` are a basis. Among tables with angles in `(0, π)`, `(T)`
+and a fan at `o`, a table is realizable iff `B x = d(θ)` is solvable, and passing a hub collection
+`Q` guarantees realizability for all of them iff `testRank Q = R`. For every realizable table and
+every `Q`, on the open domain with its fan at `o` fixed, real-analytic charts turn the `Q`-passing
+and the realizable loci into linear subspaces of codimensions `testRank Q` and `R`, the second
+inside the first. If `testRank Q < R`, tables of that domain that pass `Q` and have no realization
+in any `ℝ^d` lie arbitrarily close to the given one. -/
 theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
     let R := 2 * N.choose 3 + 1 - N.choose 2
     (∀ x : EdgeIdx N → ℝ,

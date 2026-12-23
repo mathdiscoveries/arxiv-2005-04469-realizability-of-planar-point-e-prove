@@ -13,7 +13,7 @@ import Mathlib.Data.Fin.VecNotation
 # Definition Sanity Tests and Hypothesis-Satisfiability Witnesses (`PlanarAngleRealizability`)
 
 Tests public definitions in `PlanarAngleRealizability.Defs` (affirmative and negative checks),
-provides 9 concrete instantiation checks (`inst_C1`–`inst_C9`), and supplies the 6 canonical
+provides 10 concrete instantiation checks (`inst_C1`–`inst_C10`), and supplies the 7 canonical
 kernel-checked hypothesis-satisfiability witnesses (`hyp_*`) for the outer-binder-carrying
 compared theorems in `Challenge.lean`.
 -/
@@ -451,7 +451,7 @@ theorem test_IsConnectedCrossGraph_neg : ¬ IsConnectedCrossGraph (1 : Fin 3) �
   cases h with
   | tail _ hstep => simp at hstep
 
-/-! ### 6. Concrete Instantiation Checks (`C1`–`C9`) -/
+/-! ### 6. Concrete Instantiation Checks (`C1`–`C10`) -/
 
 /-- Concrete instantiation check for **C1** (`theorem1_part1_reference_conjecture`): instantiated at `N = 4`,
 `squareConfig`, `r = 0`, canonical hub ordering, and `realizedTable squareConfig`. -/
@@ -509,12 +509,19 @@ theorem inst_C6 :
   exact ⟨⟨Q3, by rw [hQ3]; decide⟩, h.2.2.2.2.2⟩
 
 /-- Concrete instantiation check for **C7** (`theorem3_four_point_branches_and_local_radius`): verifies the
-existence of the `37`-code feasible set containing `ReferenceCodes4` and the `π/6` witness code `3142`. -/
+existence of the `37`-code feasible set containing `ReferenceCodes4`, the `π/6` witness code `3142`, and
+that the realized table of `squareConfig` does not satisfy this non-reference code. -/
 theorem inst_C7 :
     (∃ F : Finset BranchCode4, F.card = 37 ∧ ReferenceCodes4 ⊆ F) ∧
-    SatisfiesBranchCode4 ![2, 0, 3, 1] witnessTablePi6 := by
-  obtain ⟨F, _, hcard, hsub, _, _, _⟩ := theorem3_four_point_branches_and_local_radius.2.2.2.1
-  exact ⟨⟨F, hcard, hsub⟩, theorem3_four_point_branches_and_local_radius.2.2.2.2.2.2.2.1⟩
+    SatisfiesBranchCode4 ![2, 0, 3, 1] witnessTablePi6 ∧
+    ¬ SatisfiesBranchCode4 ![2, 0, 3, 1] (realizedTable squareConfig) := by
+  obtain ⟨F, hF, hcard, hsub, _, _, hnon⟩ := theorem3_four_point_branches_and_local_radius.2.2.2.1
+  have hcode := theorem3_four_point_branches_and_local_radius.2.2.2.2.2.2.2.1
+  have hmem : (![2, 0, 3, 1] : BranchCode4) ∈ F :=
+    (hF _).mpr ⟨witnessTablePi6, witnessTablePi6_valid, witnessTablePi6_satisfiesT, hcode⟩
+  exact ⟨⟨F, hcard, hsub⟩, hcode,
+    (hnon _ (Finset.mem_sdiff.mpr ⟨hmem, test_ReferenceCodes4_neg⟩)).2.2
+      squareConfig squareConfig_noThreeCollinear⟩
 
 /-- Concrete instantiation check for **C8** (`theorem4_part1_circular_orders`): verifies convexity
 on `squareConfig` and `SameCircularOrders twinConfig1 twinConfig2`. -/
@@ -539,13 +546,25 @@ theorem inst_C9 :
   have h := theorem4_part2_middle_comparison_and_spanning_trees (N := 4) (by decide)
   exact ⟨h.2.1 squareConfig squareConfig_noThreeCollinear, h.2.2.2.1 1 (by decide) (by decide)⟩
 
+/-- Concrete instantiation check for **C10** (`single_point_equations_iff_adjacent_sums`):
+instantiated at `N = 4` on `squareConfig`. Listings of the rays exist at every vertex, and for all of
+them the realized table has the adjacent-angle sums. -/
+theorem inst_C10 :
+    (∀ i : Fin 4, ∃ ray : ℕ → Fin 4, IsRayCycle squareConfig i ray) ∧
+    ∀ ray : Fin 4 → ℕ → Fin 4, (∀ i, IsRayCycle squareConfig i (ray i)) →
+      ∀ i, SatisfiesAdjacentSums squareConfig (realizedTable squareConfig) i (ray i) := by
+  have h := single_point_equations_iff_adjacent_sums (N := 4) (by decide) squareConfig
+    squareConfig_noThreeCollinear
+  exact ⟨h.1, fun ray hr => (h.2 ray hr _).mpr
+    (realizedTable_satisfiesS squareConfig_noThreeCollinear)⟩
 
-/-! ### 7. Hypothesis-Satisfiability Witnesses (`C1`, `C2`, `C3`, `C5`, `C6`, `C9`)
+/-! ### 7. Hypothesis-Satisfiability Witnesses (`C1`, `C2`, `C3`, `C5`, `C6`, `C9`, `C10`)
 
 `C4` (`theorem1_part4_clockwise_ambiguity`), `C7` (`theorem3_four_point_branches_and_local_radius`),
 and `C8` (`theorem4_part1_circular_orders`) have zero outer hypothesis binders (`witness_coverage`
 is `inapplicable`; concrete instantiations are checked by `inst_C4`, `inst_C7`, `inst_C8` above).
-The six theorems below bind the outer hypothesis binders of `C1`, `C2`, `C3`, `C5`, `C6`, `C9`.
+The seven theorems below bind the outer hypothesis binders of `C1`, `C2`, `C3`, `C5`, `C6`, `C9`,
+`C10`.
 -/
 
 /-- Hypothesis-satisfiability witness for **C1** (`theorem1_part1_reference_conjecture`). -/
@@ -578,6 +597,12 @@ theorem hyp_theorem3_uniform_hub_budgets :
 theorem hyp_theorem4_part2_middle_comparison_and_spanning_trees :
     ∃ (N : ℕ) (_ : 3 ≤ N), True :=
   ⟨4, by decide, trivial⟩
+
+/-- Hypothesis-satisfiability witness for **C10** (`single_point_equations_iff_adjacent_sums`). -/
+theorem hyp_single_point_equations_iff_adjacent_sums :
+    ∃ (N : ℕ) (_ : 3 ≤ N) (p_ref : Fin N → ℝ × ℝ)
+      (_ : NoThreeCollinear p_ref), True :=
+  ⟨4, by decide, squareConfig, squareConfig_noThreeCollinear, trivial⟩
 
 /-! ### 8. Additional Affirmative and Negative Definition Tests -/
 
@@ -683,5 +708,250 @@ theorem test_IsSemicircleFanOrder_neg :
   have hlag := lagrange_identity_2d (u ⟨1, by decide⟩) (u ⟨2, by decide⟩)
   rw [h01, hu ⟨1, by decide⟩, hu ⟨2, by decide⟩] at hlag
   nlinarith
+
+/-! ### 9. Adjacent-Angle Sums along the Cyclic Order of the Reference Rays
+
+`squareConfig` at vertex `0` has a gap above `π`; `twinConfig1` at its interior vertex `3` and
+`starFive` at its center `4` have none. -/
+
+/-- Periodic listing `a, b, c, a, b, c, …`. -/
+def cyc3 (a b c : Fin 4) (t : ℕ) : Fin 4 :=
+  if t % 3 = 0 then a else if t % 3 = 1 then b else c
+
+private lemma ccwTurn_lt_pi_of_det {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N}
+    (h : 0 < det2 (sub2 (p j) (p i)) (sub2 (p k) (p i))) : ccwTurn p i j k < Real.pi := by
+  unfold ccwTurn
+  rw [if_pos h]
+  exact (realizedAngle_pos_and_lt_pi h.ne').2
+
+private lemma pi_lt_ccwTurn_of_det {N : ℕ} {p : Fin N → ℝ × ℝ} {i j k : Fin N}
+    (h : det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) < 0) : Real.pi < ccwTurn p i j k := by
+  unfold ccwTurn
+  rw [if_neg (not_lt.mpr h.le)]
+  linarith [(realizedAngle_pos_and_lt_pi h.ne).2]
+
+private lemma angleAt_const {N : ℕ} (x : ℝ) {i j k : Fin N} (h : i ≠ j ∧ i ≠ k ∧ j ≠ k) :
+    angleAt (fun _ => x) i j k = x := by
+  unfold angleAt
+  rw [dif_pos h]
+  split_ifs <;> rfl
+
+private lemma isRayCycle_cyc3 {p : Fin 4 → ℝ × ℝ} (hp : NoThreeCollinear p) {i a b c : Fin 4}
+    (hia : i ≠ a) (hib : i ≠ b) (hic : i ≠ c) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hcov : ∀ j, j ≠ i → j = a ∨ j = b ∨ j = c) (h : IsCCWTripleAt p i a b c) :
+    IsRayCycle p i (cyc3 a b c) := by
+  have h1 : IsCCWTripleAt p i b c a := by unfold IsCCWTripleAt at h ⊢; linarith
+  have h2 : IsCCWTripleAt p i c a b := by unfold IsCCWTripleAt at h ⊢; linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t
+    unfold cyc3
+    split_ifs
+    exacts [hia.symm, hib.symm, hic.symm]
+  · intro t
+    have ht : (t + (4 - 1)) % 3 = t % 3 := by omega
+    unfold cyc3
+    rw [ht]
+  · intro j hj
+    rcases hcov j hj with rfl | rfl | rfl
+    · exact ⟨0, by decide, by simp [cyc3]⟩
+    · exact ⟨1, by decide, by simp [cyc3]⟩
+    · exact ⟨2, by decide, by simp [cyc3]⟩
+  · intro s t u hst htu hus
+    obtain rfl : t = s + 1 := by omega
+    obtain rfl : u = s + 1 + 1 := by omega
+    have hs : s % 3 = 0 ∨ s % 3 = 1 ∨ s % 3 = 2 := by omega
+    rcases hs with hs | hs | hs
+    · have e1 : (s + 1) % 3 = 1 := by omega
+      have e2 : (s + 1 + 1) % 3 = 2 := by omega
+      simpa [cyc3, hs, e1, e2] using ccwTurn_lt_of_ccw hp hia hib hic hab hac hbc h
+    · have e1 : (s + 1) % 3 = 2 := by omega
+      have e2 : (s + 1 + 1) % 3 = 0 := by omega
+      simpa [cyc3, hs, e1, e2] using
+        ccwTurn_lt_of_ccw hp hib hic hia hbc hab.symm hac.symm h1
+    · have e1 : (s + 1) % 3 = 0 := by omega
+      have e2 : (s + 1 + 1) % 3 = 1 := by omega
+      simpa [cyc3, hs, e1, e2] using
+        ccwTurn_lt_of_ccw hp hic hia hib hac.symm hbc.symm hab h2
+
+theorem test_ccwTurn_pos : ccwTurn tri3 0 1 2 = Real.pi / 2 := by
+  unfold ccwTurn
+  rw [if_pos (by norm_num [tri3, det2, sub2]), test_realizedAngle_pos]
+
+theorem test_ccwTurn_neg : ccwTurn tri3 0 2 1 ≠ Real.pi / 2 := by
+  rw [ccwTurn_swap tri3_noThreeCollinear (by decide) (by decide) (by decide), test_ccwTurn_pos]
+  intro h
+  linarith [Real.pi_pos]
+
+theorem test_IsRayCycle_pos : IsRayCycle squareConfig 0 (cyc3 1 2 3) :=
+  isRayCycle_cyc3 squareConfig_noThreeCollinear (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) test_IsCCWTripleAt_pos
+
+theorem test_IsRayCycle_pos_interior : IsRayCycle twinConfig1 3 (cyc3 0 1 2) :=
+  isRayCycle_cyc3 twinConfig1_noThreeCollinear (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by norm_num [IsCCWTripleAt, chirotope, twinConfig1, det2, sub2])
+
+theorem test_IsRayCycle_neg : ¬ IsRayCycle squareConfig 0 (cyc3 1 3 2) := by
+  intro h
+  have h1 := h.2.2.2 0 1 2 (by decide) (by decide) (by decide)
+  have h2 := ccwTurn_lt_of_ccw squareConfig_noThreeCollinear (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) test_IsCCWTripleAt_pos
+  have h3 : ccwTurn squareConfig 0 1 3 < ccwTurn squareConfig 0 1 2 := by simpa [cyc3] using h1
+  exact lt_asymm h2 h3
+
+theorem test_arcSum_pos : arcSum (fun _ : AngleTriple 4 => 1) 0 (cyc3 1 2 3) 0 2 = 2 := by
+  have h1 : angleAt (fun _ : AngleTriple 4 => 1) 0 1 2 = 1 := angleAt_const 1 (by decide)
+  have h2 : angleAt (fun _ : AngleTriple 4 => 1) 0 2 3 = 1 := angleAt_const 1 (by decide)
+  norm_num [arcSum, Finset.sum_range_succ, cyc3, h1, h2]
+
+theorem test_arcSum_neg : arcSum (fun _ : AngleTriple 4 => 1) 0 (cyc3 1 2 3) 0 2 ≠ 3 := by
+  rw [test_arcSum_pos]; norm_num
+
+/-- `squareConfig` has a gap above `π` at vertex `0`, from the ray to `3` to the ray to `1`. -/
+theorem test_gap_above_pi : Real.pi < ccwTurn squareConfig 0 (cyc3 1 2 3 2) (cyc3 1 2 3 3) := by
+  have h : Real.pi < ccwTurn squareConfig 0 3 1 :=
+    pi_lt_ccwTurn_of_det (by norm_num [squareConfig, det2, sub2])
+  simpa [cyc3] using h
+
+/-- `twinConfig1` has no gap above `π` at its interior vertex `3`. -/
+theorem test_no_gap_above_pi :
+    ∀ g, ¬ Real.pi < ccwTurn twinConfig1 3 (cyc3 0 1 2 g) (cyc3 0 1 2 (g + 1)) := by
+  intro g
+  have h01 : ccwTurn twinConfig1 3 0 1 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by norm_num [twinConfig1, det2, sub2])
+  have h12 : ccwTurn twinConfig1 3 1 2 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by norm_num [twinConfig1, det2, sub2])
+  have h20 : ccwTurn twinConfig1 3 2 0 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by norm_num [twinConfig1, det2, sub2])
+  have hg : g % 3 = 0 ∨ g % 3 = 1 ∨ g % 3 = 2 := by omega
+  rcases hg with hg | hg | hg
+  · have e : (g + 1) % 3 = 1 := by omega
+    simpa [cyc3, hg, e] using h01.le
+  · have e : (g + 1) % 3 = 2 := by omega
+    simpa [cyc3, hg, e] using h12.le
+  · have e : (g + 1) % 3 = 0 := by omega
+    simpa [cyc3, hg, e] using h20.le
+
+/-- A vertex with a gap above `π`: the realized table has the adjacent sums. -/
+theorem test_SatisfiesAdjacentSums_pos :
+    SatisfiesAdjacentSums squareConfig (realizedTable squareConfig) 0 (cyc3 1 2 3) :=
+  (adjacentSums_iff_signedRows (by decide) squareConfig_noThreeCollinear _
+    test_IsRayCycle_pos).mpr (realizedTable_satisfiesS squareConfig_noThreeCollinear 0)
+
+/-- A vertex with no gap above `π`: the realized table has the adjacent sums. -/
+theorem test_SatisfiesAdjacentSums_pos_interior :
+    SatisfiesAdjacentSums twinConfig1 (realizedTable twinConfig1) 3 (cyc3 0 1 2) :=
+  (adjacentSums_iff_signedRows (by decide) twinConfig1_noThreeCollinear _
+    test_IsRayCycle_pos_interior).mpr (realizedTable_satisfiesS twinConfig1_noThreeCollinear 3)
+
+/-- With a gap above `π`, a table whose nonconsecutive angle is not the sum of the two
+consecutive ones fails. -/
+theorem test_SatisfiesAdjacentSums_neg :
+    ¬ SatisfiesAdjacentSums squareConfig (fun _ => Real.pi / 4) 0 (cyc3 1 2 3) := by
+  intro h
+  have h1 := h.1 2 test_gap_above_pi 3 5 (by decide) (by decide) (by decide)
+  have h13 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 0 1 3 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  have h12 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 0 1 2 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  have h23 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 0 2 3 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  simp [arcSum, Finset.sum_range_succ, cyc3, h13, h12, h23] at h1
+
+/-- With no gap above `π`, a table whose consecutive angles do not sum to `2π` fails. -/
+theorem test_SatisfiesAdjacentSums_neg_interior :
+    ¬ SatisfiesAdjacentSums twinConfig1 (fun _ => Real.pi / 4) 3 (cyc3 0 1 2) := by
+  intro h
+  have h1 := (h.2 test_no_gap_above_pi).1
+  have h01 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 3 0 1 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  have h12 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 3 1 2 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  have h20 : angleAt (fun _ : AngleTriple 4 => Real.pi / 4) 3 2 0 = Real.pi / 4 :=
+    angleAt_const _ (by decide)
+  simp [arcSum, Finset.sum_range_succ, cyc3, h01, h12, h20] at h1
+  linarith [Real.pi_pos]
+
+/-- Four rays from the center `4` with no gap above `π`. -/
+def starFive : Fin 5 → ℝ × ℝ := ![(3, 1), (-1, 3), (-3, 0), (2, -3), (0, 0)]
+
+/-- Periodic listing `0, 1, 2, 3, 0, 1, …` of the rays at vertex `4` of `starFive`. -/
+def cyc4 (t : ℕ) : Fin 5 :=
+  if t % 4 = 0 then 0 else if t % 4 = 1 then 1 else if t % 4 = 2 then 2 else 3
+
+private lemma angleAt_five {j k : Fin 5} (h : (4 : Fin 5) ≠ j ∧ (4 : Fin 5) ≠ k ∧ j ≠ k) :
+    angleAt (fun _ : AngleTriple 5 => Real.pi / 2) 4 j k = Real.pi / 2 :=
+  angleAt_const _ h
+
+/-- The constant table `π / 2` has total `2π` around the center of `starFive`. -/
+theorem test_arcSum_starFive :
+    arcSum (fun _ : AngleTriple 5 => Real.pi / 2) 4 cyc4 0 4 = 2 * Real.pi := by
+  have h01 := angleAt_five (j := 0) (k := 1) (by decide)
+  have h12 := angleAt_five (j := 1) (k := 2) (by decide)
+  have h23 := angleAt_five (j := 2) (k := 3) (by decide)
+  have h30 := angleAt_five (j := 3) (k := 0) (by decide)
+  simp [arcSum, Finset.sum_range_succ, cyc4, h01, h12, h23, h30]
+  ring
+
+/-- The total `2π` alone is not enough: with no gap above `π`, the constant table `π / 2`
+fails because the nonadjacent pair `0, 2` needs the consecutive sum along its shorter path. -/
+theorem test_SatisfiesAdjacentSums_neg_shorter_path :
+    ¬ SatisfiesAdjacentSums starFive (fun _ => Real.pi / 2) 4 cyc4 := by
+  intro h
+  have d01 : ccwTurn starFive 4 0 1 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by simp [starFive, det2, sub2]; norm_num)
+  have d12 : ccwTurn starFive 4 1 2 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by simp [starFive, det2, sub2])
+  have d23 : ccwTurn starFive 4 2 3 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by simp [starFive, det2, sub2])
+  have d30 : ccwTurn starFive 4 3 0 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by simp [starFive, det2, sub2]; norm_num)
+  have d02 : ccwTurn starFive 4 0 2 < Real.pi :=
+    ccwTurn_lt_pi_of_det (by simp [starFive, det2, sub2])
+  have d20 : Real.pi < ccwTurn starFive 4 2 0 :=
+    pi_lt_ccwTurn_of_det (by simp [starFive, det2, sub2])
+  have hgap : ∀ g, ¬ Real.pi < ccwTurn starFive 4 (cyc4 g) (cyc4 (g + 1)) := by
+    intro g
+    have hg : g % 4 = 0 ∨ g % 4 = 1 ∨ g % 4 = 2 ∨ g % 4 = 3 := by omega
+    rcases hg with hg | hg | hg | hg
+    · have e : (g + 1) % 4 = 1 := by omega
+      simpa [cyc4, hg, e] using d01.le
+    · have e : (g + 1) % 4 = 2 := by omega
+      simpa [cyc4, hg, e] using d12.le
+    · have e : (g + 1) % 4 = 3 := by omega
+      simpa [cyc4, hg, e] using d23.le
+    · have e : (g + 1) % 4 = 0 := by omega
+      simpa [cyc4, hg, e] using d30.le
+  have hlt : ccwTurn starFive 4 (cyc4 0) (cyc4 (0 + 2)) <
+      ccwTurn starFive 4 (cyc4 (0 + 2)) (cyc4 0) := by
+    simpa [cyc4] using d02.trans d20
+  have h1 := (h.2 hgap).2 0 2 (by decide) (by decide) hlt
+  have h02 := angleAt_five (j := 0) (k := 2) (by decide)
+  have h01 := angleAt_five (j := 0) (k := 1) (by decide)
+  have h12 := angleAt_five (j := 1) (k := 2) (by decide)
+  simp [arcSum, Finset.sum_range_succ, cyc4, h02, h01, h12] at h1
+  linarith [Real.pi_pos]
+
+theorem test_SignedRow_pos :
+    SignedRow (chirotope squareConfig) (realizedTable squareConfig) 0 1 2 3 :=
+  realizedTable_satisfiesS squareConfig_noThreeCollinear 0 1 2 3 (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+
+theorem test_SignedRow_neg : ¬ SignedRow (fun _ _ _ => 1) (0 : AngleData 4) 0 1 2 3 := by
+  simp [SignedRow, angleAt_zero, Real.pi_ne_zero]
+
+theorem test_liftedAngle_pos :
+    liftedAngle squareConfig (fun _ => 1 : AngleData 4) 0 1 2 = 1 := by
+  unfold liftedAngle
+  rw [if_pos (ccwTurn_lt_pi_of_det (by norm_num [squareConfig, det2, sub2]))]
+  exact angleAt_const 1 (by decide)
+
+theorem test_liftedAngle_neg :
+    liftedAngle squareConfig (fun _ => 1 : AngleData 4) 0 2 1 ≠ 1 := by
+  unfold liftedAngle
+  rw [if_neg (not_lt.mpr (pi_lt_ccwTurn_of_det (by norm_num [squareConfig, det2, sub2])).le),
+    angleAt_const 1 (by decide)]
+  intro h
+  linarith [Real.two_le_pi]
 
 end PlanarAngleRealizability.Sanity

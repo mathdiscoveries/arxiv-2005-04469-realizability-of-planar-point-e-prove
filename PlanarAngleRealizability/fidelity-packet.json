@@ -1,0 +1,730 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.AngleData",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => PlanarAngleRealizability.AngleTriple N → ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.AngleTriple",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => { t : Fin N × Fin N × Fin N // t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 < t.2.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.BranchCode4",
+      "type": "Type",
+      "value": "Fin 4 → Fin 4"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.BranchCodeHomSpace4.eq_1",
+          "statement": "∀ (code : PlanarAngleRealizability.BranchCode4), PlanarAngleRealizability.BranchCodeHomSpace4 code = { carrier := {δ : PlanarAngleRealizability.AngleData 4 | (∀ (i : Fin 4), ∑ j : Fin 4, PlanarAngleRealizability.offDiagAngle4 δ i j = if code i = i then 0 else 2 * PlanarAngleRealizability.offDiagAngle4 δ i (code i)) ∧ ∀ (i j k : Fin 4), i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.angleAt δ i j k + PlanarAngleRealizability.angleAt δ j i k + PlanarAngleRealizability.angleAt δ k i j = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.BranchCodeHomSpace4",
+      "type": "PlanarAngleRealizability.BranchCode4 → Submodule ℝ (PlanarAngleRealizability.AngleData 4)",
+      "value": "fun (code : PlanarAngleRealizability.BranchCode4) =>\n  {\n    carrier :=\n      {δ : PlanarAngleRealizability.AngleData 4 |\n        (∀ (i : Fin 4),\n            ∑ j : Fin 4, PlanarAngleRealizability.offDiagAngle4 δ i j =\n              if code i = i then 0 else 2 * PlanarAngleRealizability.offDiagAngle4 δ i (code i)) ∧\n          ∀ (i j k : Fin 4),\n            i ≠ j →\n              i ≠ k →\n                j ≠ k →\n                  PlanarAngleRealizability.angleAt δ i j k + PlanarAngleRealizability.angleAt δ j i k +\n                      PlanarAngleRealizability.angleAt δ k i j =\n                    0},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.EdgeIdx",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => { e : Fin N × Fin N // e.1 < e.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.FixedFanCoord",
+      "type": "{N : ℕ} → Fin N → Type",
+      "value": "fun {N : ℕ} (o : Fin N) => PlanarAngleRealizability.WEdge o ⊕ PlanarAngleRealizability.WTri o × Fin 2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.FixedFanOpenDomain",
+      "type": "{N : ℕ} → (o : Fin N) → PlanarAngleRealizability.AngleData N → Set (PlanarAngleRealizability.FixedFanCoord o → ℝ)",
+      "value": "fun {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N) =>\n  {u : PlanarAngleRealizability.FixedFanCoord o → ℝ |\n    (∀ (e : PlanarAngleRealizability.WEdge o),\n        0 < u (Sum.inl e) ∧ u (Sum.inl e) < Real.pi - PlanarAngleRealizability.angleAt θ₀ o (↑e).1 (↑e).2) ∧\n      ∀ (t : PlanarAngleRealizability.WTri o),\n        0 < u (Sum.inr (t, 0)) ∧ 0 < u (Sum.inr (t, 1)) ∧ u (Sum.inr (t, 0)) + u (Sum.inr (t, 1)) < Real.pi}",
+      "value_typed": "fun {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N) =>\n  {u : PlanarAngleRealizability.FixedFanCoord o → ℝ |\n    (∀ (e : PlanarAngleRealizability.WEdge o),\n        0 < u (Sum.inl e) ∧\n          u (Sum.inl e) <\n            Real.pi - PlanarAngleRealizability.angleAt θ₀ o (↑e : Fin N × Fin N).1 (↑e : Fin N × Fin N).2) ∧\n      ∀ (t : PlanarAngleRealizability.WTri o),\n        0 < u (Sum.inr (t, 0)) ∧ 0 < u (Sum.inr (t, 1)) ∧ u (Sum.inr (t, 0)) + u (Sum.inr (t, 1)) < Real.pi}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.HasFan",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i : Fin N) =>\n  ∃ (u : { j : Fin N // j ≠ i } → ℝ × ℝ),\n    (∀ (j : { j : Fin N // j ≠ i }), PlanarAngleRealizability.normSq2 (u j) = 1) ∧\n      ∀ (j k : { j : Fin N // j ≠ i }),\n        j ≠ k → PlanarAngleRealizability.dot2 (u j) (u k) = Real.cos (PlanarAngleRealizability.angleAt θ i ↑j ↑k)",
+      "value_typed": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i : Fin N) =>\n  ∃ (u : { j : Fin N // j ≠ i } → ℝ × ℝ),\n    (∀ (j : { j : Fin N // j ≠ i }), PlanarAngleRealizability.normSq2 (u j) = 1) ∧\n      ∀ (j k : { j : Fin N // j ≠ i }),\n        j ≠ k →\n          PlanarAngleRealizability.dot2 (u j) (u k) =\n            Real.cos (PlanarAngleRealizability.angleAt θ i (↑j : Fin N) (↑k : Fin N))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.HubSpec",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => PlanarAngleRealizability.QuadIdx N × Fin 4"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsAltSign",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℝ) → Prop",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) =>\n  (∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → χ i j k = 1 ∨ χ i j k = -1) ∧\n    (∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → χ i k j = -χ i j k) ∧\n      ∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → χ j k i = χ i j k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsCCWTripleAt",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Fin N → Fin N → Fin N → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (i a b c : Fin N) =>\n  0 <\n    PlanarAngleRealizability.chirotope p i a b + PlanarAngleRealizability.chirotope p i b c +\n      PlanarAngleRealizability.chirotope p i c a"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsConnectedCrossGraph",
+      "type": "{M : ℕ} → Fin M → Finset (Fin M × Fin M) → Prop",
+      "value": "fun {M : ℕ} (b : Fin M) (E : Finset (Fin M × Fin M)) =>\n  (∀ e ∈ E, e.1 < b ∧ b < e.2) ∧\n    ∀ (x y : { z : Fin M // z ≠ b }),\n      Relation.ReflTransGen (fun (u v : { z : Fin M // z ≠ b }) => (↑u, ↑v) ∈ E ∨ (↑v, ↑u) ∈ E) x y",
+      "value_typed": "fun {M : ℕ} (b : Fin M) (E : Finset (Fin M × Fin M)) =>\n  (∀ e ∈ E, e.1 < b ∧ b < e.2) ∧\n    ∀ (x y : { z : Fin M // z ≠ b }),\n      Relation.ReflTransGen\n        (fun (u v : { z : Fin M // z ≠ b }) => ((↑u : Fin M), (↑v : Fin M)) ∈ E ∨ ((↑v : Fin M), (↑u : Fin M)) ∈ E) x y"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsConvexCycle4",
+      "type": "(Fin 4 → ℝ × ℝ) → Fin 4 → Fin 4 → Fin 4 → Fin 4 → Prop",
+      "value": "fun (p : Fin 4 → ℝ × ℝ) (a b c d' : Fin 4) =>\n  a ≠ b ∧\n    a ≠ c ∧\n      a ≠ d' ∧\n        b ≠ c ∧\n          b ≠ d' ∧\n            c ≠ d' ∧\n              0 <\n                  PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p b) (p a))\n                    (PlanarAngleRealizability.sub2 (p c) (p a)) ∧\n                0 <\n                    PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p c) (p b))\n                      (PlanarAngleRealizability.sub2 (p d') (p b)) ∧\n                  0 <\n                      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p d') (p c))\n                        (PlanarAngleRealizability.sub2 (p a) (p c)) ∧\n                    0 <\n                      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p a) (p d'))\n                        (PlanarAngleRealizability.sub2 (p b) (p d'))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsConvexQuad4",
+      "type": "(Fin 4 → ℝ × ℝ) → Prop",
+      "value": "fun (p : Fin 4 → ℝ × ℝ) =>\n  ∃ (a : Fin 4) (b : Fin 4) (c : Fin 4) (d' : Fin 4), PlanarAngleRealizability.IsConvexCycle4 p a b c d'"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsExtremeVertex",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (v : Fin N) =>\n  ∃ (ξ : ℝ × ℝ), ∀ (y : Fin N), y ≠ v → 0 < PlanarAngleRealizability.dot2 ξ (PlanarAngleRealizability.sub2 (p y) (p v))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsFeasibleCode4",
+      "type": "PlanarAngleRealizability.BranchCode4 → Prop",
+      "value": "fun (code : PlanarAngleRealizability.BranchCode4) =>\n  ∃ (θ : PlanarAngleRealizability.AngleData 4),\n    PlanarAngleRealizability.IsValidAngleData θ ∧\n      PlanarAngleRealizability.SatisfiesT θ ∧ PlanarAngleRealizability.SatisfiesBranchCode4 code θ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsHullSector",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Fin N → Fin N → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (v u w : Fin N) =>\n  u ≠ v ∧\n    w ≠ v ∧\n      u ≠ w ∧\n        0 <\n            PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p u) (p v))\n              (PlanarAngleRealizability.sub2 (p w) (p v)) ∧\n          ∀ (y : Fin N),\n            y ≠ v →\n              y ≠ u →\n                y ≠ w →\n                  0 <\n                      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p u) (p v))\n                        (PlanarAngleRealizability.sub2 (p y) (p v)) ∧\n                    0 <\n                      PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p y) (p v))\n                        (PlanarAngleRealizability.sub2 (p w) (p v))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsRayCycle",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → (ℕ → Fin N) → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (i : Fin N) (ray : ℕ → Fin N) =>\n  (∀ (t : ℕ), ray t ≠ i) ∧\n    (∀ (t : ℕ), ray (t + (N - 1)) = ray t) ∧\n      (∀ (j : Fin N), j ≠ i → ∃ t < N - 1, ray t = j) ∧\n        ∀ (s t u : ℕ),\n          s < t →\n            t < u →\n              u < s + (N - 1) →\n                PlanarAngleRealizability.ccwTurn p i (ray s) (ray t) <\n                  PlanarAngleRealizability.ccwTurn p i (ray s) (ray u)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsRealizable",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) => ∃ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.Realizes p θ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsSemicircleFanOrder",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → (v : Fin N) → Fin (N - 1) ≃ { i : Fin N // i ≠ v } → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }) =>\n  ∃ (u : { i : Fin N // i ≠ v } → ℝ × ℝ),\n    (∀ (i : { i : Fin N // i ≠ v }), PlanarAngleRealizability.normSq2 (u i) = 1) ∧\n      (∀ (i j : { i : Fin N // i ≠ v }),\n          i ≠ j → PlanarAngleRealizability.dot2 (u i) (u j) = Real.cos (PlanarAngleRealizability.angleAt θ v ↑i ↑j)) ∧\n        ∀ (a b : Fin (N - 1)), a < b → 0 < PlanarAngleRealizability.det2 (u (ord a)) (u (ord b))",
+      "value_typed": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }) =>\n  ∃ (u : { i : Fin N // i ≠ v } → ℝ × ℝ),\n    (∀ (i : { i : Fin N // i ≠ v }), PlanarAngleRealizability.normSq2 (u i) = 1) ∧\n      (∀ (i j : { i : Fin N // i ≠ v }),\n          i ≠ j →\n            PlanarAngleRealizability.dot2 (u i) (u j) =\n              Real.cos (PlanarAngleRealizability.angleAt θ v (↑i : Fin N) (↑j : Fin N))) ∧\n        ∀ (a b : Fin (N - 1)),\n          a < b →\n            0 <\n              PlanarAngleRealizability.det2 (u ((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) a))\n                (u ((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) b))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsValidAngleData",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) =>\n  ∀ (t : PlanarAngleRealizability.AngleTriple N), 0 < θ t ∧ θ t < Real.pi"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.IsValidQuadOrdering",
+      "type": "{N : ℕ} → (PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N) → Prop",
+      "value": "fun {N : ℕ} (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N) =>\n  ∀ (q : PlanarAngleRealizability.QuadIdx N),\n    have t := ord q;\n    t.1 ≠ t.2.1 ∧\n      t.1 ≠ t.2.2.1 ∧\n        t.1 ≠ t.2.2.2 ∧\n          t.2.1 ≠ t.2.2.1 ∧\n            t.2.1 ≠ t.2.2.2 ∧\n              t.2.2.1 ≠ t.2.2.2 ∧ {t.1, t.2.1, t.2.2.1, t.2.2.2} = {(↑q).1, (↑q).2.1, (↑q).2.2.1, (↑q).2.2.2}",
+      "value_typed": "fun {N : ℕ} (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N) =>\n  ∀ (q : PlanarAngleRealizability.QuadIdx N),\n    have t := ord q;\n    t.1 ≠ t.2.1 ∧\n      t.1 ≠ t.2.2.1 ∧\n        t.1 ≠ t.2.2.2 ∧\n          t.2.1 ≠ t.2.2.1 ∧\n            t.2.1 ≠ t.2.2.2 ∧\n              t.2.2.1 ≠ t.2.2.2 ∧\n                {t.1, t.2.1, t.2.2.1, t.2.2.2} =\n                  {(↑q : Fin N × Fin N × Fin N × Fin N).1, (↑q : Fin N × Fin N × Fin N × Fin N).2.1,\n                    (↑q : Fin N × Fin N × Fin N × Fin N).2.2.1, (↑q : Fin N × Fin N × Fin N × Fin N).2.2.2}"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.LinearHomSpace.eq_1",
+          "statement": "∀ {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N), PlanarAngleRealizability.LinearHomSpace χ r = { carrier := {δ : PlanarAngleRealizability.AngleData N | (∀ (i j k l : Fin N), i ≠ j → i ≠ k → i ≠ l → j < k → k < l → χ i j k * PlanarAngleRealizability.angleAt δ i j k + χ i k l * PlanarAngleRealizability.angleAt δ i k l + χ i l j * PlanarAngleRealizability.angleAt δ i l j = 0) ∧ ∀ (j k : Fin N), j ≠ r → k ≠ r → j ≠ k → PlanarAngleRealizability.angleAt δ r j k + PlanarAngleRealizability.angleAt δ j r k + PlanarAngleRealizability.angleAt δ k r j = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.LinearHomSpace",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℝ) → Fin N → Submodule ℝ (PlanarAngleRealizability.AngleData N)",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N) =>\n  {\n    carrier :=\n      {δ : PlanarAngleRealizability.AngleData N |\n        (∀ (i j k l : Fin N),\n            i ≠ j →\n              i ≠ k →\n                i ≠ l →\n                  j < k →\n                    k < l →\n                      χ i j k * PlanarAngleRealizability.angleAt δ i j k +\n                            χ i k l * PlanarAngleRealizability.angleAt δ i k l +\n                          χ i l j * PlanarAngleRealizability.angleAt δ i l j =\n                        0) ∧\n          ∀ (j k : Fin N),\n            j ≠ r →\n              k ≠ r →\n                j ≠ k →\n                  PlanarAngleRealizability.angleAt δ r j k + PlanarAngleRealizability.angleAt δ j r k +\n                      PlanarAngleRealizability.angleAt δ k r j =\n                    0},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.NoThreeCollinear",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) =>\n  ∀ (i j k : Fin N),\n    i ≠ j →\n      i ≠ k →\n        j ≠ k →\n          PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))\n              (PlanarAngleRealizability.sub2 (p k) (p i)) ≠\n            0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.PassesHubSpec",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → PlanarAngleRealizability.HubSpec N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (h : PlanarAngleRealizability.HubSpec N) =>\n  have t := PlanarAngleRealizability.hubTuple h;\n  PlanarAngleRealizability.sineLogF θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.QuadIdx",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => { q : Fin N × Fin N × Fin N × Fin N // q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.RealizableInDim",
+      "type": "{N : ℕ} → ℕ → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (d : ℕ) (θ : PlanarAngleRealizability.AngleData N) =>\n  ∃ (p : Fin N → Fin d → ℝ),\n    ∀ (i j k : Fin N),\n      i ≠ j →\n        i ≠ k →\n          j ≠ k →\n            have dot := ∑ m : Fin d, (p j m - p i m) * (p k m - p i m);\n            have nj := ∑ m : Fin d, (p j m - p i m) ^ 2;\n            have nk := ∑ m : Fin d, (p k m - p i m) ^ 2;\n            dot ^ 2 < nj * nk ∧ Real.arccos (dot / (√nj * √nk)) = PlanarAngleRealizability.angleAt θ i j k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.Realizes",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : PlanarAngleRealizability.AngleData N) =>\n  PlanarAngleRealizability.NoThreeCollinear p ∧ PlanarAngleRealizability.realizedTable p = θ"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.ReferenceCodes4.eq_1",
+          "statement": "PlanarAngleRealizability.ReferenceCodes4 = {![1, 0, 3, 2], ![2, 3, 0, 1], ![3, 2, 1, 0], ![0, 0, 0, 0], ![1, 1, 1, 1], ![2, 2, 2, 2], ![3, 3, 3, 3]}"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.ReferenceCodes4",
+      "type": "Finset PlanarAngleRealizability.BranchCode4",
+      "value": "{![1, 0, 3, 2], ![2, 3, 0, 1], ![3, 2, 1, 0], ![0, 0, 0, 0], ![1, 1, 1, 1], ![2, 2, 2, 2], ![3, 3, 3, 3]}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SameCircularOrders",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → (Fin N → ℝ × ℝ) → Prop",
+      "value": "fun {N : ℕ} (p q : Fin N → ℝ × ℝ) =>\n  ∀ (i a b c : Fin N),\n    i ≠ a →\n      i ≠ b →\n        i ≠ c →\n          a ≠ b →\n            a ≠ c →\n              b ≠ c →\n                (PlanarAngleRealizability.IsCCWTripleAt p i a b c ↔ PlanarAngleRealizability.IsCCWTripleAt q i a b c)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesAdjacentSums",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → PlanarAngleRealizability.AngleData N → Fin N → (ℕ → Fin N) → Prop",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : PlanarAngleRealizability.AngleData N) (i : Fin N) (ray : ℕ → Fin N) =>\n  (∀ (g : ℕ),\n      Real.pi < PlanarAngleRealizability.ccwTurn p i (ray g) (ray (g + 1)) →\n        ∀ (s t : ℕ),\n          g < s →\n            s + 1 < t →\n              t ≤ g + (N - 1) →\n                PlanarAngleRealizability.angleAt θ i (ray s) (ray t) =\n                  PlanarAngleRealizability.arcSum θ i ray s (t - s)) ∧\n    ((∀ (g : ℕ), ¬Real.pi < PlanarAngleRealizability.ccwTurn p i (ray g) (ray (g + 1))) →\n      PlanarAngleRealizability.arcSum θ i ray 0 (N - 1) = 2 * Real.pi ∧\n        ∀ (s n : ℕ),\n          2 ≤ n →\n            n + 2 ≤ N - 1 →\n              PlanarAngleRealizability.ccwTurn p i (ray s) (ray (s + n)) <\n                  PlanarAngleRealizability.ccwTurn p i (ray (s + n)) (ray s) →\n                PlanarAngleRealizability.angleAt θ i (ray s) (ray (s + n)) =\n                  PlanarAngleRealizability.arcSum θ i ray s n)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesBranchCode4",
+      "type": "PlanarAngleRealizability.BranchCode4 → PlanarAngleRealizability.AngleData 4 → Prop",
+      "value": "fun (code : PlanarAngleRealizability.BranchCode4) (θ : PlanarAngleRealizability.AngleData 4) =>\n  ∀ (i : Fin 4),\n    ∑ j : Fin 4, PlanarAngleRealizability.offDiagAngle4 θ i j =\n      if code i = i then 2 * Real.pi else 2 * PlanarAngleRealizability.offDiagAngle4 θ i (code i)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesLinear",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℝ) → Fin N → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N) (θ : PlanarAngleRealizability.AngleData N) =>\n  PlanarAngleRealizability.SatisfiesS χ θ ∧ PlanarAngleRealizability.SatisfiesTr r θ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesM",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → Fin N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (v a b c : Fin N) =>\n  PlanarAngleRealizability.lowerBoundM θ v a b c ≤ PlanarAngleRealizability.angleAt θ a b c ∧\n    PlanarAngleRealizability.lowerBoundM θ v c a b ≤ PlanarAngleRealizability.angleAt θ c a b ∧\n      PlanarAngleRealizability.upperBoundM θ v b a c ≤ PlanarAngleRealizability.angleAt θ b a c"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.SatisfiesS.eq_1",
+          "statement": "∀ {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (θ : PlanarAngleRealizability.AngleData N),\n  PlanarAngleRealizability.SatisfiesS χ θ =\n    ∀ (i j k l : Fin N),\n      i ≠ j →\n        i ≠ k →\n          i ≠ l →\n            j < k →\n              k < l →\n                have cjk := χ i j k;\n                have ckl := χ i k l;\n                have clj := χ i l j;\n                cjk * PlanarAngleRealizability.angleAt θ i j k + ckl * PlanarAngleRealizability.angleAt θ i k l + clj * PlanarAngleRealizability.angleAt θ i l j = if cjk = ckl ∧ ckl = clj then 2 * Real.pi * cjk else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesS",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℝ) → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (θ : PlanarAngleRealizability.AngleData N) =>\n  ∀ (i j k l : Fin N),\n    i ≠ j →\n      i ≠ k →\n        i ≠ l →\n          j < k →\n            k < l →\n              have cjk := χ i j k;\n              have ckl := χ i k l;\n              have clj := χ i l j;\n              cjk * PlanarAngleRealizability.angleAt θ i j k + ckl * PlanarAngleRealizability.angleAt θ i k l +\n                  clj * PlanarAngleRealizability.angleAt θ i l j =\n                if cjk = ckl ∧ ckl = clj then 2 * Real.pi * cjk else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesT",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) =>\n  ∀ (i j k : Fin N),\n    i ≠ j →\n      i ≠ k →\n        j ≠ k →\n          PlanarAngleRealizability.angleAt θ i j k + PlanarAngleRealizability.angleAt θ j i k +\n              PlanarAngleRealizability.angleAt θ k i j =\n            Real.pi"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SatisfiesTr",
+      "type": "{N : ℕ} → Fin N → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (r : Fin N) (θ : PlanarAngleRealizability.AngleData N) =>\n  ∀ (j k : Fin N),\n    j ≠ r →\n      k ≠ r →\n        j ≠ k →\n          PlanarAngleRealizability.angleAt θ r j k + PlanarAngleRealizability.angleAt θ j r k +\n              PlanarAngleRealizability.angleAt θ k r j =\n            Real.pi"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SimilarConfigs",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → (Fin N → ℝ × ℝ) → Prop",
+      "value": "fun {N : ℕ} (p q : Fin N → ℝ × ℝ) =>\n  ∃ (t : ℝ × ℝ) (lam : ℝ) (Q : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ),\n    0 < lam ∧\n      (∀ (u v : ℝ × ℝ), PlanarAngleRealizability.dot2 (Q u) (Q v) = PlanarAngleRealizability.dot2 u v) ∧\n        ∀ (i : Fin N), q i = (t.1 + lam * (Q (p i)).1, t.2 + lam * (Q (p i)).2)",
+      "value_typed": "fun {N : ℕ} (p q : Fin N → ℝ × ℝ) =>\n  ∃ (t : ℝ × ℝ) (lam : ℝ) (Q : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ),\n    0 < lam ∧\n      (∀ (u v : ℝ × ℝ),\n          PlanarAngleRealizability.dot2 ((Q : ℝ × ℝ → ℝ × ℝ) u) ((Q : ℝ × ℝ → ℝ × ℝ) v) =\n            PlanarAngleRealizability.dot2 u v) ∧\n        ∀ (i : Fin N), q i = (t.1 + lam * ((Q : ℝ × ℝ → ℝ × ℝ) (p i)).1, t.2 + lam * ((Q : ℝ × ℝ → ℝ × ℝ) (p i)).2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.SingleFanAssumptions",
+      "type": "{N : ℕ} → Fin N → PlanarAngleRealizability.AngleData N → Prop",
+      "value": "fun {N : ℕ} (o : Fin N) (θ : PlanarAngleRealizability.AngleData N) =>\n  PlanarAngleRealizability.IsValidAngleData θ ∧\n    PlanarAngleRealizability.SatisfiesT θ ∧ PlanarAngleRealizability.HasFan θ o"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.TriCoord",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => PlanarAngleRealizability.TriIdx N × Fin 2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.TriIdx",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => { t : Fin N × Fin N × Fin N // t.1 < t.2.1 ∧ t.2.1 < t.2.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.WEdge",
+      "type": "{N : ℕ} → Fin N → Type",
+      "value": "fun {N : ℕ} (o : Fin N) => { e : Fin N × Fin N // e.1 ≠ o ∧ e.2 ≠ o ∧ e.1 < e.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.WTri",
+      "type": "{N : ℕ} → Fin N → Type",
+      "value": "fun {N : ℕ} (o : Fin N) =>\n  { t : Fin N × Fin N × Fin N // t.1 ≠ o ∧ t.2.1 ≠ o ∧ t.2.2 ≠ o ∧ t.1 < t.2.1 ∧ t.2.1 < t.2.2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.angleAt.eq_1",
+          "statement": "∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i j k : Fin N), PlanarAngleRealizability.angleAt θ i j k = if h : i ≠ j ∧ i ≠ k ∧ j ≠ k then if hlt : j < k then θ ⟨(i, j, k), ⋯⟩ else θ ⟨(i, k, j), ⋯⟩ else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.angleAt",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i j k : Fin N) =>\n  if h : i ≠ j ∧ i ≠ k ∧ j ≠ k then if hlt : j < k then θ ⟨(i, j, k), ⋯⟩ else θ ⟨(i, k, j), ⋯⟩ else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.arcSum",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → (ℕ → Fin N) → ℕ → ℕ → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (i : Fin N) (ray : ℕ → Fin N) (s n : ℕ) =>\n  ∑ k ∈ Finset.range n, PlanarAngleRealizability.angleAt θ i (ray (s + k)) (ray (s + k + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.branchCodeRank4",
+      "type": "PlanarAngleRealizability.BranchCode4 → ℕ",
+      "value": "fun (code : PlanarAngleRealizability.BranchCode4) =>\n  12 - Module.finrank ℝ ↥(PlanarAngleRealizability.BranchCodeHomSpace4 code)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.ccwTurn",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) =>\n  if\n      0 <\n        PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))\n          (PlanarAngleRealizability.sub2 (p k) (p i)) then\n    PlanarAngleRealizability.realizedAngle p i j k\n  else 2 * Real.pi - PlanarAngleRealizability.realizedAngle p i j k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.chirotope",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) =>\n  if\n      0 <\n        PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))\n          (PlanarAngleRealizability.sub2 (p k) (p i)) then\n    1\n  else\n    if\n        PlanarAngleRealizability.det2 (PlanarAngleRealizability.sub2 (p j) (p i))\n            (PlanarAngleRealizability.sub2 (p k) (p i)) <\n          0 then\n      -1\n    else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.cycleSpaceW",
+      "type": "{N : ℕ} → (o : Fin N) → Submodule ℝ (PlanarAngleRealizability.WEdge o → ℝ)",
+      "value": "fun {N : ℕ} (o : Fin N) => (PlanarAngleRealizability.incMapW o).ker"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.det2",
+      "type": "ℝ × ℝ → ℝ × ℝ → ℝ",
+      "value": "fun (u v : ℝ × ℝ) => u.1 * v.2 - u.2 * v.1"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.dot2",
+      "type": "ℝ × ℝ → ℝ × ℝ → ℝ",
+      "value": "fun (u v : ℝ × ℝ) => u.1 * v.1 + u.2 * v.2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.explicitBasisHubs",
+      "type": "{N : ℕ} → Fin N → Fin N → Finset (PlanarAngleRealizability.HubSpec N)",
+      "value": "fun {N : ℕ} (o s : Fin N) =>\n  {h : PlanarAngleRealizability.HubSpec N |\n    have t := PlanarAngleRealizability.hubTuple h;\n    have a := t.1;\n    have b := t.2.1;\n    have c := t.2.2.1;\n    have d' := t.2.2.2;\n    a = o ∧ (b = s ∨ c = s ∨ d' = s) ∨\n      a ≠ o ∧ (b = o ∨ c = o ∨ d' = o) ∧ (b ≠ o ∧ a < b ∨ c ≠ o ∧ a < c ∨ d' ≠ o ∧ a < d')}"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.fixedFanTable.eq_1",
+          "statement": "∀ {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N) (u : PlanarAngleRealizability.FixedFanCoord o → ℝ) (t : PlanarAngleRealizability.AngleTriple N),\n  PlanarAngleRealizability.fixedFanTable o θ₀ u t =\n    if ha : (↑t : Fin N × Fin N × Fin N).1 = o then θ₀ t\n    else\n      if hb : (↑t : Fin N × Fin N × Fin N).2.1 = o then\n        have hco := ⋯;\n        if hlt : (↑t : Fin N × Fin N × Fin N).1 < (↑t : Fin N × Fin N × Fin N).2.2 then u (Sum.inl ⟨((↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.2), ⋯⟩) else Real.pi - PlanarAngleRealizability.angleAt θ₀ o (↑t : Fin N × Fin N × Fin N).2.2 (↑t : Fin N × Fin N × Fin N).1 - u (Sum.inl ⟨((↑t : Fin N × Fin N × Fin N).2.2, (↑t : Fin N × Fin N × Fin N).1), ⋯⟩)\n      else if hc : (↑t : Fin N × Fin N × Fin N).2.2 = o then if hlt : (↑t : Fin N × Fin N × Fin N).1 < (↑t : Fin N × Fin N × Fin N).2.1 then u (Sum.inl ⟨((↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.1), ⋯⟩) else Real.pi - PlanarAngleRealizability.angleAt θ₀ o (↑t : Fin N × Fin N × Fin N).2.1 (↑t : Fin N × Fin N × Fin N).1 - u (Sum.inl ⟨((↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).1), ⋯⟩) else if h1 : (↑t : Fin N × Fin N × Fin N).1 < (↑t : Fin N × Fin N × Fin N).2.1 then u (Sum.inr (⟨((↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).2.2), ⋯⟩, 0)) else if h2 : (↑t : Fin N × Fin N × Fin N).1 < (↑t : Fin N × Fin N × Fin N).2.2 then u (Sum.inr (⟨((↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.2), ⋯⟩, 1)) else Real.pi - u (Sum.inr (⟨((↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).2.2, (↑t : Fin N × Fin N × Fin N).1), ⋯⟩, 0)) - u (Sum.inr (⟨((↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).2.2, (↑t : Fin N × Fin N × Fin N).1), ⋯⟩, 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.fixedFanTable",
+      "type": "{N : ℕ} →\n  (o : Fin N) →\n    PlanarAngleRealizability.AngleData N →\n      (PlanarAngleRealizability.FixedFanCoord o → ℝ) → PlanarAngleRealizability.AngleData N",
+      "value": "fun {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N) (u : PlanarAngleRealizability.FixedFanCoord o → ℝ)\n    (t : PlanarAngleRealizability.AngleTriple N) =>\n  let a := (↑t).1;\n  let b := (↑t).2.1;\n  let c := (↑t).2.2;\n  if ha : a = o then θ₀ t\n  else\n    if hb : b = o then\n      have hco := ⋯;\n      if hlt : a < c then u (Sum.inl ⟨(a, c), ⋯⟩)\n      else Real.pi - PlanarAngleRealizability.angleAt θ₀ o c a - u (Sum.inl ⟨(c, a), ⋯⟩)\n    else\n      if hc : c = o then\n        if hlt : a < b then u (Sum.inl ⟨(a, b), ⋯⟩)\n        else Real.pi - PlanarAngleRealizability.angleAt θ₀ o b a - u (Sum.inl ⟨(b, a), ⋯⟩)\n      else\n        if h1 : a < b then u (Sum.inr (⟨(a, b, c), ⋯⟩, 0))\n        else\n          if h2 : a < c then u (Sum.inr (⟨(b, a, c), ⋯⟩, 1))\n          else Real.pi - u (Sum.inr (⟨(b, c, a), ⋯⟩, 0)) - u (Sum.inr (⟨(b, c, a), ⋯⟩, 1))",
+      "value_typed": "fun {N : ℕ} (o : Fin N) (θ₀ : PlanarAngleRealizability.AngleData N) (u : PlanarAngleRealizability.FixedFanCoord o → ℝ)\n    (t : PlanarAngleRealizability.AngleTriple N) =>\n  let a := (↑t : Fin N × Fin N × Fin N).1;\n  let b := (↑t : Fin N × Fin N × Fin N).2.1;\n  let c := (↑t : Fin N × Fin N × Fin N).2.2;\n  if ha : a = o then θ₀ t\n  else\n    if hb : b = o then\n      have hco := ⋯;\n      if hlt : a < c then u (Sum.inl ⟨(a, c), ⋯⟩)\n      else Real.pi - PlanarAngleRealizability.angleAt θ₀ o c a - u (Sum.inl ⟨(c, a), ⋯⟩)\n    else\n      if hc : c = o then\n        if hlt : a < b then u (Sum.inl ⟨(a, b), ⋯⟩)\n        else Real.pi - PlanarAngleRealizability.angleAt θ₀ o b a - u (Sum.inl ⟨(b, a), ⋯⟩)\n      else\n        if h1 : a < b then u (Sum.inr (⟨(a, b, c), ⋯⟩, 0))\n        else\n          if h2 : a < c then u (Sum.inr (⟨(b, a, c), ⋯⟩, 1))\n          else Real.pi - u (Sum.inr (⟨(b, c, a), ⋯⟩, 0)) - u (Sum.inr (⟨(b, c, a), ⋯⟩, 1))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.hubRow",
+      "type": "{N : ℕ} → PlanarAngleRealizability.HubSpec N → PlanarAngleRealizability.TriCoord N → ℝ",
+      "value": "fun {N : ℕ} (h : PlanarAngleRealizability.HubSpec N) =>\n  have t := PlanarAngleRealizability.hubTuple h;\n  fun (coord : PlanarAngleRealizability.TriCoord N) =>\n  PlanarAngleRealizability.yCoeff t.1 t.2.1 t.2.2.1 coord + PlanarAngleRealizability.yCoeff t.1 t.2.2.1 t.2.2.2 coord +\n    PlanarAngleRealizability.yCoeff t.1 t.2.2.2 t.2.1 coord"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.hubTuple",
+      "type": "{N : ℕ} → PlanarAngleRealizability.HubSpec N → Fin N × Fin N × Fin N × Fin N",
+      "value": "fun {N : ℕ} (h : PlanarAngleRealizability.HubSpec N) =>\n  have v0 := (↑h.1).1;\n  have v1 := (↑h.1).2.1;\n  have v2 := (↑h.1).2.2.1;\n  have v3 := (↑h.1).2.2.2;\n  match h.2 with\n  | ⟨0, isLt⟩ => (v0, v1, v2, v3)\n  | ⟨1, isLt⟩ => (v1, v0, v2, v3)\n  | ⟨2, isLt⟩ => (v2, v0, v1, v3)\n  | ⟨3, isLt⟩ => (v3, v0, v1, v2)",
+      "value_typed": "fun {N : ℕ} (h : PlanarAngleRealizability.HubSpec N) =>\n  have v0 := (↑h.1 : Fin N × Fin N × Fin N × Fin N).1;\n  have v1 := (↑h.1 : Fin N × Fin N × Fin N × Fin N).2.1;\n  have v2 := (↑h.1 : Fin N × Fin N × Fin N × Fin N).2.2.1;\n  have v3 := (↑h.1 : Fin N × Fin N × Fin N × Fin N).2.2.2;\n  match h.2 with\n  | ⟨0, isLt⟩ => (v0, v1, v2, v3)\n  | ⟨1, isLt⟩ => (v1, v0, v2, v3)\n  | ⟨2, isLt⟩ => (v2, v0, v1, v3)\n  | ⟨3, isLt⟩ => (v3, v0, v1, v2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.incMapW.eq_1",
+          "statement": "∀ {N : ℕ} (o : Fin N), PlanarAngleRealizability.incMapW o = { toFun := fun (f : PlanarAngleRealizability.WEdge o → ℝ) (v : { i : Fin N // i ≠ o }) => ∑ e : PlanarAngleRealizability.WEdge o, (if (↑e : Fin N × Fin N).2 = (↑v : Fin N) then 1 else if (↑e : Fin N × Fin N).1 = (↑v : Fin N) then -1 else 0) * f e, map_add' := ⋯, map_smul' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.incMapW",
+      "type": "{N : ℕ} → (o : Fin N) → (PlanarAngleRealizability.WEdge o → ℝ) →ₗ[ℝ] { i : Fin N // i ≠ o } → ℝ",
+      "value": "fun {N : ℕ} (o : Fin N) =>\n  {\n    toFun := fun (f : PlanarAngleRealizability.WEdge o → ℝ) (v : { i : Fin N // i ≠ o }) =>\n      ∑ e : PlanarAngleRealizability.WEdge o, (if (↑e).2 = ↑v then 1 else if (↑e).1 = ↑v then -1 else 0) * f e,\n    map_add' := ⋯, map_smul' := ⋯ }",
+      "value_typed": "fun {N : ℕ} (o : Fin N) =>\n  {\n    toFun := fun (f : PlanarAngleRealizability.WEdge o → ℝ) (v : { i : Fin N // i ≠ o }) =>\n      ∑ e : PlanarAngleRealizability.WEdge o,\n        (if (↑e : Fin N × Fin N).2 = (↑v : Fin N) then 1 else if (↑e : Fin N × Fin N).1 = (↑v : Fin N) then -1 else 0) *\n          f e,\n    map_add' := ⋯, map_smul' := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.lengthDiffMap.eq_1",
+          "statement": "∀ (N : ℕ),\n  PlanarAngleRealizability.lengthDiffMap N =\n    {\n      toFun := fun (x : PlanarAngleRealizability.EdgeIdx N → ℝ) (c : PlanarAngleRealizability.TriCoord N) =>\n        let i := (↑c.1 : Fin N × Fin N × Fin N).1;\n        let j := (↑c.1 : Fin N × Fin N × Fin N).2.1;\n        let k := (↑c.1 : Fin N × Fin N × Fin N).2.2;\n        have base := ⟨(i, j), ⋯⟩;\n        if c.2 = 0 then x ⟨(j, k), ⋯⟩ - x base else x ⟨(i, k), ⋯⟩ - x base,\n      map_add' := ⋯, map_smul' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.lengthDiffMap",
+      "type": "(N : ℕ) → (PlanarAngleRealizability.EdgeIdx N → ℝ) →ₗ[ℝ] PlanarAngleRealizability.TriCoord N → ℝ",
+      "value": "fun (N : ℕ) =>\n  {\n    toFun := fun (x : PlanarAngleRealizability.EdgeIdx N → ℝ) (c : PlanarAngleRealizability.TriCoord N) =>\n      let i := (↑c.1).1;\n      let j := (↑c.1).2.1;\n      let k := (↑c.1).2.2;\n      have base := ⟨(i, j), ⋯⟩;\n      if c.2 = 0 then x ⟨(j, k), ⋯⟩ - x base else x ⟨(i, k), ⋯⟩ - x base,\n    map_add' := ⋯, map_smul' := ⋯ }",
+      "value_typed": "fun (N : ℕ) =>\n  {\n    toFun := fun (x : PlanarAngleRealizability.EdgeIdx N → ℝ) (c : PlanarAngleRealizability.TriCoord N) =>\n      let i := (↑c.1 : Fin N × Fin N × Fin N).1;\n      let j := (↑c.1 : Fin N × Fin N × Fin N).2.1;\n      let k := (↑c.1 : Fin N × Fin N × Fin N).2.2;\n      have base := ⟨(i, j), ⋯⟩;\n      if c.2 = 0 then x ⟨(j, k), ⋯⟩ - x base else x ⟨(i, k), ⋯⟩ - x base,\n    map_add' := ⋯, map_smul' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.logSineDiffVec",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → PlanarAngleRealizability.TriCoord N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (c : PlanarAngleRealizability.TriCoord N) =>\n  have i := (↑c.1).1;\n  have j := (↑c.1).2.1;\n  have k := (↑c.1).2.2;\n  if c.2 = 0 then\n    Real.log (Real.sin (PlanarAngleRealizability.angleAt θ i j k)) -\n      Real.log (Real.sin (PlanarAngleRealizability.angleAt θ k i j))\n  else\n    Real.log (Real.sin (PlanarAngleRealizability.angleAt θ j i k)) -\n      Real.log (Real.sin (PlanarAngleRealizability.angleAt θ k i j))",
+      "value_typed": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (c : PlanarAngleRealizability.TriCoord N) =>\n  have i := (↑c.1 : Fin N × Fin N × Fin N).1;\n  have j := (↑c.1 : Fin N × Fin N × Fin N).2.1;\n  have k := (↑c.1 : Fin N × Fin N × Fin N).2.2;\n  if c.2 = 0 then\n    Real.log (Real.sin (PlanarAngleRealizability.angleAt θ i j k)) -\n      Real.log (Real.sin (PlanarAngleRealizability.angleAt θ k i j))\n  else\n    Real.log (Real.sin (PlanarAngleRealizability.angleAt θ j i k)) -\n      Real.log (Real.sin (PlanarAngleRealizability.angleAt θ k i j))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.lowerBoundM",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (v i j k : Fin N) =>\n  |PlanarAngleRealizability.angleAt θ i v j - PlanarAngleRealizability.angleAt θ i v k|"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.norm2",
+      "type": "ℝ × ℝ → ℝ",
+      "value": "fun (u : ℝ × ℝ) => √(PlanarAngleRealizability.normSq2 u)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.normSq2",
+      "type": "ℝ × ℝ → ℝ",
+      "value": "fun (u : ℝ × ℝ) => u.1 ^ 2 + u.2 ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.offDiagAngle4",
+      "type": "PlanarAngleRealizability.AngleData 4 → Fin 4 → Fin 4 → ℝ",
+      "value": "fun (θ : PlanarAngleRealizability.AngleData 4) (i j : Fin 4) =>\n  if i = j then 0\n  else\n    have others := (Finset.univ.erase i).erase j;\n    ∑ k ∈ others, ∑ l ∈ others, if k < l then PlanarAngleRealizability.angleAt θ i k l else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.realizedAngle",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) =>\n  Real.arccos\n    (PlanarAngleRealizability.dot2 (PlanarAngleRealizability.sub2 (p j) (p i))\n        (PlanarAngleRealizability.sub2 (p k) (p i)) /\n      (PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p j) (p i)) *\n        PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p k) (p i))))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.realizedTable",
+      "type": "{N : ℕ} → (Fin N → ℝ × ℝ) → PlanarAngleRealizability.AngleData N",
+      "value": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (t : PlanarAngleRealizability.AngleTriple N) =>\n  PlanarAngleRealizability.realizedAngle p (↑t).1 (↑t).2.1 (↑t).2.2",
+      "value_typed": "fun {N : ℕ} (p : Fin N → ℝ × ℝ) (t : PlanarAngleRealizability.AngleTriple N) =>\n  PlanarAngleRealizability.realizedAngle p (↑t : Fin N × Fin N × Fin N).1 (↑t : Fin N × Fin N × Fin N).2.1\n    (↑t : Fin N × Fin N × Fin N).2.2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.sineLogF",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c d' : Fin N) =>\n  PlanarAngleRealizability.sineLogY θ a b c + PlanarAngleRealizability.sineLogY θ a c d' +\n    PlanarAngleRealizability.sineLogY θ a d' b"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.sineLogY",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c : Fin N) =>\n  Real.log (Real.sin (PlanarAngleRealizability.angleAt θ b a c)) -\n    Real.log (Real.sin (PlanarAngleRealizability.angleAt θ c a b))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.sineRatioProd",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (a b c d' : Fin N) =>\n  Real.sin (PlanarAngleRealizability.angleAt θ b a c) / Real.sin (PlanarAngleRealizability.angleAt θ b a d') *\n        (Real.sin (PlanarAngleRealizability.angleAt θ c a d') / Real.sin (PlanarAngleRealizability.angleAt θ c a b)) *\n      (Real.sin (PlanarAngleRealizability.angleAt θ d' a b) / Real.sin (PlanarAngleRealizability.angleAt θ d' a c)) -\n    1"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.sub2",
+      "type": "ℝ × ℝ → ℝ × ℝ → ℝ × ℝ",
+      "value": "fun (a b : ℝ × ℝ) => (a.1 - b.1, a.2 - b.2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.testRank",
+      "type": "{N : ℕ} → Finset (PlanarAngleRealizability.HubSpec N) → ℕ",
+      "value": "fun {N : ℕ} (Q : Finset (PlanarAngleRealizability.HubSpec N)) =>\n  Module.finrank ℝ ↥(Submodule.span ℝ (PlanarAngleRealizability.hubRow '' ↑Q))",
+      "value_typed": "fun {N : ℕ} (Q : Finset (PlanarAngleRealizability.HubSpec N)) =>\n  Module.finrank ℝ\n    ↥(Submodule.span ℝ (PlanarAngleRealizability.hubRow '' (↑Q : Set (PlanarAngleRealizability.HubSpec N))))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.toFixedFanCoord",
+      "type": "{N : ℕ} → (o : Fin N) → PlanarAngleRealizability.AngleData N → PlanarAngleRealizability.FixedFanCoord o → ℝ",
+      "value": "fun {N : ℕ} (o : Fin N) (θ : PlanarAngleRealizability.AngleData N) (x : PlanarAngleRealizability.FixedFanCoord o) =>\n  match x with\n  | Sum.inl e => PlanarAngleRealizability.angleAt θ (↑e).1 o (↑e).2\n  | Sum.inr (t, 0) => PlanarAngleRealizability.angleAt θ (↑t).1 (↑t).2.1 (↑t).2.2\n  | Sum.inr (t, 1) => PlanarAngleRealizability.angleAt θ (↑t).2.1 (↑t).1 (↑t).2.2",
+      "value_typed": "fun {N : ℕ} (o : Fin N) (θ : PlanarAngleRealizability.AngleData N) (x : PlanarAngleRealizability.FixedFanCoord o) =>\n  match x with\n  | Sum.inl e => PlanarAngleRealizability.angleAt θ (↑e : Fin N × Fin N).1 o (↑e : Fin N × Fin N).2\n  | Sum.inr (t, 0) =>\n    PlanarAngleRealizability.angleAt θ (↑t : Fin N × Fin N × Fin N).1 (↑t : Fin N × Fin N × Fin N).2.1\n      (↑t : Fin N × Fin N × Fin N).2.2\n  | Sum.inr (t, 1) =>\n    PlanarAngleRealizability.angleAt θ (↑t : Fin N × Fin N × Fin N).2.1 (↑t : Fin N × Fin N × Fin N).1\n      (↑t : Fin N × Fin N × Fin N).2.2"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.triBoundaryW",
+      "type": "{N : ℕ} → (o : Fin N) → PlanarAngleRealizability.WTri o → PlanarAngleRealizability.WEdge o → ℝ",
+      "value": "fun {N : ℕ} (o : Fin N) (t : PlanarAngleRealizability.WTri o) (e : PlanarAngleRealizability.WEdge o) =>\n  if ↑e = ((↑t).1, (↑t).2.1) then 1\n  else if ↑e = ((↑t).2.1, (↑t).2.2) then 1 else if ↑e = ((↑t).1, (↑t).2.2) then -1 else 0",
+      "value_typed": "fun {N : ℕ} (o : Fin N) (t : PlanarAngleRealizability.WTri o) (e : PlanarAngleRealizability.WEdge o) =>\n  if (↑e : Fin N × Fin N) = ((↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.1) then 1\n  else\n    if (↑e : Fin N × Fin N) = ((↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).2.2) then 1\n    else if (↑e : Fin N × Fin N) = ((↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.2) then -1 else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.twinConfig1.eq_1",
+          "statement": "PlanarAngleRealizability.twinConfig1 = ![(0, 0), (9, 0), (0, 9), (3, 3)]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.twinConfig1",
+      "type": "Fin 4 → ℝ × ℝ",
+      "value": "![(0, 0), (9, 0), (0, 9), (3, 3)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.twinConfig2",
+      "type": "Fin 4 → ℝ × ℝ",
+      "value": "![(0, 0), (0, 9), (3, 3), (9, 0)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.upperBoundM",
+      "type": "{N : ℕ} → PlanarAngleRealizability.AngleData N → Fin N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleRealizability.AngleData N) (v i j k : Fin N) =>\n  min (PlanarAngleRealizability.angleAt θ i v j + PlanarAngleRealizability.angleAt θ i v k)\n    (2 * Real.pi - PlanarAngleRealizability.angleAt θ i v j - PlanarAngleRealizability.angleAt θ i v k)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleRealizability.witnessTablePi6.eq_1",
+          "statement": "∀ (t : PlanarAngleRealizability.AngleTriple 4),\n  PlanarAngleRealizability.witnessTablePi6 t =\n    match (↑(↑t : Fin 4 × Fin 4 × Fin 4).1 : ℕ), (↑(↑t : Fin 4 × Fin 4 × Fin 4).2.1 : ℕ), (↑(↑t : Fin 4 × Fin 4 × Fin 4).2.2 : ℕ) with\n    | 0, 1, 2 => 1 * (Real.pi / 6)\n    | 0, 1, 3 => 2 * (Real.pi / 6)\n    | 0, 2, 3 => 1 * (Real.pi / 6)\n    | 1, 0, 2 => 2 * (Real.pi / 6)\n    | 1, 0, 3 => 1 * (Real.pi / 6)\n    | 1, 2, 3 => 3 * (Real.pi / 6)\n    | 2, 0, 1 => 3 * (Real.pi / 6)\n    | 2, 0, 3 => 1 * (Real.pi / 6)\n    | 2, 1, 3 => 2 * (Real.pi / 6)\n    | 3, 0, 1 => 3 * (Real.pi / 6)\n    | 3, 0, 2 => 4 * (Real.pi / 6)\n    | 3, 1, 2 => 1 * (Real.pi / 6)\n    | x, x_1, x_2 => 0"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleRealizability.witnessTablePi6",
+      "type": "PlanarAngleRealizability.AngleData 4",
+      "value": "fun (t : PlanarAngleRealizability.AngleTriple 4) =>\n  have unit := Real.pi / 6;\n  match ↑(↑t).1, ↑(↑t).2.1, ↑(↑t).2.2 with\n  | 0, 1, 2 => 1 * unit\n  | 0, 1, 3 => 2 * unit\n  | 0, 2, 3 => 1 * unit\n  | 1, 0, 2 => 2 * unit\n  | 1, 0, 3 => 1 * unit\n  | 1, 2, 3 => 3 * unit\n  | 2, 0, 1 => 3 * unit\n  | 2, 0, 3 => 1 * unit\n  | 2, 1, 3 => 2 * unit\n  | 3, 0, 1 => 3 * unit\n  | 3, 0, 2 => 4 * unit\n  | 3, 1, 2 => 1 * unit\n  | x, x_1, x_2 => 0",
+      "value_typed": "fun (t : PlanarAngleRealizability.AngleTriple 4) =>\n  have unit := Real.pi / 6;\n  match (↑(↑t : Fin 4 × Fin 4 × Fin 4).1 : ℕ), (↑(↑t : Fin 4 × Fin 4 × Fin 4).2.1 : ℕ),\n    (↑(↑t : Fin 4 × Fin 4 × Fin 4).2.2 : ℕ) with\n  | 0, 1, 2 => 1 * unit\n  | 0, 1, 3 => 2 * unit\n  | 0, 2, 3 => 1 * unit\n  | 1, 0, 2 => 2 * unit\n  | 1, 0, 3 => 1 * unit\n  | 1, 2, 3 => 3 * unit\n  | 2, 0, 1 => 3 * unit\n  | 2, 0, 3 => 1 * unit\n  | 2, 1, 3 => 2 * unit\n  | 3, 0, 1 => 3 * unit\n  | 3, 0, 2 => 4 * unit\n  | 3, 1, 2 => 1 * unit\n  | x, x_1, x_2 => 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleRealizability.yCoeff",
+      "type": "{N : ℕ} → Fin N → Fin N → Fin N → PlanarAngleRealizability.TriCoord N → ℝ",
+      "value": "fun {N : ℕ} (a b c : Fin N) (coord : PlanarAngleRealizability.TriCoord N) =>\n  have i := (↑coord.1).1;\n  have j := (↑coord.1).2.1;\n  have k := (↑coord.1).2.2;\n  if (a = i ∨ a = j ∨ a = k) ∧ (b = i ∨ b = j ∨ b = k) ∧ (c = i ∨ c = j ∨ c = k) ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c then\n    have pos_b := if coord.2 = 0 then if b = i then 1 else 0 else if b = j then 1 else 0;\n    have pos_c := if coord.2 = 0 then if c = i then 1 else 0 else if c = j then 1 else 0;\n    pos_b - pos_c\n  else 0",
+      "value_typed": "fun {N : ℕ} (a b c : Fin N) (coord : PlanarAngleRealizability.TriCoord N) =>\n  have i := (↑coord.1 : Fin N × Fin N × Fin N).1;\n  have j := (↑coord.1 : Fin N × Fin N × Fin N).2.1;\n  have k := (↑coord.1 : Fin N × Fin N × Fin N).2.2;\n  if (a = i ∨ a = j ∨ a = k) ∧ (b = i ∨ b = j ∨ b = k) ∧ (c = i ∨ c = j ∨ c = k) ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c then\n    have pos_b := if coord.2 = 0 then if b = i then 1 else 0 else if b = j then 1 else 0;\n    have pos_c := if coord.2 = 0 then if c = i then 1 else 0 else if c = j then 1 else 0;\n    pos_b - pos_c\n  else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PlanarAngleRealizability.IsRayCycle",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.IsSemicircleFanOrder",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.RealizableInDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.RealizableInDim",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.SatisfiesAdjacentSums",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.branchCodeRank4",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.logSineDiffVec",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.norm2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.realizedAngle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.sineLogY",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.sineRatioProd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleRealizability.witnessTablePi6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PlanarAngleRealizability.single_point_equations_iff_adjacent_sums",
+      "statement": "∀ {N : ℕ}, 3 ≤ N → ∀ (p_ref : Fin N → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p_ref → (∀ (i : Fin N), ∃ (ray : ℕ → Fin N), PlanarAngleRealizability.IsRayCycle p_ref i ray) ∧ ∀ (ray : Fin N → ℕ → Fin N), (∀ (i : Fin N), PlanarAngleRealizability.IsRayCycle p_ref i (ray i)) → ∀ (θ : PlanarAngleRealizability.AngleData N), (∀ (i : Fin N), PlanarAngleRealizability.SatisfiesAdjacentSums p_ref θ i (ray i)) ↔ PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability.chirotope p_ref) θ",
+      "statement_sha256": "3e2dbea660da3afb63e9dc9eba83dba85fdb7f61f5b3822c3046bae9cbf8d2f8"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem1_part1_reference_conjecture",
+      "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    (∀ (p_ref : Fin N → ℝ × ℝ),\n        PlanarAngleRealizability.NoThreeCollinear p_ref →\n          ∀ (r : Fin N) (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N),\n            PlanarAngleRealizability.IsValidQuadOrdering ord →\n              ∀ (θ : PlanarAngleRealizability.AngleData N),\n                PlanarAngleRealizability.IsValidAngleData θ →\n                  ((PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ ∧\n                      ∀ (q : PlanarAngleRealizability.QuadIdx N),\n                        have t := ord q;\n                        PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) ↔\n                    ∃ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.Realizes p θ ∧ PlanarAngleRealizability.chirotope p = PlanarAngleRealizability.chirotope p_ref)) ∧\n      (∀ (θ : PlanarAngleRealizability.AngleData N) (p q : Fin N → ℝ × ℝ), PlanarAngleRealizability.Realizes p θ → PlanarAngleRealizability.Realizes q θ → PlanarAngleRealizability.SimilarConfigs p q) ∧\n        (∀ (χ : Fin N → Fin N → Fin N → ℝ),\n            PlanarAngleRealizability.IsAltSign χ →\n              ∀ (r : Fin N) (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N),\n                PlanarAngleRealizability.IsValidQuadOrdering ord →\n                  ∀ (θ : PlanarAngleRealizability.AngleData N),\n                    PlanarAngleRealizability.IsValidAngleData θ →\n                      PlanarAngleRealizability.SatisfiesLinear χ r θ →\n                        (∀ (q : PlanarAngleRealizability.QuadIdx N),\n                            have t := ord q;\n                            PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) →\n                          ∃ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.Realizes p θ ∧ ∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → PlanarAngleRealizability.chirotope p i j k = χ i j k) ∧\n          ∀ (θ : PlanarAngleRealizability.AngleData N),\n            PlanarAngleRealizability.IsValidAngleData θ →\n              (PlanarAngleRealizability.IsRealizable θ ↔\n                ∃ (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N) (ord : PlanarAngleRealizability.QuadIdx N → Fin N × Fin N × Fin N × Fin N),\n                  PlanarAngleRealizability.IsAltSign χ ∧\n                    PlanarAngleRealizability.IsValidQuadOrdering ord ∧\n                      PlanarAngleRealizability.SatisfiesLinear χ r θ ∧\n                        ∀ (q : PlanarAngleRealizability.QuadIdx N),\n                          have t := ord q;\n                          PlanarAngleRealizability.sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0)",
+      "statement_sha256": "e6814816c7daf5ced6d059bb433080ecb548b967a4387f77b671479447897e55"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem1_part2_pivot_cycle_span",
+      "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    (∀ (χ : Fin N → Fin N → Fin N → ℝ), PlanarAngleRealizability.IsAltSign χ → ∀ (r : Fin N) (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesLinear χ r θ → PlanarAngleRealizability.SatisfiesT θ ∧ ∀ (a b c d' : Fin N), a ≠ b → a ≠ c → a ≠ d' → b ≠ c → b ≠ d' → c ≠ d' → (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔ PlanarAngleRealizability.sineLogF θ b a c d' = 0) ∧ (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔ PlanarAngleRealizability.sineLogF θ a c b d' = 0)) ∧\n      (∀ (p_ref : Fin N → ℝ × ℝ),\n          PlanarAngleRealizability.NoThreeCollinear p_ref →\n            ∀ (r o : Fin N) (J : Finset (PlanarAngleRealizability.WTri o)) (hubChoice : PlanarAngleRealizability.WTri o → Fin N × Fin N × Fin N × Fin N),\n              (∀ (t : PlanarAngleRealizability.WTri o),\n                  have hc := hubChoice t;\n                  hc.1 ≠ hc.2.1 ∧ hc.1 ≠ hc.2.2.1 ∧ hc.1 ≠ hc.2.2.2 ∧ hc.2.1 ≠ hc.2.2.1 ∧ hc.2.1 ≠ hc.2.2.2 ∧ hc.2.2.1 ≠ hc.2.2.2 ∧ {hc.1, hc.2.1, hc.2.2.1, hc.2.2.2} = {o, (↑t).1, (↑t).2.1, (↑t).2.2}) →\n                ((∀ (θ : PlanarAngleRealizability.AngleData N),\n                      PlanarAngleRealizability.IsValidAngleData θ →\n                        PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ →\n                          (∀ t ∈ J,\n                              have hc := hubChoice t;\n                              PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) →\n                            PlanarAngleRealizability.IsRealizable θ) ↔\n                    Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) = PlanarAngleRealizability.cycleSpaceW o) ∧\n                  (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) = PlanarAngleRealizability.cycleSpaceW o → (N - 2).choose 2 ≤ J.card) ∧\n                    (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑J) ≠ PlanarAngleRealizability.cycleSpaceW o →\n                      ∀ (p₀ : Fin N → ℝ × ℝ),\n                        PlanarAngleRealizability.NoThreeCollinear p₀ →\n                          PlanarAngleRealizability.chirotope p₀ = PlanarAngleRealizability.chirotope p_ref →\n                            ∀ (ε : ℝ),\n                              0 < ε →\n                                ∃ (θ : PlanarAngleRealizability.AngleData N),\n                                  PlanarAngleRealizability.IsValidAngleData θ ∧\n                                    PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ ∧\n                                      (∀ t ∈ J,\n                                          have hc := hubChoice t;\n                                          PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) ∧\n                                        (∀ (idx : PlanarAngleRealizability.AngleTriple N), |θ idx - PlanarAngleRealizability.realizedTable p₀ idx| < ε) ∧ ¬PlanarAngleRealizability.IsRealizable θ)) ∧\n        ∀ (o s : Fin N),\n          s ≠ o →\n            have Jstar := {t : PlanarAngleRealizability.WTri o | (↑t).1 = s ∨ (↑t).2.1 = s ∨ (↑t).2.2 = s};\n            Jstar.card = (N - 2).choose 2 ∧ Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' ↑Jstar) = PlanarAngleRealizability.cycleSpaceW o",
+      "statement_sha256": "ba49b81e88e6a3d0796bb56a99495f4cec55247ff0566501e5d160f523fea6a0",
+      "statement_typed": "∀ {N : ℕ},\n  3 ≤ N →\n    (∀ (χ : Fin N → Fin N → Fin N → ℝ), PlanarAngleRealizability.IsAltSign χ → ∀ (r : Fin N) (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesLinear χ r θ → PlanarAngleRealizability.SatisfiesT θ ∧ ∀ (a b c d' : Fin N), a ≠ b → a ≠ c → a ≠ d' → b ≠ c → b ≠ d' → c ≠ d' → (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔ PlanarAngleRealizability.sineLogF θ b a c d' = 0) ∧ (PlanarAngleRealizability.sineLogF θ a b c d' = 0 ↔ PlanarAngleRealizability.sineLogF θ a c b d' = 0)) ∧\n      (∀ (p_ref : Fin N → ℝ × ℝ),\n          PlanarAngleRealizability.NoThreeCollinear p_ref →\n            ∀ (r o : Fin N) (J : Finset (PlanarAngleRealizability.WTri o)) (hubChoice : PlanarAngleRealizability.WTri o → Fin N × Fin N × Fin N × Fin N),\n              (∀ (t : PlanarAngleRealizability.WTri o),\n                  have hc := hubChoice t;\n                  hc.1 ≠ hc.2.1 ∧ hc.1 ≠ hc.2.2.1 ∧ hc.1 ≠ hc.2.2.2 ∧ hc.2.1 ≠ hc.2.2.1 ∧ hc.2.1 ≠ hc.2.2.2 ∧ hc.2.2.1 ≠ hc.2.2.2 ∧ {hc.1, hc.2.1, hc.2.2.1, hc.2.2.2} = {o, (↑t : Fin N × Fin N × Fin N).1, (↑t : Fin N × Fin N × Fin N).2.1, (↑t : Fin N × Fin N × Fin N).2.2}) →\n                ((∀ (θ : PlanarAngleRealizability.AngleData N),\n                      PlanarAngleRealizability.IsValidAngleData θ →\n                        PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ →\n                          (∀ t ∈ J,\n                              have hc := hubChoice t;\n                              PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) →\n                            PlanarAngleRealizability.IsRealizable θ) ↔\n                    Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' (↑J : Set (PlanarAngleRealizability.WTri o))) = PlanarAngleRealizability.cycleSpaceW o) ∧\n                  (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' (↑J : Set (PlanarAngleRealizability.WTri o))) = PlanarAngleRealizability.cycleSpaceW o → (N - 2).choose 2 ≤ J.card) ∧\n                    (Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' (↑J : Set (PlanarAngleRealizability.WTri o))) ≠ PlanarAngleRealizability.cycleSpaceW o →\n                      ∀ (p₀ : Fin N → ℝ × ℝ),\n                        PlanarAngleRealizability.NoThreeCollinear p₀ →\n                          PlanarAngleRealizability.chirotope p₀ = PlanarAngleRealizability.chirotope p_ref →\n                            ∀ (ε : ℝ),\n                              0 < ε →\n                                ∃ (θ : PlanarAngleRealizability.AngleData N),\n                                  PlanarAngleRealizability.IsValidAngleData θ ∧\n                                    PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ ∧\n                                      (∀ t ∈ J,\n                                          have hc := hubChoice t;\n                                          PlanarAngleRealizability.sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) ∧\n                                        (∀ (idx : PlanarAngleRealizability.AngleTriple N), |θ idx - PlanarAngleRealizability.realizedTable p₀ idx| < ε) ∧ ¬PlanarAngleRealizability.IsRealizable θ)) ∧\n        ∀ (o s : Fin N),\n          s ≠ o →\n            have Jstar := {t : PlanarAngleRealizability.WTri o | (↑t : Fin N × Fin N × Fin N).1 = s ∨ (↑t : Fin N × Fin N × Fin N).2.1 = s ∨ (↑t : Fin N × Fin N × Fin N).2.2 = s};\n            Jstar.card = (N - 2).choose 2 ∧ Submodule.span ℝ (PlanarAngleRealizability.triBoundaryW o '' (↑Jstar : Set (PlanarAngleRealizability.WTri o))) = PlanarAngleRealizability.cycleSpaceW o"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull",
+      "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    ∀ (p_ref : Fin N → ℝ × ℝ),\n      PlanarAngleRealizability.NoThreeCollinear p_ref →\n        ∀ (r : Fin N),\n          have M := Fintype.card (PlanarAngleRealizability.AngleTriple N);\n          have L := M - Module.finrank ℝ ↥(PlanarAngleRealizability.LinearHomSpace (PlanarAngleRealizability.chirotope p_ref) r);\n          M = N * (N - 1).choose 2 ∧ L = N * (N - 2).choose 2 + (N - 1).choose 2 ∧ L + N.choose 2 = M + 1 ∧ (∀ (ε : ℝ), 0 < ε → affineSpan ℝ {θ : PlanarAngleRealizability.AngleData N | ∃ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.Realizes p θ ∧ PlanarAngleRealizability.chirotope p = PlanarAngleRealizability.chirotope p_ref ∧ ∀ (i : Fin N), PlanarAngleRealizability.norm2 (PlanarAngleRealizability.sub2 (p i) (p_ref i)) < ε} = affineSpan ℝ {θ : PlanarAngleRealizability.AngleData N | PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ}) ∧ ∀ (θ : PlanarAngleRealizability.AngleData N), θ ∈ affineSpan ℝ {θ' : PlanarAngleRealizability.AngleData N | PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ'} ↔ PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r θ",
+      "statement_sha256": "cf48daec6cf3db5c64de9148ed9806c95f7b5ed2813bb620797a697542486ef3"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity",
+      "statement": "PlanarAngleRealizability.NoThreeCollinear PlanarAngleRealizability.twinConfig1 ∧ PlanarAngleRealizability.NoThreeCollinear PlanarAngleRealizability.twinConfig2 ∧ PlanarAngleRealizability.SameCircularOrders PlanarAngleRealizability.twinConfig1 PlanarAngleRealizability.twinConfig2 ∧ PlanarAngleRealizability.SatisfiesBranchCode4 ![3, 3, 3, 3] (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig1) ∧ PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 2, 2, 2] (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig2) ∧ ¬PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1) (PlanarAngleRealizability.realizedTable PlanarAngleRealizability.twinConfig2) ∧ (∀ (r : Fin 4) (θ : PlanarAngleRealizability.AngleData 4), θ ∈ affineSpan ℝ ({θ' : PlanarAngleRealizability.AngleData 4 | PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1) r θ'} ∪ {θ' : PlanarAngleRealizability.AngleData 4 | PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig2) r θ'}) ↔ PlanarAngleRealizability.SatisfiesT θ) ∧ PlanarAngleRealizability.IsValidAngleData PlanarAngleRealizability.witnessTablePi6 ∧ PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTablePi6 ∧ PlanarAngleRealizability.sineRatioProd PlanarAngleRealizability.witnessTablePi6 0 1 2 3 = 0 ∧ ¬PlanarAngleRealizability.IsRealizable PlanarAngleRealizability.witnessTablePi6",
+      "statement_sha256": "9142c6ea78896fece777e15b22542f19c68cd5d806129f96b152170eaf063416"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness",
+      "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    have R := 2 * N.choose 3 + 1 - N.choose 2;\n    (∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), x ∈ (PlanarAngleRealizability.lengthDiffMap N).ker ↔ ∃ (c : ℝ), ∀ (e : PlanarAngleRealizability.EdgeIdx N), x e = c) ∧\n      Module.finrank ℝ ↥(PlanarAngleRealizability.lengthDiffMap N).ker = 1 ∧\n        R = (N - 2).choose 2 + 2 * (N - 1).choose 3 ∧\n          (∀ (o s : Fin N),\n              s ≠ o →\n                have Bset := PlanarAngleRealizability.explicitBasisHubs o s;\n                Bset.card = R ∧ (LinearIndependent ℝ fun (h : ↥Bset) => PlanarAngleRealizability.hubRow ↑h) ∧ Submodule.span ℝ (PlanarAngleRealizability.hubRow '' ↑Bset) = Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ∧ (∀ (v : PlanarAngleRealizability.TriCoord N → ℝ), v ∈ Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ↔ ∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), ∑ c : PlanarAngleRealizability.TriCoord N, v c * (PlanarAngleRealizability.lengthDiffMap N) x c = 0) ∧ Module.finrank ℝ ↥(Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow)) = R) ∧\n            (∀ (o : Fin N) (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.SingleFanAssumptions o θ → (PlanarAngleRealizability.IsRealizable θ ↔ ∃ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), (PlanarAngleRealizability.lengthDiffMap N) x = PlanarAngleRealizability.logSineDiffVec θ)) ∧\n              (∀ (o : Fin N) (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.SingleFanAssumptions o θ → (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) → PlanarAngleRealizability.IsRealizable θ) ↔ PlanarAngleRealizability.testRank Q = R) ∧\n                ∀ (o : Fin N) (p₀ : Fin N → ℝ × ℝ),\n                  PlanarAngleRealizability.NoThreeCollinear p₀ →\n                    have θ₀ := PlanarAngleRealizability.realizedTable p₀;\n                    have u₀ := PlanarAngleRealizability.toFixedFanCoord o θ₀;\n                    ∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),\n                      ∃ (U : Set (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (V : Set (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (Φ : (PlanarAngleRealizability.FixedFanCoord o → ℝ) → PlanarAngleRealizability.FixedFanCoord o → ℝ) (Ψ : (PlanarAngleRealizability.FixedFanCoord o → ℝ) → PlanarAngleRealizability.FixedFanCoord o → ℝ) (S_pass : Submodule ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (S_real : Submodule ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ)),\n                        IsOpen U ∧\n                          IsOpen V ∧\n                            u₀ ∈ U ∧\n                              U = PlanarAngleRealizability.FixedFanOpenDomain o θ₀ ∧\n                                Set.MapsTo Φ U V ∧\n                                  Set.MapsTo Ψ V U ∧\n                                    (∀ u ∈ U, Ψ (Φ u) = u) ∧\n                                      (∀ v ∈ V, Φ (Ψ v) = v) ∧\n                                        ContDiffOn ℝ ⊤ Φ U ∧\n                                          ContDiffOn ℝ ⊤ Ψ V ∧\n                                            S_real ≤ S_pass ∧\n                                              Module.finrank ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ) = N - 2 + R ∧\n                                                Module.finrank ℝ ↥S_pass + PlanarAngleRealizability.testRank Q = N - 2 + R ∧\n                                                  Module.finrank ℝ ↥S_real = N - 2 ∧\n                                                    (∀ u ∈ U, (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec (PlanarAngleRealizability.fixedFanTable o θ₀ u) h) ↔ Φ u ∈ S_pass) ∧\n                                                      (∀ u ∈ U, PlanarAngleRealizability.IsRealizable (PlanarAngleRealizability.fixedFanTable o θ₀ u) ↔ Φ u ∈ S_real) ∧\n                                                        (PlanarAngleRealizability.testRank Q < R →\n                                                          ∀ (ε : ℝ),\n                                                            0 < ε →\n                                                              ∃ u ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀,\n                                                                have θ := PlanarAngleRealizability.fixedFanTable o θ₀ u;\n                                                                PlanarAngleRealizability.SingleFanAssumptions o θ ∧ (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) ∧ (∀ (idx : PlanarAngleRealizability.AngleTriple N), |θ idx - θ₀ idx| < ε) ∧ ∀ (d : ℕ), ¬PlanarAngleRealizability.RealizableInDim d θ)",
+      "statement_sha256": "b8d111b5b0e2c43a936373abd90a55353f688a4f66e66363bc1c66c11dfcaa39",
+      "statement_typed": "∀ {N : ℕ},\n  3 ≤ N →\n    have R := 2 * N.choose 3 + 1 - N.choose 2;\n    (∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), x ∈ (PlanarAngleRealizability.lengthDiffMap N).ker ↔ ∃ (c : ℝ), ∀ (e : PlanarAngleRealizability.EdgeIdx N), x e = c) ∧\n      Module.finrank ℝ ↥(PlanarAngleRealizability.lengthDiffMap N).ker = 1 ∧\n        R = (N - 2).choose 2 + 2 * (N - 1).choose 3 ∧\n          (∀ (o s : Fin N),\n              s ≠ o →\n                have Bset := PlanarAngleRealizability.explicitBasisHubs o s;\n                Bset.card = R ∧ (LinearIndependent ℝ fun (h : ↥Bset) => PlanarAngleRealizability.hubRow (↑h : PlanarAngleRealizability.HubSpec N)) ∧ Submodule.span ℝ (PlanarAngleRealizability.hubRow '' (↑Bset : Set (PlanarAngleRealizability.HubSpec N))) = Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ∧ (∀ (v : PlanarAngleRealizability.TriCoord N → ℝ), v ∈ Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow) ↔ ∀ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), ∑ c : PlanarAngleRealizability.TriCoord N, v c * (PlanarAngleRealizability.lengthDiffMap N : (PlanarAngleRealizability.EdgeIdx N → ℝ) → PlanarAngleRealizability.TriCoord N → ℝ) x c = 0) ∧ Module.finrank ℝ ↥(Submodule.span ℝ (Set.range PlanarAngleRealizability.hubRow)) = R) ∧\n            (∀ (o : Fin N) (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.SingleFanAssumptions o θ → (PlanarAngleRealizability.IsRealizable θ ↔ ∃ (x : PlanarAngleRealizability.EdgeIdx N → ℝ), (PlanarAngleRealizability.lengthDiffMap N : (PlanarAngleRealizability.EdgeIdx N → ℝ) → PlanarAngleRealizability.TriCoord N → ℝ) x = PlanarAngleRealizability.logSineDiffVec θ)) ∧\n              (∀ (o : Fin N) (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.SingleFanAssumptions o θ → (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) → PlanarAngleRealizability.IsRealizable θ) ↔ PlanarAngleRealizability.testRank Q = R) ∧\n                ∀ (o : Fin N) (p₀ : Fin N → ℝ × ℝ),\n                  PlanarAngleRealizability.NoThreeCollinear p₀ →\n                    have θ₀ := PlanarAngleRealizability.realizedTable p₀;\n                    have u₀ := PlanarAngleRealizability.toFixedFanCoord o θ₀;\n                    ∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)),\n                      ∃ (U : Set (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (V : Set (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (Φ : (PlanarAngleRealizability.FixedFanCoord o → ℝ) → PlanarAngleRealizability.FixedFanCoord o → ℝ) (Ψ : (PlanarAngleRealizability.FixedFanCoord o → ℝ) → PlanarAngleRealizability.FixedFanCoord o → ℝ) (S_pass : Submodule ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ)) (S_real : Submodule ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ)),\n                        IsOpen U ∧\n                          IsOpen V ∧\n                            u₀ ∈ U ∧\n                              U = PlanarAngleRealizability.FixedFanOpenDomain o θ₀ ∧\n                                Set.MapsTo Φ U V ∧\n                                  Set.MapsTo Ψ V U ∧\n                                    (∀ u ∈ U, Ψ (Φ u) = u) ∧\n                                      (∀ v ∈ V, Φ (Ψ v) = v) ∧\n                                        ContDiffOn ℝ ⊤ Φ U ∧\n                                          ContDiffOn ℝ ⊤ Ψ V ∧\n                                            S_real ≤ S_pass ∧\n                                              Module.finrank ℝ (PlanarAngleRealizability.FixedFanCoord o → ℝ) = N - 2 + R ∧\n                                                Module.finrank ℝ ↥S_pass + PlanarAngleRealizability.testRank Q = N - 2 + R ∧\n                                                  Module.finrank ℝ ↥S_real = N - 2 ∧\n                                                    (∀ u ∈ U, (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec (PlanarAngleRealizability.fixedFanTable o θ₀ u) h) ↔ Φ u ∈ S_pass) ∧\n                                                      (∀ u ∈ U, PlanarAngleRealizability.IsRealizable (PlanarAngleRealizability.fixedFanTable o θ₀ u) ↔ Φ u ∈ S_real) ∧\n                                                        (PlanarAngleRealizability.testRank Q < R →\n                                                          ∀ (ε : ℝ),\n                                                            0 < ε →\n                                                              ∃ u ∈ PlanarAngleRealizability.FixedFanOpenDomain o θ₀,\n                                                                have θ := PlanarAngleRealizability.fixedFanTable o θ₀ u;\n                                                                PlanarAngleRealizability.SingleFanAssumptions o θ ∧ (∀ h ∈ Q, PlanarAngleRealizability.PassesHubSpec θ h) ∧ (∀ (idx : PlanarAngleRealizability.AngleTriple N), |θ idx - θ₀ idx| < ε) ∧ ∀ (d : ℕ), ¬PlanarAngleRealizability.RealizableInDim d θ)"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius",
+      "statement": "(∀ (h₁ h₂ : Fin 4), h₁ ≠ h₂ → ∃ (θ : PlanarAngleRealizability.AngleData 4), PlanarAngleRealizability.IsValidAngleData θ ∧ PlanarAngleRealizability.SatisfiesT θ ∧ (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) ∧ (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h₁) ∧ PlanarAngleRealizability.PassesHubSpec θ (q, h₂)) ∧ ¬PlanarAngleRealizability.IsRealizable θ) ∧\n  (∀ (θ : PlanarAngleRealizability.AngleData 4) (S : Finset (Fin 4)), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) → 3 ≤ S.card → (∀ h ∈ S, ∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) → PlanarAngleRealizability.IsRealizable θ) ∧\n    (∀ (p₀ : Fin 4 → ℝ × ℝ),\n        PlanarAngleRealizability.NoThreeCollinear p₀ →\n          have θ₀ := PlanarAngleRealizability.realizedTable p₀;\n          ∀ (δ : ℝ), (∀ (idx : PlanarAngleRealizability.AngleTriple 4), δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) → ∀ (θ : PlanarAngleRealizability.AngleData 4) (h : Fin 4), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) → (∀ (idx : PlanarAngleRealizability.AngleTriple 4), |θ idx - θ₀ idx| < 2 * δ / 3) → (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) → PlanarAngleRealizability.IsRealizable θ) ∧\n      (∃ (F : Finset PlanarAngleRealizability.BranchCode4), (∀ (c : PlanarAngleRealizability.BranchCode4), c ∈ F ↔ PlanarAngleRealizability.IsFeasibleCode4 c) ∧ F.card = 37 ∧ PlanarAngleRealizability.ReferenceCodes4 ⊆ F ∧ PlanarAngleRealizability.ReferenceCodes4.card = 7 ∧ (∀ c ∈ PlanarAngleRealizability.ReferenceCodes4, PlanarAngleRealizability.branchCodeRank4 c = 7 ∧ ∃ (p : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p ∧ PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.realizedTable p)) ∧ ∀ c ∈ F \\ PlanarAngleRealizability.ReferenceCodes4, PlanarAngleRealizability.branchCodeRank4 c = 8 ∧ (∃ (σ : Equiv.Perm (Fin 4)), (∀ (i : Fin 4), c (σ i) = σ (![1, 2, 0, 0] i)) ∨ ∀ (i : Fin 4), c (σ i) = σ (![1, 2, 3, 0] i)) ∧ ∀ (p : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → ¬PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.realizedTable p)) ∧ PlanarAngleRealizability.IsValidAngleData PlanarAngleRealizability.witnessTablePi6 ∧ PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTablePi6 ∧ (∀ (i : Fin 4), PlanarAngleRealizability.HasFan PlanarAngleRealizability.witnessTablePi6 i) ∧ PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 0, 3, 1] PlanarAngleRealizability.witnessTablePi6 ∧ (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 0) ∧ PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 1) ∧ ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 2) ∧ ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 3)) ∧ ∀ (p_ref : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p_ref → ∀ (r : Fin 4), ¬PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r PlanarAngleRealizability.witnessTablePi6",
+      "statement_sha256": "d970429186c788d695f1b1aa30472a16d0a15335c5cf29b4cf10571c723c621e",
+      "statement_typed": "(∀ (h₁ h₂ : Fin 4), h₁ ≠ h₂ → ∃ (θ : PlanarAngleRealizability.AngleData 4), PlanarAngleRealizability.IsValidAngleData θ ∧ PlanarAngleRealizability.SatisfiesT θ ∧ (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) ∧ (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h₁) ∧ PlanarAngleRealizability.PassesHubSpec θ (q, h₂)) ∧ ¬PlanarAngleRealizability.IsRealizable θ) ∧\n  (∀ (θ : PlanarAngleRealizability.AngleData 4) (S : Finset (Fin 4)), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) → 3 ≤ S.card → (∀ h ∈ S, ∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) → PlanarAngleRealizability.IsRealizable θ) ∧\n    (∀ (p₀ : Fin 4 → ℝ × ℝ),\n        PlanarAngleRealizability.NoThreeCollinear p₀ →\n          have θ₀ := PlanarAngleRealizability.realizedTable p₀;\n          ∀ (δ : ℝ), (∀ (idx : PlanarAngleRealizability.AngleTriple 4), δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) → ∀ (θ : PlanarAngleRealizability.AngleData 4) (h : Fin 4), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin 4), PlanarAngleRealizability.HasFan θ i) → (∀ (idx : PlanarAngleRealizability.AngleTriple 4), |θ idx - θ₀ idx| < 2 * δ / 3) → (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, h)) → PlanarAngleRealizability.IsRealizable θ) ∧\n      (∃ (F : Finset PlanarAngleRealizability.BranchCode4), (∀ (c : PlanarAngleRealizability.BranchCode4), c ∈ F ↔ PlanarAngleRealizability.IsFeasibleCode4 c) ∧ F.card = 37 ∧ PlanarAngleRealizability.ReferenceCodes4 ⊆ F ∧ PlanarAngleRealizability.ReferenceCodes4.card = 7 ∧ (∀ c ∈ PlanarAngleRealizability.ReferenceCodes4, PlanarAngleRealizability.branchCodeRank4 c = 7 ∧ ∃ (p : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p ∧ PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.realizedTable p)) ∧ ∀ c ∈ F \\ PlanarAngleRealizability.ReferenceCodes4, PlanarAngleRealizability.branchCodeRank4 c = 8 ∧ (∃ (σ : Equiv.Perm (Fin 4)), (∀ (i : Fin 4), c ((σ : Fin 4 → Fin 4) i) = (σ : Fin 4 → Fin 4) (![1, 2, 0, 0] i)) ∨ ∀ (i : Fin 4), c ((σ : Fin 4 → Fin 4) i) = (σ : Fin 4 → Fin 4) (![1, 2, 3, 0] i)) ∧ ∀ (p : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → ¬PlanarAngleRealizability.SatisfiesBranchCode4 c (PlanarAngleRealizability.realizedTable p)) ∧ PlanarAngleRealizability.IsValidAngleData PlanarAngleRealizability.witnessTablePi6 ∧ PlanarAngleRealizability.SatisfiesT PlanarAngleRealizability.witnessTablePi6 ∧ (∀ (i : Fin 4), PlanarAngleRealizability.HasFan PlanarAngleRealizability.witnessTablePi6 i) ∧ PlanarAngleRealizability.SatisfiesBranchCode4 ![2, 0, 3, 1] PlanarAngleRealizability.witnessTablePi6 ∧ (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 0) ∧ PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 1) ∧ ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 2) ∧ ¬PlanarAngleRealizability.PassesHubSpec PlanarAngleRealizability.witnessTablePi6 (q, 3)) ∧ ∀ (p_ref : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p_ref → ∀ (r : Fin 4), ¬PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability.chirotope p_ref) r PlanarAngleRealizability.witnessTablePi6"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem3_uniform_hub_budgets",
+      "statement": "∀ {N : ℕ},\n  4 ≤ N →\n    have R := 2 * N.choose 3 + 1 - N.choose 2;\n    (∀ (k : ℕ), 1 ≤ k → k ≤ 4 → (∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card ≤ k) → PlanarAngleRealizability.testRank Q ≤ min R (k * N.choose 4)) ∧ ∃ (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card ≤ k) ∧ PlanarAngleRealizability.testRank Q = min R (k * N.choose 4)) ∧ (N = 4 ∨ N = 5 → 2 * N.choose 4 < R ∧ R ≤ 3 * N.choose 4) ∧ (6 ≤ N ∧ N ≤ 9 → 1 * N.choose 4 < R ∧ R ≤ 2 * N.choose 4) ∧ (10 ≤ N → R ≤ 1 * N.choose 4) ∧ (∀ (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (q : PlanarAngleRealizability.QuadIdx N), 3 ≤ {h ∈ Q | h.1 = q}.card) → PlanarAngleRealizability.testRank Q = R) ∧ ∃ (Q : Finset (PlanarAngleRealizability.HubSpec N)), (∀ (q : PlanarAngleRealizability.QuadIdx N), {h ∈ Q | h.1 = q}.card = 2) ∧ PlanarAngleRealizability.testRank Q < R",
+      "statement_sha256": "906aa0916df8f44ac08da74a25b9f825e7bd4b2aa6d2e188c63f6cbab76b1d89"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem4_part1_circular_orders",
+      "statement": "(∀ (p q : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → PlanarAngleRealizability.NoThreeCollinear q → PlanarAngleRealizability.SameCircularOrders p q → (PlanarAngleRealizability.IsConvexQuad4 p ↔ PlanarAngleRealizability.IsConvexQuad4 q) ∧ ∀ (a b c d' : Fin 4), PlanarAngleRealizability.IsConvexCycle4 p a b c d' → PlanarAngleRealizability.IsConvexCycle4 q a b c d') ∧\n  (∀ {N : ℕ}, 4 ≤ N → ∀ (p q : Fin N → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → PlanarAngleRealizability.NoThreeCollinear q → PlanarAngleRealizability.SameCircularOrders p q → ∀ (v u w x : Fin N), PlanarAngleRealizability.IsHullSector p v u w → PlanarAngleRealizability.IsExtremeVertex p x → x ≠ v → x ≠ u → x ≠ w → PlanarAngleRealizability.IsHullSector q v u w ∧ PlanarAngleRealizability.chirotope q = PlanarAngleRealizability.chirotope p) ∧\n    (∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.IsValidAngleData θ → ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v), u ≠ w → u ≠ x → w ≠ x → ∀ (ray : { i : Fin N // i ≠ v } → ℝ × ℝ), (∀ (i : { i : Fin N // i ≠ v }), PlanarAngleRealizability.normSq2 (ray i) = 1) → (∀ (i j : { i : Fin N // i ≠ v }), i ≠ j → PlanarAngleRealizability.dot2 (ray i) (ray j) = Real.cos (PlanarAngleRealizability.angleAt θ v ↑i ↑j)) → 0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨w, hwv⟩) → (0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨x, hxv⟩) ∧ 0 < PlanarAngleRealizability.det2 (ray ⟨x, hxv⟩) (ray ⟨w, hwv⟩) ↔ PlanarAngleRealizability.angleAt θ v u x + PlanarAngleRealizability.angleAt θ v x w = PlanarAngleRealizability.angleAt θ v u w)) ∧\n      (PlanarAngleRealizability.SameCircularOrders PlanarAngleRealizability.twinConfig1 PlanarAngleRealizability.twinConfig2 ∧ ¬∀ (i j k : Fin 4), PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1 i j k = PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig2 i j k) ∧\n        ∃ (θ : PlanarAngleRealizability.AngleData 4) (rays : (i : Fin 4) → { j : Fin 4 // j ≠ i } → ℝ × ℝ),\n          PlanarAngleRealizability.IsValidAngleData θ ∧\n            PlanarAngleRealizability.SatisfiesT θ ∧\n              (∀ (i : Fin 4) (j : { j : Fin 4 // j ≠ i }), PlanarAngleRealizability.normSq2 (rays i j) = 1) ∧\n                (∀ (i : Fin 4) (j k : { j : Fin 4 // j ≠ i }), j ≠ k → PlanarAngleRealizability.dot2 (rays i j) (rays i k) = Real.cos (PlanarAngleRealizability.angleAt θ i ↑j ↑k)) ∧\n                  (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, 0) ∧ PlanarAngleRealizability.PassesHubSpec θ (q, 1)) ∧\n                    (∃ (p_conv : Fin 4 → ℝ × ℝ),\n                        PlanarAngleRealizability.IsConvexCycle4 p_conv 0 1 2 3 ∧\n                          ∀ (i a b c : Fin 4) (ha : a ≠ i) (hb : b ≠ i) (hc : c ≠ i),\n                            a ≠ b →\n                              a ≠ c →\n                                b ≠ c →\n                                  have s := ((if 0 < PlanarAngleRealizability.det2 (rays i ⟨a, ha⟩) (rays i ⟨b, hb⟩) then 1 else -1) + if 0 < PlanarAngleRealizability.det2 (rays i ⟨b, hb⟩) (rays i ⟨c, hc⟩) then 1 else -1) + if 0 < PlanarAngleRealizability.det2 (rays i ⟨c, hc⟩) (rays i ⟨a, ha⟩) then 1 else -1;\n                                  0 < s ↔ PlanarAngleRealizability.IsCCWTripleAt p_conv i a b c) ∧\n                      PlanarAngleRealizability.angleAt θ 1 0 3 + PlanarAngleRealizability.angleAt θ 1 3 2 ≠ PlanarAngleRealizability.angleAt θ 1 0 2",
+      "statement_sha256": "2efa7f83883882c92e386c6c64dd095b6795448e0d03ab51934b021383afe6c4",
+      "statement_typed": "(∀ (p q : Fin 4 → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → PlanarAngleRealizability.NoThreeCollinear q → PlanarAngleRealizability.SameCircularOrders p q → (PlanarAngleRealizability.IsConvexQuad4 p ↔ PlanarAngleRealizability.IsConvexQuad4 q) ∧ ∀ (a b c d' : Fin 4), PlanarAngleRealizability.IsConvexCycle4 p a b c d' → PlanarAngleRealizability.IsConvexCycle4 q a b c d') ∧\n  (∀ {N : ℕ}, 4 ≤ N → ∀ (p q : Fin N → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → PlanarAngleRealizability.NoThreeCollinear q → PlanarAngleRealizability.SameCircularOrders p q → ∀ (v u w x : Fin N), PlanarAngleRealizability.IsHullSector p v u w → PlanarAngleRealizability.IsExtremeVertex p x → x ≠ v → x ≠ u → x ≠ w → PlanarAngleRealizability.IsHullSector q v u w ∧ PlanarAngleRealizability.chirotope q = PlanarAngleRealizability.chirotope p) ∧\n    (∀ {N : ℕ} (θ : PlanarAngleRealizability.AngleData N), PlanarAngleRealizability.IsValidAngleData θ → ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v), u ≠ w → u ≠ x → w ≠ x → ∀ (ray : { i : Fin N // i ≠ v } → ℝ × ℝ), (∀ (i : { i : Fin N // i ≠ v }), PlanarAngleRealizability.normSq2 (ray i) = 1) → (∀ (i j : { i : Fin N // i ≠ v }), i ≠ j → PlanarAngleRealizability.dot2 (ray i) (ray j) = Real.cos (PlanarAngleRealizability.angleAt θ v (↑i : Fin N) (↑j : Fin N))) → 0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨w, hwv⟩) → (0 < PlanarAngleRealizability.det2 (ray ⟨u, huv⟩) (ray ⟨x, hxv⟩) ∧ 0 < PlanarAngleRealizability.det2 (ray ⟨x, hxv⟩) (ray ⟨w, hwv⟩) ↔ PlanarAngleRealizability.angleAt θ v u x + PlanarAngleRealizability.angleAt θ v x w = PlanarAngleRealizability.angleAt θ v u w)) ∧\n      (PlanarAngleRealizability.SameCircularOrders PlanarAngleRealizability.twinConfig1 PlanarAngleRealizability.twinConfig2 ∧ ¬∀ (i j k : Fin 4), PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig1 i j k = PlanarAngleRealizability.chirotope PlanarAngleRealizability.twinConfig2 i j k) ∧\n        ∃ (θ : PlanarAngleRealizability.AngleData 4) (rays : (i : Fin 4) → { j : Fin 4 // j ≠ i } → ℝ × ℝ),\n          PlanarAngleRealizability.IsValidAngleData θ ∧\n            PlanarAngleRealizability.SatisfiesT θ ∧\n              (∀ (i : Fin 4) (j : { j : Fin 4 // j ≠ i }), PlanarAngleRealizability.normSq2 (rays i j) = 1) ∧\n                (∀ (i : Fin 4) (j k : { j : Fin 4 // j ≠ i }), j ≠ k → PlanarAngleRealizability.dot2 (rays i j) (rays i k) = Real.cos (PlanarAngleRealizability.angleAt θ i (↑j : Fin 4) (↑k : Fin 4))) ∧\n                  (∀ (q : PlanarAngleRealizability.QuadIdx 4), PlanarAngleRealizability.PassesHubSpec θ (q, 0) ∧ PlanarAngleRealizability.PassesHubSpec θ (q, 1)) ∧\n                    (∃ (p_conv : Fin 4 → ℝ × ℝ),\n                        PlanarAngleRealizability.IsConvexCycle4 p_conv 0 1 2 3 ∧\n                          ∀ (i a b c : Fin 4) (ha : a ≠ i) (hb : b ≠ i) (hc : c ≠ i),\n                            a ≠ b →\n                              a ≠ c →\n                                b ≠ c →\n                                  have s := ((if 0 < PlanarAngleRealizability.det2 (rays i ⟨a, ha⟩) (rays i ⟨b, hb⟩) then 1 else -1) + if 0 < PlanarAngleRealizability.det2 (rays i ⟨b, hb⟩) (rays i ⟨c, hc⟩) then 1 else -1) + if 0 < PlanarAngleRealizability.det2 (rays i ⟨c, hc⟩) (rays i ⟨a, ha⟩) then 1 else -1;\n                                  0 < s ↔ PlanarAngleRealizability.IsCCWTripleAt p_conv i a b c) ∧\n                      PlanarAngleRealizability.angleAt θ 1 0 3 + PlanarAngleRealizability.angleAt θ 1 3 2 ≠ PlanarAngleRealizability.angleAt θ 1 0 2"
+    },
+    {
+      "name": "PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees",
+      "statement": "∀ {N : ℕ}, 3 ≤ N → (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.SingleFanAssumptions v θ → PlanarAngleRealizability.IsSemicircleFanOrder θ v ord → ∀ (s : Fin N), s ≠ v → (PlanarAngleRealizability.IsRealizable θ ↔ (∀ (i j : Fin N), i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) ∧ ∀ (a b c : Fin (N - 1)), a < b → b < c → PlanarAngleRealizability.SatisfiesM θ v ↑(ord a) ↑(ord b) ↑(ord c))) ∧ (∀ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → ∃ (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.IsExtremeVertex p v ∧ PlanarAngleRealizability.IsSemicircleFanOrder (PlanarAngleRealizability.realizedTable p) v ord) ∧ (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin N), PlanarAngleRealizability.HasFan θ i) → PlanarAngleRealizability.IsSemicircleFanOrder θ v ord → ∀ (s : Fin N), s ≠ v → ∀ (trees : Fin (N - 1) → Finset (Fin (N - 1) × Fin (N - 1))), (∀ (b : Fin (N - 1)), 0 < ↑b → ↑b + 1 < N - 1 → PlanarAngleRealizability.IsConnectedCrossGraph b (trees b)) → (∀ (i j : Fin N), i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) → (∀ (b : Fin (N - 1)), 0 < ↑b → ↑b + 1 < N - 1 → ∀ e ∈ trees b, PlanarAngleRealizability.upperBoundM θ v ↑(ord b) ↑(ord e.1) ↑(ord e.2) ≤ PlanarAngleRealizability.angleAt θ ↑(ord b) ↑(ord e.1) ↑(ord e.2)) → PlanarAngleRealizability.IsRealizable θ) ∧ (∀ (b : Fin (N - 1)), 0 < ↑b → ↑b + 1 < N - 1 → ∃ (T : Finset (Fin (N - 1) × Fin (N - 1))), PlanarAngleRealizability.IsConnectedCrossGraph b T ∧ T.card = N - 3) ∧ {b : Fin (N - 1) | 0 < ↑b ∧ ↑b + 1 < N - 1}.card * (N - 3) = (N - 3) ^ 2",
+      "statement_sha256": "09de54d0ab37032c64763dead63abd8da70a5c3604f1ca1ffa9e82748057a339",
+      "statement_typed": "∀ {N : ℕ}, 3 ≤ N → (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.SingleFanAssumptions v θ → PlanarAngleRealizability.IsSemicircleFanOrder θ v ord → ∀ (s : Fin N), s ≠ v → (PlanarAngleRealizability.IsRealizable θ ↔ (∀ (i j : Fin N), i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) ∧ ∀ (a b c : Fin (N - 1)), a < b → b < c → PlanarAngleRealizability.SatisfiesM θ v (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) a) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) b) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) c) : Fin N))) ∧ (∀ (p : Fin N → ℝ × ℝ), PlanarAngleRealizability.NoThreeCollinear p → ∃ (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.IsExtremeVertex p v ∧ PlanarAngleRealizability.IsSemicircleFanOrder (PlanarAngleRealizability.realizedTable p) v ord) ∧ (∀ (θ : PlanarAngleRealizability.AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ { i : Fin N // i ≠ v }), PlanarAngleRealizability.IsValidAngleData θ → PlanarAngleRealizability.SatisfiesT θ → (∀ (i : Fin N), PlanarAngleRealizability.HasFan θ i) → PlanarAngleRealizability.IsSemicircleFanOrder θ v ord → ∀ (s : Fin N), s ≠ v → ∀ (trees : Fin (N - 1) → Finset (Fin (N - 1) × Fin (N - 1))), (∀ (b : Fin (N - 1)), 0 < (↑b : ℕ) → (↑b : ℕ) + 1 < N - 1 → PlanarAngleRealizability.IsConnectedCrossGraph b (trees b)) → (∀ (i j : Fin N), i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j → PlanarAngleRealizability.sineLogF θ v s i j = 0) → (∀ (b : Fin (N - 1)), 0 < (↑b : ℕ) → (↑b : ℕ) + 1 < N - 1 → ∀ e ∈ trees b, PlanarAngleRealizability.upperBoundM θ v (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) b) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) e.1) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) e.2) : Fin N) ≤ PlanarAngleRealizability.angleAt θ (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) b) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) e.1) : Fin N) (↑((ord : Fin (N - 1) → { i : Fin N // i ≠ v }) e.2) : Fin N)) → PlanarAngleRealizability.IsRealizable θ) ∧ (∀ (b : Fin (N - 1)), 0 < (↑b : ℕ) → (↑b : ℕ) + 1 < N - 1 → ∃ (T : Finset (Fin (N - 1) × Fin (N - 1))), PlanarAngleRealizability.IsConnectedCrossGraph b T ∧ T.card = N - 3) ∧ {b : Fin (N - 1) | 0 < (↑b : ℕ) ∧ (↑b : ℕ) + 1 < N - 1}.card * (N - 3) = (N - 3) ^ 2"
+    }
+  ]
+}

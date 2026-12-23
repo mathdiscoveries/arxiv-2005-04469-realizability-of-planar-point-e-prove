@@ -4,22 +4,21 @@ version: "v0.4"
 project:
   name: "Planar Angle Realizability on Fixed Branches and from a Single Fan"
   description: >-
-    Unconditional pure-kernel Lean 4 + Mathlib formalization establishing 9
-    compared core theorems on planar angle realizability on fixed reference
-    branches and from a single planar fan (resolving Conjecture 1 of Dümbgen,
-    El Helou, and Scholefield, arXiv:2005.04469v1). Proves sufficiency and
-    uniqueness up to similarity for reference linear equations (S) + (T_r) and
-    four-set sine-law tests (including arbitrary alternating signs), with the
-    adjacent-angle sums taken in signed form (S),
-    characterizes exact pivot cycle-space sufficiency with sharp minimum
-    C(N - 2, 2), determines exact linear rank L and local affine-span equality,
-    and exhibits four-point clockwise-list ambiguity. Establishes the
-    reference-free rank criterion R, explicit basis of ker B^T, real-analytic
-    fixed-fan submanifold codimensions with higher-dimensional
-    non-realizability, uniform four-set hub budgets via permutation averaging
-    and Rado selection, the exact 37 = 7 + 30 four-point branch-code
-    classification and 2*delta/3 local radius, circular-order propagation, and
-    the semicircular middle-comparison spanning-tree test. All 9 proved
+    Unconditional pure-kernel Lean 4 + Mathlib proofs of 10 compared core
+    theorems on planar angle realizability, resolving Conjecture 1 of
+    Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1) on fixed
+    reference branches. Configurations have no three collinear points, and
+    tables tested for realizability have angles strictly between 0 and pi.
+    For N >= 3, the linear equations of a reference branch and one sine-law
+    equation per four-set characterize its realizable tables, uniquely up to
+    similarity including reflection. The signed single-point equations (S)
+    are equivalent to the adjacent-angle sums for every table. Further
+    theorems give pivot cycle-space tests, linear rank and local affine
+    hull, a single-fan rank criterion with real-analytic fixed-fan charts,
+    and a semicircular middle-comparison criterion; for N >= 4, budgets of
+    at most k hubs per four-set (1 <= k <= 4) and circular-order
+    propagation; and at N = 4, clockwise-list ambiguity, the 37 = 7 + 30
+    branch codes and a 2*delta/3 radius with all fans. All 10 proved
     theorems use zero sorry, zero native_decide, and standard axioms only.
     https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove
   authors:
@@ -41,14 +40,14 @@ sources:
     relationship: other
     author_endorsement: participated
     note: >-
-      Original formalization establishing 9 compared core theorems in pure-kernel
+      Original formalization establishing 10 compared core theorems in pure-kernel
       Lean 4 + Mathlib resolving Conjecture 1 of Dümbgen, El Helou, and
       Scholefield (arXiv:2005.04469v1) on fixed reference branches together with
       reference-free single-fan, uniform hub-budget, four-point branch-code,
-      circular-order, and semicircular middle-comparison criteria. The compared
-      theorems take the single-point equations in the signed form (S); that (S)
-      agrees with the adjacent-angle sums of Conjecture 1 is argued in the
-      companion paper and is not formalized. AI systems
+      circular-order, and semicircular middle-comparison criteria. C1-C9 take
+      the single-point equations in the signed form (S); C10 proves that (S)
+      agrees with the adjacent-angle sums of Conjecture 1 for N >= 3 and every
+      reference with no three collinear points. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
       Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove.
@@ -224,11 +223,11 @@ status:
   scope: >-
     Proved in Lean 4 + Mathlib with standard axioms only (zero sorry in
     Solution.lean and the PlanarAngleRealizability library, zero native_decide;
-    Challenge.lean intentionally holds 9 Palomar Comparator sorry
-    placeholders). Coverage by this package's Palomar comparison: all 9
+    Challenge.lean intentionally holds 10 Palomar Comparator sorry
+    placeholders). Coverage by this package's Palomar comparison: all 10
     compared core theorems in Challenge.lean are proved in Solution.lean and
     backed by PlanarAngleRealizability/*.lean and
-    PlanarAngleRealizability/Verify.lean (202 explicitly listed #print axioms
+    PlanarAngleRealizability/Verify.lean (225 explicitly listed #print axioms
     queries audited), with 0 outside-Lean barriers documented in
     PlanarAngleRealizability/BARRIERS.md.
   sorry_count: 0
@@ -254,59 +253,48 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
-      prompting_notes: "Automated statement-fidelity review mapped the 9 formal Lean 4 theorem statements and all 72 trusted definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in PlanarAngleRealizability/Sanity.lean."
+      prompting_notes: "Automated statement-fidelity review maps the formal Lean 4 theorem statements and trusted definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in PlanarAngleRealizability/Sanity.lean."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 9 compared core theorems. Scope boundaries (nondegenerate strict-angle regime, printed typos/conventions in arXiv:2005.04469v1, and N=4 specificity of the 37-code census) are documented in PlanarAngleRealizability/BARRIERS.md and README.md."
+  divergences: "None on the 10 compared core theorems. Scope boundaries (nondegenerate strict-angle regime, printed typos/conventions in arXiv:2005.04469v1, and N=4 specificity of the 37-code census) are documented in PlanarAngleRealizability/BARRIERS.md and README.md."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI systems (automated statement-fidelity assessment)"
+  status: unchecked
+  reviewers: []
   notes: >-
-    Exposes 9 compared core theorem specifications in Challenge.lean (which
-    intentionally holds Palomar Comparator sorry placeholders) proved in
-    Solution.lean and the audited PlanarAngleRealizability library modules
-    listed in PlanarAngleRealizability/Verify.lean (zero sorry in Solution.lean
-    and the audited library, zero native_decide, standard axioms only);
-    comparator.json restricts all 9 compared theorems to the standard axioms.
-    The archived receipt (PlanarAngleRealizability/receipt.json) records a Lean
-    4 kernel audit of the PlanarAngleRealizability library (via
-    PlanarAngleRealizability/Verify.lean) and a specification comparison
-    against Challenge.lean; independent Palomar Comparator verification of
+    Challenge.lean states the 10 compared core theorems and intentionally holds
+    Palomar Comparator sorry placeholders. They are proved in Solution.lean and
+    the PlanarAngleRealizability library modules listed in
+    PlanarAngleRealizability/Verify.lean, with zero sorry, zero native_decide,
+    and standard axioms only. Independent Palomar Comparator verification of
     Solution.lean against Challenge.lean will take place in the Palomar
-    submission pipeline after submission. An automated statement-fidelity
-    assessment mapped all 9 formal Lean theorem statements and 72 trusted
-    definitions against their informal mathematical statements; the pinned
-    PlanarAngleRealizability/fidelity.json records the claim-mapping ledger,
-    domain-modeling checks (discipline pure-math), and
-    hypothesis-satisfiability witness references backed by
-    PlanarAngleRealizability/Sanity.lean (internal auditor session entries and
-    raw verdicts are omitted from public exports). No human mathematician has
-    yet refereed the proof.
+    submission pipeline after submission. No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "PlanarAngleRealizability"
   theorems:
     - name: "theorem1_part1_reference_conjecture"
-      informal: "For every N >= 3, every noncollinear reference p_ref, every root r, and every choice of one ordering per four-set, the linear system (S) + (T_r) and four-set sine-law equations (5) hold iff there is a planar realization with signs chirotope p_ref, unique up to similarity including reflection; existence of a passing branch equals unrestricted planar realizability; and sufficiency holds for arbitrary alternating +/-1 signs."
+      informal: "Let N >= 3. For every reference p_ref with no three collinear points, every root r, every choice ord of one ordering per four-set, and every table theta with all angles in (0, pi), the linear system (S) + (T_r) and the sine-law equation (5) on every four-set hold iff theta has a planar realization with the chirotope of p_ref. Any two realizations of one table are similar (reflections allowed). For any alternating +/-1 sign assignment chi, realizable or not, a table with all angles in (0, pi) that satisfies the same equations has a realization with signs chi. A table with all angles in (0, pi) is realizable iff some alternating chi, root and choice of orderings pass."
     - name: "theorem1_part2_pivot_cycle_span"
-      informal: "The linear system (S) + (T_r) implies all triangle sums (T) and makes all hub choices on each four-set equivalent; for any pivot o, tests on {o} union t (t in J) suffice iff the oriented boundaries of J span the real cycle space of K_W, with sharp minimum C(N-2, 2) attained by star triangles through any s != o, and non-spanning J admitting arbitrarily close false positives."
+      informal: "Let N >= 3. For alternating signs chi, any root r and any table with angles in (0, pi), (S) + (T_r) implies (T) and makes all hub tests on four distinct points equivalent as zero tests. For the signs of a reference with no three collinear points, any pivot o, any set J of triples in W = V minus o and one hub on each {o} union t, the tests on J suffice for every such table on the branch iff the oriented boundaries of J span the cycle space of K_W. A spanning J has at least C(N - 2, 2) triples, and the triples through any fixed s != o span with exactly that many. If J does not span, then arbitrarily close to every realizable table on the branch there are non-realizable tables on the branch, with angles in (0, pi), passing the tests on J."
     - name: "theorem1_part3_rank_and_affine_hull"
-      informal: "On any reference branch, M = N * C(N-1, 2) and linear rank L = N * C(N-2, 2) + C(N-1, 2) = M - C(N, 2) + 1; the affine hull of realizable tables on the branch inside any epsilon-neighborhood of p_ref equals the full affine solution space of A_chi theta = b_chi."
+      informal: "For N >= 3, a reference with no three collinear points and any root r, a table has M = N * C(N - 1, 2) entries and the linear system (S) + (T_r) has rank L = N * C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1. For every epsilon > 0, the tables realized with the reference signs by configurations within epsilon of p_ref at every point have as affine hull the full solution set of the linear system (no angle bounds)."
     - name: "theorem1_part4_clockwise_ambiguity"
-      informal: "At N = 4, twinConfig1 = ((0,0),(9,0),(0,9),(3,3)) and twinConfig2 = ((0,0),(0,9),(3,3),(9,0)) share identical directed circular lists yet have distinct branch codes (444* vs 33*3); the affine hull of their union is exactly (T), and witnessTablePi6 satisfies (T) and one sine-law test without being realizable."
+      informal: "At N = 4, twinConfig1 and twinConfig2 have no three collinear points and the same directed circular neighbor lists, but their realized tables have different branch codes (444* and 33*3), and the table of the second fails (S) for the signs of the first. For every root r, the affine hull of the union of their two branches is exactly the solution set of (T). The table witnessTablePi6 has all angles in (0, pi), satisfies (T) and a sine-law test on the four points, and is not realizable. Here twinConfig1 = ((0,0),(9,0),(0,9),(3,3)) and twinConfig2 = ((0,0),(0,9),(3,3),(9,0))."
     - name: "theorem2_rank_criterion_and_local_sharpness"
-      informal: "ker B consists of constants (dim 1) and ker B^T has dimension R = 2*C(N,3) - C(N,2) + 1 = C(N-2,2) + 2*C(N-1,3) with explicit basis explicitBasisHubs o s; under SingleFanAssumptions o theta, realizability is equivalent to logSineDiffVec theta in range B and a hub set Q guarantees realizability iff testRank Q = R; explicit real-analytic fixed-fan charts (ContDiffOn at exponent omega) give codimensions r(Q) and R - r(Q), and rank deficiency yields arbitrarily close fixed-fan perturbations unrealizable in any Euclidean dimension R^d."
+      informal: "Let N >= 3. ker B consists of the constant edge vectors. The hub rows span ker B^T, of dimension R = 2 * C(N, 3) - C(N, 2) + 1 = C(N - 2, 2) + 2 * C(N - 1, 3), and for s != o the rows of explicitBasisHubs o s are a basis. Among tables with angles in (0, pi), (T) and a fan at o, a table is realizable iff B x = d(theta) is solvable, and passing a hub collection Q guarantees realizability for all of them iff testRank Q = R. For every realizable table and every Q, on the open domain with its fan at o fixed, real-analytic charts turn the Q-passing and the realizable loci into linear subspaces of codimensions testRank Q and R, the second inside the first. If testRank Q < R, tables of that domain that pass Q and have no realization in any R^d lie arbitrarily close to the given one."
     - name: "theorem3_uniform_hub_budgets"
-      informal: "For N >= 4 and 1 <= k <= 4, the maximum rank with at most k hubs per four-set is min(R, k * C(N, 4)), giving exact threshold budgets 3 (N = 4, 5), 2 (6 <= N <= 9), and 1 (N >= 10); every 3-hub choice suffices globally, while deficient 2-hub choices exist for all N >= 4."
+      informal: "Let N >= 4 and R = 2 * C(N, 3) - C(N, 2) + 1. For 1 <= k <= 4, the maximum of testRank Q over collections with at most k hubs on each four-set is min(R, k * C(N, 4)). The numerical comparisons with R make the least k reaching rank R equal to 3 for N = 4, 5, 2 for 6 <= N <= 9, and 1 for N >= 10. Every collection with at least 3 hubs on each four-set has rank R, and some collection with exactly 2 hubs on each four-set has smaller rank."
     - name: "theorem3_four_point_branches_and_local_radius"
-      informal: "At N = 4 with all four fans and (T), every pair of hubs admits false positives while any 3 suffice; locally around any realizable theta0 with margin delta, any single hub suffices within L_infty radius 2*delta/3; exactly 37 of 256 branch codes are feasible (7 reference codes of rank 7, each realized by a noncollinear configuration, and 30 further codes of rank 8, each in the S_4-orbit of 2311 or 2341); and witnessTablePi6 (code 3142) passes hubs 0, 1, fails 2, 3, and fails A_chi theta = b_chi for every realizable chi."
+      informal: "At N = 4, among tables with angles in (0, pi), (T) and fans at all four vertices: for any two distinct hubs some non-realizable table passes both, and passing any three hubs forces realizability. If theta0 is realizable with all angles in [delta, pi - delta], then any such table that differs from theta0 by less than 2*delta/3 in every entry and passes one hub is realizable. Exactly 37 of the 4^4 branch codes have a table with angles in (0, pi) satisfying (T). The 7 reference codes have rank 7 with (T), and each is satisfied by the realized table of a configuration with no three collinear points. The other 30 have rank 8 with (T), are relabelings of 2311 or 2341, and are satisfied by no such realized table. witnessTablePi6 has angles in (0, pi), (T), all four fans and code 3142, passes hubs 0, 1, fails hubs 2, 3, and fails the linear system of every reference with no three collinear points at every root."
     - name: "theorem4_part1_circular_orders"
-      informal: "Four-point directed circular orders distinguish convex quads from interior triangles and fix the CCW hull cycle; an extreme vertex v with bounding hull neighbors (u, w) and fourth extreme x fixes the entire chirotope from circular lists alone; unsigned fan short-arc additivity characterizes sector membership; twinConfig1 and twinConfig2 share circular orders but have different chirotopes; and there exist a valid four-point table satisfying (T) and passing hubs 0, 1, and independent planar fans for it with the circular orders of a convex quadrilateral, for which the convex short-arc equation at vertex 1 fails."
+      informal: "(1) If two four-point configurations with no three collinear points have the same directed circular neighbor lists, then both or neither are convex quadrilaterals, with the same counterclockwise hull cycles. (2) Let N >= 4 and let p, q be N-point configurations with no three collinear points and the same lists. If at v all other rays of p lie strictly inside the short counterclockwise sector from u to w, and some x outside {v, u, w} is extreme in p, then the same holds for the sector in q, and all triple signs of p and q agree. (3) For a table with angles in (0, pi), unit rays at v with these angles, and distinct u, w, x with w less than pi counterclockwise from u, the ray to x lies strictly between those to u and w iff theta_v(u, x) + theta_v(x, w) = theta_v(u, w). (4) twinConfig1 and twinConfig2 have the same lists but different triple signs. (5) Some four-point table with angles in (0, pi) satisfies (T), passes hubs 0, 1 and has fans at all vertices with the circular lists of a convex quadrilateral, yet fails the short-arc equation at vertex 1."
     - name: "theorem4_part2_middle_comparison_and_spanning_trees"
-      informal: "Under SingleFanAssumptions v theta with a semicircular fan order, realizability is equivalent to the C(N-2, 2) star hub tests at v plus triple inequalities (M); every noncollinear configuration has an extreme semicircular vertex; and with all fans, in addition to the C(N-2, 2) star hub tests at v, testing U_b <= A_b on any connected bipartite spanning tree of size N - 3 at each of the N - 3 interior positions ((N - 3)^2 middle comparisons total) guarantees realizability."
+      informal: "Let N >= 3. If theta has angles in (0, pi), (T) and a fan at v lying in an open semicircle in the order ord, then for every s != v it is realizable iff the hub tests F(v; s, i, j) vanish and (M) holds for every ordered triple. Every configuration with no three collinear points has an extreme vertex whose fan has such an order. If theta also has fans at all vertices, then the tests F(v; s, i, j) for one s != v, together with the middle comparison U_b <= A_b on the edges of a connected graph joining earlier to later positions at each interior position b, suffice for realizability. At each b such a graph with N - 3 edges exists, giving (N - 3)^2 comparisons in all."
+    - name: "single_point_equations_iff_adjacent_sums"
+      informal: "For every N >= 3 and every reference p_ref with no three collinear points, each vertex has a counterclockwise listing of its N - 1 reference rays, and for every choice of such listings and every table theta (no bounds on theta are assumed) the adjacent-angle sums hold at every vertex iff theta satisfies the signed equations (S) for the chirotope of p_ref."
 
 acknowledgements: "Built on Lean 4 and Mathlib."
