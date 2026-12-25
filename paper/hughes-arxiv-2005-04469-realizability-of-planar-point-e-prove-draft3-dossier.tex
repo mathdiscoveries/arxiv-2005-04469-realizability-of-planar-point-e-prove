@@ -1,0 +1,1882 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.88in,footskip=24pt]{geometry}
+\raggedbottom
+\emergencystretch=3.0em
+\usepackage[no-math,quiet]{fontspec}
+\newfontfamily\leanmono[
+  BoldFont=DejaVuSansMono-Bold.ttf,
+  ItalicFont=DejaVuSansMono-Oblique.ttf,
+  BoldItalicFont=DejaVuSansMono-BoldOblique.ttf,
+  Scale=0.80
+]{DejaVuSansMono.ttf}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,float,xcolor,enumitem,verbatim,fancyvrb,microtype,needspace}
+\AddToHook{env/verbatim/begin}{\microtypesetup{protrusion=false}}
+\AddToHook{env/Verbatim/begin}{\microtypesetup{protrusion=false}}
+\makeatletter
+\RequirePackage{newunicodechar}
+\newfontface\paper@mathglyph{texgyrepagella-math.otf}[Scale=0.86]
+\newfontface\paper@stixglyph{STIXTwoMath-Regular.otf}[Scale=0.86]
+\newcommand*\paper@glyph[2]{\ifmmode\ifcsname setmathfont\endcsname\Uchar"#2\relax\else\text{#1\Uchar"#2\relax}\fi\else{#1\Uchar"#2\relax}\fi}
+\newcommand*\paper@stix[2]{\ifmmode#1{\text{\paper@stixglyph\Uchar"#2\relax}}\else{\paper@stixglyph\Uchar"#2\relax}\fi}
+\newunicodechar{∣}{{\paper@mathglyph ∣}}
+\newunicodechar{∤}{{\paper@mathglyph ∤}}
+\newunicodechar{⟨}{{\paper@mathglyph ⟨}}
+\newunicodechar{⟩}{{\paper@mathglyph ⟩}}
+\newunicodechar{↪}{{\paper@mathglyph ↪}}
+\newunicodechar{↦}{{\paper@mathglyph ↦}}
+\newunicodechar{ℓ}{{\paper@mathglyph ℓ}}
+\newunicodechar{＼}{{\paper@mathglyph ∖}}
+\newunicodechar{／}{/}
+\newunicodechar{ᵃ}{\ifmmode^a\else\textsuperscript{a}\fi}
+\newunicodechar{ᵇ}{\ifmmode^b\else\textsuperscript{b}\fi}
+\newunicodechar{ᶜ}{\ifmmode^c\else\textsuperscript{c}\fi}
+\newunicodechar{ᵈ}{\ifmmode^d\else\textsuperscript{d}\fi}
+\newunicodechar{ᵉ}{\ifmmode^e\else\textsuperscript{e}\fi}
+\newunicodechar{ᶠ}{\ifmmode^f\else\textsuperscript{f}\fi}
+\newunicodechar{ᵍ}{\ifmmode^g\else\textsuperscript{g}\fi}
+\newunicodechar{ʰ}{\ifmmode^h\else\textsuperscript{h}\fi}
+\newunicodechar{ⁱ}{\ifmmode^i\else\textsuperscript{i}\fi}
+\newunicodechar{ʲ}{\ifmmode^j\else\textsuperscript{j}\fi}
+\newunicodechar{ᵏ}{\ifmmode^k\else\textsuperscript{k}\fi}
+\newunicodechar{ˡ}{\ifmmode^l\else\textsuperscript{l}\fi}
+\newunicodechar{ᵐ}{\ifmmode^m\else\textsuperscript{m}\fi}
+\newunicodechar{ⁿ}{\ifmmode^n\else\textsuperscript{n}\fi}
+\newunicodechar{ᵒ}{\ifmmode^o\else\textsuperscript{o}\fi}
+\newunicodechar{ᵖ}{\ifmmode^p\else\textsuperscript{p}\fi}
+\newunicodechar{ʳ}{\ifmmode^r\else\textsuperscript{r}\fi}
+\newunicodechar{ˢ}{\ifmmode^s\else\textsuperscript{s}\fi}
+\newunicodechar{ᵗ}{\ifmmode^t\else\textsuperscript{t}\fi}
+\newunicodechar{ᵘ}{\ifmmode^u\else\textsuperscript{u}\fi}
+\newunicodechar{ᵛ}{\ifmmode^v\else\textsuperscript{v}\fi}
+\newunicodechar{ʷ}{\ifmmode^w\else\textsuperscript{w}\fi}
+\newunicodechar{ˣ}{\ifmmode^x\else\textsuperscript{x}\fi}
+\newunicodechar{ʸ}{\ifmmode^y\else\textsuperscript{y}\fi}
+\newunicodechar{ᶻ}{\ifmmode^z\else\textsuperscript{z}\fi}
+\newunicodechar{ᵀ}{\ifmmode^T\else\textsuperscript{T}\fi}
+\newunicodechar{⁺}{\ifmmode^+\else\textsuperscript{+}\fi}
+\newunicodechar{⁻}{\ifmmode^-\else\textsuperscript{-}\fi}
+\newunicodechar{ᐟ}{\ifmmode\text{\textsuperscript{/}}\else\textsuperscript{/}\fi}
+\newunicodechar{⁄}{/}
+\newunicodechar{∕}{/}
+\newunicodechar{⦃}{\paper@stix\mathopen{2983}}
+\newunicodechar{⦄}{\paper@stix\mathclose{2984}}
+\newunicodechar{⧸}{\paper@stix\mathbin{29F8}}
+\newunicodechar{⧵}{\paper@stix\mathbin{29F5}}
+\newunicodechar{⬝}{\paper@stix\mathbin{2B1D}}
+\newunicodechar{◇}{\paper@stix\mathord{25C7}}
+\newunicodechar{□}{\paper@glyph\paper@mathglyph{25A1}}
+\newunicodechar{⊨}{\paper@glyph\paper@mathglyph{22A8}}
+\newunicodechar{⊩}{\paper@glyph\paper@mathglyph{22A9}}
+\newunicodechar{⊬}{\paper@glyph\paper@mathglyph{22AC}}
+\newunicodechar{⊭}{\paper@glyph\paper@mathglyph{22AD}}
+\newunicodechar{⟦}{\paper@glyph\paper@mathglyph{27E6}}
+\newunicodechar{⟧}{\paper@glyph\paper@mathglyph{27E7}}
+\newunicodechar{⊸}{\paper@glyph\paper@mathglyph{22B8}}
+\newunicodechar{⇓}{\paper@glyph\paper@mathglyph{21D3}}
+\newunicodechar{⇑}{\paper@glyph\paper@mathglyph{21D1}}
+\newunicodechar{⟶}{\paper@glyph\paper@mathglyph{27F6}}
+\newunicodechar{⟺}{\paper@glyph\paper@mathglyph{27FA}}
+\newunicodechar{≾}{\paper@glyph\paper@mathglyph{227E}}
+\newunicodechar{≿}{\paper@glyph\paper@mathglyph{227F}}
+\newunicodechar{⇌}{\paper@glyph\paper@mathglyph{21CC}}
+\newunicodechar{⊻}{\paper@glyph\paper@mathglyph{22BB}}
+\newunicodechar{⋂}{\paper@glyph\paper@mathglyph{22C2}}
+\newunicodechar{⋃}{\paper@glyph\paper@mathglyph{22C3}}
+\newunicodechar{⨅}{\paper@glyph\paper@mathglyph{2A05}}
+\newunicodechar{⨆}{\paper@glyph\paper@mathglyph{2A06}}
+\newunicodechar{ℬ}{\paper@glyph\paper@mathglyph{212C}}
+\newunicodechar{ℰ}{\paper@glyph\paper@mathglyph{2130}}
+\newunicodechar{ℱ}{\paper@glyph\paper@mathglyph{2131}}
+\newunicodechar{ℋ}{\paper@glyph\paper@mathglyph{210B}}
+\newunicodechar{ℐ}{\paper@glyph\paper@mathglyph{2110}}
+\newunicodechar{ℒ}{\paper@glyph\paper@mathglyph{2112}}
+\newunicodechar{∥}{\paper@glyph\paper@mathglyph{2225}}
+\newunicodechar{∼}{\paper@glyph\paper@mathglyph{223C}}
+\newunicodechar{≀}{\paper@glyph\paper@mathglyph{2240}}
+\newunicodechar{≃}{\paper@glyph\paper@mathglyph{2243}}
+\newunicodechar{≄}{\paper@glyph\paper@mathglyph{2244}}
+\newunicodechar{≅}{\paper@glyph\paper@mathglyph{2245}}
+\newunicodechar{≇}{\paper@glyph\paper@mathglyph{2247}}
+\newunicodechar{≈}{\paper@glyph\paper@mathglyph{2248}}
+\newunicodechar{≡}{\paper@glyph\paper@mathglyph{2261}}
+\newunicodechar{≢}{\paper@glyph\paper@mathglyph{2262}}
+\newunicodechar{≪}{\paper@glyph\paper@mathglyph{226A}}
+\newunicodechar{≫}{\paper@glyph\paper@mathglyph{226B}}
+\newunicodechar{≲}{\paper@glyph\paper@mathglyph{2272}}
+\newunicodechar{≳}{\paper@glyph\paper@mathglyph{2273}}
+\newunicodechar{≺}{\paper@glyph\paper@mathglyph{227A}}
+\newunicodechar{≻}{\paper@glyph\paper@mathglyph{227B}}
+\newunicodechar{≼}{\paper@glyph\paper@mathglyph{227C}}
+\newunicodechar{≽}{\paper@glyph\paper@mathglyph{227D}}
+\newunicodechar{⊲}{\paper@glyph\paper@mathglyph{22B2}}
+\newunicodechar{⊳}{\paper@glyph\paper@mathglyph{22B3}}
+\newunicodechar{⊴}{\paper@glyph\paper@mathglyph{22B4}}
+\newunicodechar{⊵}{\paper@glyph\paper@mathglyph{22B5}}
+\newunicodechar{⊎}{\paper@glyph\paper@mathglyph{228E}}
+\newunicodechar{⊓}{\paper@glyph\paper@mathglyph{2293}}
+\newunicodechar{⊔}{\paper@glyph\paper@mathglyph{2294}}
+\newunicodechar{⋊}{\paper@glyph\paper@mathglyph{22CA}}
+\newunicodechar{⋖}{\paper@glyph\paper@mathglyph{22D6}}
+\newunicodechar{⟪}{\paper@glyph\paper@mathglyph{27EA}}
+\newunicodechar{⟫}{\paper@glyph\paper@mathglyph{27EB}}
+\newunicodechar{⟮}{\paper@glyph\paper@mathglyph{27EE}}
+\newunicodechar{⟯}{\paper@glyph\paper@mathglyph{27EF}}
+\newunicodechar{⟹}{\paper@glyph\paper@mathglyph{27F9}}
+\newunicodechar{⪰}{\paper@glyph\paper@mathglyph{2AB0}}
+\newunicodechar{𝒜}{\paper@glyph\paper@mathglyph{1D49C}}
+\newunicodechar{𝒞}{\paper@glyph\paper@mathglyph{1D49E}}
+\newunicodechar{𝒟}{\paper@glyph\paper@mathglyph{1D49F}}
+\newunicodechar{𝒢}{\paper@glyph\paper@mathglyph{1D4A2}}
+\newunicodechar{𝒦}{\paper@glyph\paper@mathglyph{1D4A6}}
+\newunicodechar{𝒩}{\paper@glyph\paper@mathglyph{1D4A9}}
+\newunicodechar{𝒪}{\paper@glyph\paper@mathglyph{1D4AA}}
+\newunicodechar{𝒫}{\paper@glyph\paper@mathglyph{1D4AB}}
+\newunicodechar{𝒮}{\paper@glyph\paper@mathglyph{1D4AE}}
+\newunicodechar{𝒯}{\paper@glyph\paper@mathglyph{1D4AF}}
+\newunicodechar{𝒰}{\paper@glyph\paper@mathglyph{1D4B0}}
+\newunicodechar{𝓝}{\paper@glyph\paper@mathglyph{1D4DD}}
+\newunicodechar{𝓟}{\paper@glyph\paper@mathglyph{1D4DF}}
+\newunicodechar{𝔖}{\paper@glyph\paper@mathglyph{1D516}}
+\newunicodechar{𝔭}{\paper@glyph\paper@mathglyph{1D52D}}
+\newunicodechar{𝔸}{\paper@glyph\paper@mathglyph{1D538}}
+\newunicodechar{𝔽}{\paper@glyph\paper@mathglyph{1D53D}}
+\newunicodechar{𝕂}{\paper@glyph\paper@mathglyph{1D542}}
+\newunicodechar{𝕃}{\paper@glyph\paper@mathglyph{1D543}}
+\newunicodechar{𝕜}{\paper@glyph\paper@mathglyph{1D55C}}
+\newunicodechar{ℕ}{\paper@glyph\paper@mathglyph{2115}}
+\newunicodechar{ℤ}{\paper@glyph\paper@mathglyph{2124}}
+\newunicodechar{ℚ}{\paper@glyph\paper@mathglyph{211A}}
+\newunicodechar{ℝ}{\paper@glyph\paper@mathglyph{211D}}
+\newunicodechar{ℂ}{\paper@glyph\paper@mathglyph{2102}}
+\newunicodechar{∀}{\paper@glyph\paper@mathglyph{2200}}
+\newunicodechar{∃}{\paper@glyph\paper@mathglyph{2203}}
+\newunicodechar{∈}{\paper@glyph\paper@mathglyph{2208}}
+\newunicodechar{∉}{\paper@glyph\paper@mathglyph{2209}}
+\newunicodechar{≤}{\paper@glyph\paper@mathglyph{2264}}
+\newunicodechar{≥}{\paper@glyph\paper@mathglyph{2265}}
+\newunicodechar{≠}{\paper@glyph\paper@mathglyph{2260}}
+\newunicodechar{→}{\paper@glyph\paper@mathglyph{2192}}
+\newunicodechar{↔}{\paper@glyph\paper@mathglyph{2194}}
+\newunicodechar{∧}{\paper@glyph\paper@mathglyph{2227}}
+\newunicodechar{∨}{\paper@glyph\paper@mathglyph{2228}}
+\newunicodechar{⊤}{\paper@glyph\paper@mathglyph{22A4}}
+\newunicodechar{⊥}{\paper@glyph\paper@mathglyph{22A5}}
+\newunicodechar{⊢}{\paper@glyph\paper@mathglyph{22A2}}
+\newunicodechar{⊣}{\paper@glyph\paper@mathglyph{22A3}}
+\newunicodechar{∘}{\paper@glyph\paper@mathglyph{2218}}
+\newunicodechar{⊕}{\paper@glyph\paper@mathglyph{2295}}
+\newunicodechar{⊖}{\paper@glyph\paper@mathglyph{2296}}
+\newunicodechar{⊗}{\paper@glyph\paper@mathglyph{2297}}
+\newunicodechar{⊘}{\paper@glyph\paper@mathglyph{2298}}
+\newunicodechar{⊙}{\paper@glyph\paper@mathglyph{2299}}
+\newunicodechar{⟨}{\paper@glyph\paper@mathglyph{27E8}}
+\newunicodechar{⟩}{\paper@glyph\paper@mathglyph{27E9}}
+\newunicodechar{⌈}{\paper@glyph\paper@mathglyph{2308}}
+\newunicodechar{⌉}{\paper@glyph\paper@mathglyph{2309}}
+\newunicodechar{⌊}{\paper@glyph\paper@mathglyph{230A}}
+\newunicodechar{⌋}{\paper@glyph\paper@mathglyph{230B}}
+\newunicodechar{⊆}{\paper@glyph\paper@mathglyph{2286}}
+\newunicodechar{⊂}{\paper@glyph\paper@mathglyph{2282}}
+\newunicodechar{∩}{\paper@glyph\paper@mathglyph{2229}}
+\newunicodechar{∪}{\paper@glyph\paper@mathglyph{222A}}
+\newunicodechar{∅}{\paper@glyph\paper@mathglyph{2205}}
+\newunicodechar{∑}{\paper@glyph\paper@mathglyph{2211}}
+\newunicodechar{∏}{\paper@glyph\paper@mathglyph{220F}}
+\newunicodechar{∫}{\paper@glyph\paper@mathglyph{222B}}
+\newunicodechar{∬}{\paper@glyph\paper@mathglyph{222C}}
+\newunicodechar{∭}{\paper@glyph\paper@mathglyph{222D}}
+\newunicodechar{∮}{\paper@glyph\paper@mathglyph{222E}}
+\newunicodechar{∂}{\paper@glyph\paper@mathglyph{2202}}
+\newunicodechar{∇}{\paper@glyph\paper@mathglyph{2207}}
+\newunicodechar{∆}{\paper@glyph\paper@mathglyph{2206}}
+\newunicodechar{∞}{\paper@glyph\paper@mathglyph{221E}}
+\newunicodechar{√}{\paper@glyph\paper@mathglyph{221A}}
+\newunicodechar{∝}{\paper@glyph\paper@mathglyph{221D}}
+\newunicodechar{∓}{\paper@glyph\paper@mathglyph{2213}}
+\newunicodechar{∖}{\paper@glyph\paper@mathglyph{2216}}
+\newunicodechar{∗}{\paper@glyph\paper@mathglyph{2217}}
+\newunicodechar{⋅}{\paper@glyph\paper@mathglyph{22C5}}
+\newunicodechar{∄}{\paper@glyph\paper@mathglyph{2204}}
+\newunicodechar{∋}{\paper@glyph\paper@mathglyph{220B}}
+\newunicodechar{⊃}{\paper@glyph\paper@mathglyph{2283}}
+\newunicodechar{⊇}{\paper@glyph\paper@mathglyph{2287}}
+\newunicodechar{⊄}{\paper@glyph\paper@mathglyph{2284}}
+\newunicodechar{⊈}{\paper@glyph\paper@mathglyph{2288}}
+\newunicodechar{←}{\paper@glyph\paper@mathglyph{2190}}
+\newunicodechar{⇒}{\paper@glyph\paper@mathglyph{21D2}}
+\newunicodechar{⇔}{\paper@glyph\paper@mathglyph{21D4}}
+\newunicodechar{ℏ}{\paper@glyph\paper@mathglyph{210F}}
+\newunicodechar{‖}{\paper@glyph\paper@mathglyph{2016}}
+\newunicodechar{′}{\paper@glyph\paper@mathglyph{2032}}
+\newunicodechar{″}{\paper@glyph\paper@mathglyph{2033}}
+\newunicodechar{‴}{\paper@glyph\paper@mathglyph{2034}}
+\newunicodechar{⪯}{\paper@glyph\paper@mathglyph{2AAF}}
+\newunicodechar{⪰}{\paper@glyph\paper@mathglyph{2AB0}}
+\newunicodechar{α}{\paper@glyph\paper@mathglyph{03B1}}
+\newunicodechar{β}{\paper@glyph\paper@mathglyph{03B2}}
+\newunicodechar{γ}{\paper@glyph\paper@mathglyph{03B3}}
+\newunicodechar{δ}{\paper@glyph\paper@mathglyph{03B4}}
+\newunicodechar{ε}{\paper@glyph\paper@mathglyph{03B5}}
+\newunicodechar{ζ}{\paper@glyph\paper@mathglyph{03B6}}
+\newunicodechar{η}{\paper@glyph\paper@mathglyph{03B7}}
+\newunicodechar{θ}{\paper@glyph\paper@mathglyph{03B8}}
+\newunicodechar{ι}{\paper@glyph\paper@mathglyph{03B9}}
+\newunicodechar{κ}{\paper@glyph\paper@mathglyph{03BA}}
+\newunicodechar{λ}{\paper@glyph\paper@mathglyph{03BB}}
+\newunicodechar{μ}{\paper@glyph\paper@mathglyph{03BC}}
+\newunicodechar{ν}{\paper@glyph\paper@mathglyph{03BD}}
+\newunicodechar{ξ}{\paper@glyph\paper@mathglyph{03BE}}
+\newunicodechar{π}{\paper@glyph\paper@mathglyph{03C0}}
+\newunicodechar{ρ}{\paper@glyph\paper@mathglyph{03C1}}
+\newunicodechar{σ}{\paper@glyph\paper@mathglyph{03C3}}
+\newunicodechar{τ}{\paper@glyph\paper@mathglyph{03C4}}
+\newunicodechar{υ}{\paper@glyph\paper@mathglyph{03C5}}
+\newunicodechar{φ}{\paper@glyph\paper@mathglyph{03C6}}
+\newunicodechar{χ}{\paper@glyph\paper@mathglyph{03C7}}
+\newunicodechar{ψ}{\paper@glyph\paper@mathglyph{03C8}}
+\newunicodechar{ω}{\paper@glyph\paper@mathglyph{03C9}}
+\newunicodechar{₀}{\ifmmode_0\else{\leanmono\Uchar"2080}\fi}
+\newunicodechar{₁}{\ifmmode_1\else{\leanmono\Uchar"2081}\fi}
+\newunicodechar{₂}{\ifmmode_2\else{\leanmono\Uchar"2082}\fi}
+\newunicodechar{₃}{\ifmmode_3\else{\leanmono\Uchar"2083}\fi}
+\newunicodechar{₄}{\ifmmode_4\else{\leanmono\Uchar"2084}\fi}
+\newunicodechar{₅}{\ifmmode_5\else{\leanmono\Uchar"2085}\fi}
+\newunicodechar{₆}{\ifmmode_6\else{\leanmono\Uchar"2086}\fi}
+\newunicodechar{₇}{\ifmmode_7\else{\leanmono\Uchar"2087}\fi}
+\newunicodechar{₈}{\ifmmode_8\else{\leanmono\Uchar"2088}\fi}
+\newunicodechar{₉}{\ifmmode_9\else{\leanmono\Uchar"2089}\fi}
+\newunicodechar{⁰}{\ifmmode^0\else\textsuperscript{0}\fi}
+\newunicodechar{⁴}{\ifmmode^4\else\textsuperscript{4}\fi}
+\newunicodechar{⁵}{\ifmmode^5\else\textsuperscript{5}\fi}
+\newunicodechar{⁶}{\ifmmode^6\else\textsuperscript{6}\fi}
+\newunicodechar{⁷}{\ifmmode^7\else\textsuperscript{7}\fi}
+\newunicodechar{⁸}{\ifmmode^8\else\textsuperscript{8}\fi}
+\newunicodechar{⁹}{\ifmmode^9\else\textsuperscript{9}\fi}
+\AtBeginDocument{\newunicodechar{†}{\ifmmode\dagger\else{\paper@mathglyph\Uchar"2020\relax}\fi}}
+\newunicodechar{ₗ}{\ifmmode_l\else{\leanmono\Uchar"2097}\fi}
+\newunicodechar{ᵥ}{\ifmmode_v\else{\leanmono\Uchar"1D65}\fi}
+\AtBeginDocument{\newunicodechar{¹}{\ifmmode\text{\textsuperscript{1}}\else\textsuperscript{1}\fi}}
+\AtBeginDocument{\newunicodechar{²}{\ifmmode\text{\textsuperscript{2}}\else\textsuperscript{2}\fi}}
+\AtBeginDocument{\newunicodechar{Φ}{\paper@glyph\paper@mathglyph{03A6}}}
+\AtBeginDocument{\newunicodechar{Ψ}{\paper@glyph\paper@mathglyph{03A8}}}
+\makeatother
+\usepackage[
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+]{hyperref}
+\pdfstringdefDisableCommands{%
+  \def\allowbreak{}%
+  \def\_{\string_}%
+  \def\textunderscore{\string_}%
+  \def\textasciicircum{\string^}%
+  \def\textasciitilde{\string~}%
+}
+\hypersetup{
+  pdftitle={Companion Verification Dossier: Planar Angle Realizability on Fixed Branches and from a Single Fan},
+  pdfauthor={Tyler B. Hughes},
+  pdfsubject={Lean 4 Formal Verification Dossier (PlanarAngleRealizability)},
+  pdfkeywords={planar angle realizability, sine-law constraints, chirotopes, single-fan criteria, cycle space, Lean 4 formalization}
+}
+\def\UrlBreaks{\do\/\do-\do.\do_}
+\def\UrlNoBreaks{\do\:}
+
+\definecolor{navy}{HTML}{1B4F72}
+
+\makeatletter
+\@secpenalty=0
+\@itempenalty=0
+\@beginparpenalty=0
+\@endparpenalty=0
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.8ex \@plus 0.4ex \@minus 0.2ex}%
+  {0.8ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {1.3ex \@plus 0.3ex \@minus 0.2ex}%
+  {0.5ex \@plus 0.2ex}%
+  {\normalfont\normalsize\bfseries}}
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \centering\footnotesize\textsc{#1{#2.}}\enspace #3\endgraf\vskip\baselineskip}%
+  \hss}}}
+\makeatother
+
+\DefineVerbatimEnvironment{leancode}{Verbatim}{
+  fontsize=\scriptsize,
+  formatcom=\leanmono\microtypesetup{protrusion=false},
+  frame=leftline,
+  framerule=0.8pt,
+  framesep=6pt,
+  xleftmargin=4pt
+}
+
+\title[Verification Dossier: Planar angle realizability and sharp...]{Companion Verification Dossier:\\Planar Angle Realizability on Fixed Branches and from a Single Fan}
+\author{Tyler B.\ Hughes}
+\date{December 23, 2026}
+\thanks{Technical supplement to \emph{Planar Angle Realizability on Fixed Branches and from a Single Fan}. Provides verbatim Lean~4 definitions, verbatim theorem signatures, semantic domain-guard notes, and module SHA-256 provenance. Companion archive: \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}.}
+
+\begin{document}
+\maketitle
+
+\section{Overview and Verification Provenance}
+
+This dossier accompanies \emph{Planar Angle Realizability on Fixed Branches and from a Single Fan} and provides the full human-auditable Lean~4 interface extracted directly from the pinned formalization files so that readers can inspect every core definition, theorem signature, domain guard, and module checksum without interrupting the main mathematical exposition.
+
+\begin{sloppypar}
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+\raggedright
+\item \textbf{Toolchain and library:} \texttt{leanprover/lean4:v4.35.0}; library \texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability} ($12$ proof-library Lean files and \texttt{Solution.lean} audited; $1$ unimported comparator statement stub excluded), $225$ audited declarations in the sealed snapshot; zero \texttt{sorry} in the proof library, zero \texttt{native\_decide}, zero custom axioms.
+\item \textbf{Axioms used:} Standard Lean~4 kernel axioms only: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\item \textbf{Claim coverage:} Main results: $9$ of $9$ in pure-kernel Lean~4; Abstract claims: $9$ of $9$; All tracked proved claims: $10$ of $10$.
+\item \textbf{Declaration/axiom transcript entrypoint:} \texttt{lake build} \texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability} \texttt{\&\&} \texttt{lake env lean} \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Verify.lean}. See the standalone \texttt{README.md} for the \texttt{lake build} and \texttt{Sanity} witness commands; no Palomar record or comparator replay is recorded yet.
+\item \textbf{Companion page and verification archive:} \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}
+\item \textbf{Verification status:} Independent kernel replay: sealed. Statement audit: 10/10 exact (automated check only). Witness module (Sanity.lean via PlanarAngleRealizability/receipt.json): 7 of 7 binder-inhabitation checks checked by the kernel build.
+\item \textbf{AI and review status:} AI systems generated and checked the formalization and generated this dossier. No human mathematician has yet refereed the proof.
+\end{itemize}
+\end{sloppypar}
+
+\section{Verbatim Lean~4 Definitions}
+
+Extracted verbatim from the pinned Lean~4 sources in native Unicode syntax ($76$ definitions, grouped by source module) for direct statement-fidelity comparison against the main paper.
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsRealizable (PlanarAngleRealizability/Defs.lean:101-102)
+def IsRealizable {N : ℕ} (θ : AngleData N) : Prop :=
+  ∃ p : Fin N → ℝ × ℝ, Realizes p θ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.Realizes (PlanarAngleRealizability/Defs.lean:97-98)
+def Realizes {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : AngleData N) : Prop :=
+  NoThreeCollinear p ∧ realizedTable p = θ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.realizedTable (PlanarAngleRealizability/Defs.lean:93-94)
+noncomputable def realizedTable {N : ℕ} (p : Fin N → ℝ × ℝ) : AngleData N :=
+  fun t => realizedAngle p t.1.1 t.1.2.1 t.1.2.2
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.realizedAngle (PlanarAngleRealizability/Defs.lean:58-61)
+noncomputable def realizedAngle {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) : ℝ :=
+  Real.arccos
+    (dot2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) /
+      (norm2 (sub2 (p j) (p i)) * norm2 (sub2 (p k) (p i))))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.norm2 (PlanarAngleRealizability/Defs.lean:48-49)
+noncomputable def norm2 (u : ℝ × ℝ) : ℝ :=
+  Real.sqrt (normSq2 u)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.normSq2 (PlanarAngleRealizability/Defs.lean:44-45)
+def normSq2 (u : ℝ × ℝ) : ℝ :=
+  u.1 ^ 2 + u.2 ^ 2
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.sub2 (PlanarAngleRealizability/Defs.lean:32-33)
+def sub2 (a b : ℝ × ℝ) : ℝ × ℝ :=
+  (a.1 - b.1, a.2 - b.2)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.dot2 (PlanarAngleRealizability/Defs.lean:36-37)
+def dot2 (u v : ℝ × ℝ) : ℝ :=
+  u.1 * v.1 + u.2 * v.2
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.AngleTriple (PlanarAngleRealizability/Defs.lean:72-73)
+abbrev AngleTriple (N : ℕ) :=
+  {t : Fin N × Fin N × Fin N // t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 < t.2.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.AngleData (PlanarAngleRealizability/Defs.lean:76)
+abbrev AngleData (N : ℕ) := AngleTriple N → ℝ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.NoThreeCollinear (PlanarAngleRealizability/Defs.lean:53-55)
+def NoThreeCollinear {N : ℕ} (p : Fin N → ℝ × ℝ) : Prop :=
+  ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+    det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) ≠ 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.det2 (PlanarAngleRealizability/Defs.lean:40-41)
+def det2 (u v : ℝ × ℝ) : ℝ :=
+  u.1 * v.2 - u.2 * v.1
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsAltSign (PlanarAngleRealizability/Defs.lean:121-124)
+def IsAltSign {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) : Prop :=
+  (∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → χ i j k = 1 ∨ χ i j k = -1) ∧
+  (∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → χ i k j = -χ i j k) ∧
+  (∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → χ j k i = χ i j k)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SimilarConfigs (PlanarAngleRealizability/Defs.lean:65-69)
+def SimilarConfigs {N : ℕ} (p q : Fin N → ℝ × ℝ) : Prop :=
+  ∃ (t : ℝ × ℝ) (lam : ℝ) (Q : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)),
+    0 < lam ∧
+    (∀ u v : ℝ × ℝ, dot2 (Q u) (Q v) = dot2 u v) ∧
+    ∀ i : Fin N, q i = (t.1 + lam * (Q (p i)).1, t.2 + lam * (Q (p i)).2)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.sineRatioProd (PlanarAngleRealizability/Defs.lean:214-217)
+noncomputable def sineRatioProd {N : ℕ} (θ : AngleData N) (a b c d' : Fin N) : ℝ :=
+  (Real.sin (angleAt θ b a c) / Real.sin (angleAt θ b a d')) *
+  (Real.sin (angleAt θ c a d') / Real.sin (angleAt θ c a b)) *
+  (Real.sin (angleAt θ d' a b) / Real.sin (angleAt θ d' a c)) - 1
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.angleAt (PlanarAngleRealizability/Defs.lean:79-86)
+def angleAt {N : ℕ} (θ : AngleData N) (i j k : Fin N) : ℝ :=
+  if h : i ≠ j ∧ i ≠ k ∧ j ≠ k then
+    if hlt : j < k then
+      θ ⟨(i, j, k), h.1, h.2.1, hlt⟩
+    else
+      θ ⟨(i, k, j), h.2.1, h.1, lt_of_le_of_ne (not_lt.mp hlt) h.2.2.symm⟩
+  else
+    0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.chirotope (PlanarAngleRealizability/Defs.lean:115-118)
+noncomputable def chirotope {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) : ℝ :=
+  if 0 < det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) then 1
+  else if det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) < 0 then -1
+  else 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesLinear (PlanarAngleRealizability/Defs.lean:146-148)
+def SatisfiesLinear {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N)
+    (θ : AngleData N) : Prop :=
+  SatisfiesS χ θ ∧ SatisfiesTr r θ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesTr (PlanarAngleRealizability/Defs.lean:141-143)
+def SatisfiesTr {N : ℕ} (r : Fin N) (θ : AngleData N) : Prop :=
+  ∀ j k : Fin N, j ≠ r → k ≠ r → j ≠ k →
+    angleAt θ r j k + angleAt θ j r k + angleAt θ k r j = Real.pi
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesS (PlanarAngleRealizability/Defs.lean:127-133)
+def SatisfiesS {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (θ : AngleData N) : Prop :=
+  ∀ i j k l : Fin N, i ≠ j → i ≠ k → i ≠ l → j < k → k < l →
+    let cjk := χ i j k
+    let ckl := χ i k l
+    let clj := χ i l j
+    cjk * angleAt θ i j k + ckl * angleAt θ i k l + clj * angleAt θ i l j =
+      if cjk = ckl ∧ ckl = clj then 2 * Real.pi * cjk else 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsValidAngleData (PlanarAngleRealizability/Defs.lean:89-90)
+def IsValidAngleData {N : ℕ} (θ : AngleData N) : Prop :=
+  ∀ t : AngleTriple N, 0 < θ t ∧ θ t < Real.pi
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsValidQuadOrdering (PlanarAngleRealizability/Defs.lean:338-344)
+def IsValidQuadOrdering {N : ℕ}
+    (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N) : Prop :=
+  ∀ q : QuadIdx N,
+    let t := ord q
+    t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2.1 ∧ t.1 ≠ t.2.2.2 ∧
+    t.2.1 ≠ t.2.2.1 ∧ t.2.1 ≠ t.2.2.2 ∧ t.2.2.1 ≠ t.2.2.2 ∧
+    ({t.1, t.2.1, t.2.2.1, t.2.2.2} : Finset (Fin N)) = {q.1.1, q.1.2.1,
+        q.1.2.2.1, q.1.2.2.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.QuadIdx (PlanarAngleRealizability/Defs.lean:235-237)
+abbrev QuadIdx (N : ℕ) :=
+  {q : Fin N × Fin N × Fin N × Fin N //
+    q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.cycleSpaceW (PlanarAngleRealizability/Defs.lean:375-376)
+def cycleSpaceW {N : ℕ} (o : Fin N) : Submodule ℝ (WEdge o → ℝ) :=
+  LinearMap.ker (incMapW o)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.incMapW (PlanarAngleRealizability/Defs.lean:356-372)
+def incMapW {N : ℕ} (o : Fin N) :
+    (WEdge o → ℝ) →ₗ[ℝ] ({i : Fin N // i ≠ o} → ℝ) where
+  toFun f v :=
+    ∑ e : WEdge o,
+      (if e.1.2 = v.1 then (1 : ℝ) else if e.1.1 = v.1 then -1 else 0) * f e
+  map_add' f g :=
+    funext fun v =>
+      (Finset.sum_congr rfl fun e _ =>
+        mul_add (if e.1.2 = v.1 then (1 : ℝ) else if e.1.1 = v.1 then -1 else 0) (f e)
+            (g e)).trans
+        Finset.sum_add_distrib
+  map_smul' c f :=
+    funext fun v =>
+      (Finset.sum_congr rfl fun e _ =>
+        mul_left_comm (if e.1.2 = v.1 then (1 : ℝ) else if e.1.1 = v.1 then -1 else 0) c
+            (f e)).trans
+        (Finset.mul_sum Finset.univ
+          (fun e : WEdge o =>
+            (if e.1.2 = v.1 then (1 : ℝ) else if e.1.1 = v.1 then -1 else 0) * f e) c).symm
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.WEdge (PlanarAngleRealizability/Defs.lean:347-348)
+abbrev WEdge {N : ℕ} (o : Fin N) :=
+  {e : Fin N × Fin N // e.1 ≠ o ∧ e.2 ≠ o ∧ e.1 < e.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.triBoundaryW (PlanarAngleRealizability/Defs.lean:379-384)
+def triBoundaryW {N : ℕ} (o : Fin N) (t : WTri o) : WEdge o → ℝ :=
+  fun e =>
+    if e.1 = (t.1.1, t.1.2.1) then 1
+    else if e.1 = (t.1.2.1, t.1.2.2) then 1
+    else if e.1 = (t.1.1, t.1.2.2) then -1
+    else 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.WTri (PlanarAngleRealizability/Defs.lean:351-353)
+abbrev WTri {N : ℕ} (o : Fin N) :=
+  {t : Fin N × Fin N × Fin N //
+    t.1 ≠ o ∧ t.2.1 ≠ o ∧ t.2.2 ≠ o ∧ t.1 < t.2.1 ∧ t.2.1 < t.2.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.sineLogF (PlanarAngleRealizability/Defs.lean:224-225)
+noncomputable def sineLogF {N : ℕ} (θ : AngleData N) (a b c d' : Fin N) : ℝ :=
+  sineLogY θ a b c + sineLogY θ a c d' + sineLogY θ a d' b
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.sineLogY (PlanarAngleRealizability/Defs.lean:220-221)
+noncomputable def sineLogY {N : ℕ} (θ : AngleData N) (a b c : Fin N) : ℝ :=
+  Real.log (Real.sin (angleAt θ b a c)) - Real.log (Real.sin (angleAt θ c a b))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesT (PlanarAngleRealizability/Defs.lean:136-138)
+def SatisfiesT {N : ℕ} (θ : AngleData N) : Prop :=
+  ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+    angleAt θ i j k + angleAt θ j i k + angleAt θ k i j = Real.pi
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.LinearHomSpace (PlanarAngleRealizability/Defs.lean:151-211)
+def LinearHomSpace {N : ℕ} (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N) :
+    Submodule ℝ (AngleData N) where
+  carrier :=
+    {δ : AngleData N |
+      (∀ i j k l : Fin N, i ≠ j → i ≠ k → i ≠ l → j < k → k < l →
+        χ i j k * angleAt δ i j k + χ i k l * angleAt δ i k l +
+          χ i l j * angleAt δ i l j = 0) ∧
+      (∀ j k : Fin N, j ≠ r → k ≠ r → j ≠ k →
+        angleAt δ r j k + angleAt δ j r k + angleAt δ k r j = 0)}
+  zero_mem' :=
+    let az (i j k : Fin N) : angleAt (0 : AngleData N) i j k = 0 :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => (dif_pos h).trans (dite (j < k) (fun hjk => dif_pos hjk)
+            (fun hjk => dif_neg hjk)))
+        (fun h => dif_neg h)
+    ⟨fun i j k l _ _ _ _ _ =>
+      ((congrArg₂ (· + ·) (congrArg₂ (· + ·) ((congrArg (χ i j k * ·) (az i j k)).trans
+          (mul_zero _))
+        ((congrArg (χ i k l * ·) (az i k l)).trans (mul_zero _)))
+        ((congrArg (χ i l j * ·) (az i l j)).trans (mul_zero _))).trans
+        (congrArg (· + (0 : ℝ)) (zero_add (0 : ℝ)))).trans (zero_add (0 : ℝ)),
+     fun j k _ _ _ =>
+      ((congrArg₂ (· + ·) (congrArg₂ (· + ·) (az r j k) (az j r k)) (az k r j)).trans
+        (congrArg (· + (0 : ℝ)) (zero_add (0 : ℝ)))).trans (zero_add (0 : ℝ))⟩
+  add_mem' := fun {a b} ha hb =>
+    let aa (i j k : Fin N) : angleAt (a + b) i j k = angleAt a i j k + angleAt b i j k :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => dite (j < k)
+          (fun hjk => (show angleAt (a + b) i j k = (a + b) ⟨(i, j, k), h.1, h.2.1,
+              hjk⟩ from (dif_pos h).trans (dif_pos hjk)).trans
+            (congrArg₂ (· + ·) (show angleAt a i j k = _ from (dif_pos h).trans
+                (dif_pos hjk)).symm
+              (show angleAt b i j k = _ from (dif_pos h).trans (dif_pos hjk)).symm))
+          (fun hjk => (show angleAt (a + b) i j k = (a + b) ⟨(i, k, j), h.2.1, h.1,
+              lt_of_le_of_ne (not_lt.mp hjk) h.2.2.symm⟩ from (dif_pos h).trans
+              (dif_neg hjk)).trans
+            (congrArg₂ (· + ·) (show angleAt a i j k = _ from (dif_pos h).trans
+                (dif_neg hjk)).symm
+              (show angleAt b i j k = _ from (dif_pos h).trans (dif_neg hjk)).symm)))
+        (fun h => (dif_neg h).trans ((zero_add (0 : ℝ)).symm.trans (congrArg₂ (· + ·)
+            (show angleAt a i j k = 0 from dif_neg h).symm (show angleAt b i j k = 0 from
+            dif_neg h).symm)))
+    ⟨fun i j k l hij hik hil hjk hkl =>
+      (((((congrArg₂ (· + ·) (congrArg₂ (· + ·) ((congrArg (χ i j k * ·) (aa i j k)).trans
+          (mul_add _ _ _))
+        ((congrArg (χ i k l * ·) (aa i k l)).trans (mul_add _ _ _)))
+        ((congrArg (χ i l j * ·) (aa i l j)).trans (mul_add _ _ _))).trans
+        (congrArg (· + _) (add_add_add_comm _ _ _ _))).trans (add_add_add_comm _
+            _ _ _)).trans
+        (congrArg₂ (· + ·) (ha.1 i j k l hij hik hil hjk hkl) (hb.1 i j k l hij hik hil hjk
+            hkl))).trans (zero_add (0 : ℝ))),
+     fun j k hjr hkr hjk =>
+      (((((congrArg₂ (· + ·) (congrArg₂ (· + ·) (aa r j k) (aa j r k)) (aa k r j)).trans
+        (congrArg (· + _) (add_add_add_comm _ _ _ _))).trans (add_add_add_comm _
+            _ _ _)).trans
+        (congrArg₂ (· + ·) (ha.2 j k hjr hkr hjk) (hb.2 j k hjr hkr hjk))).trans
+            (zero_add (0 : ℝ)))⟩
+  smul_mem' := fun c {a} ha =>
+    let as (i j k : Fin N) : angleAt (c • a) i j k = c * angleAt a i j k :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => (dif_pos h).trans ((dite (j < k)
+          (fun hjk => (dif_pos hjk).trans (congrArg (c * ·) (dif_pos hjk).symm))
+          (fun hjk => (dif_neg hjk).trans (congrArg (c * ·) (dif_neg hjk).symm))).trans
+          (congrArg (c * ·) (show angleAt a i j k = _ from dif_pos h).symm)))
+        (fun h => (dif_neg h).trans ((mul_zero c).symm.trans (congrArg (c * ·)
+            (show angleAt a i j k = 0 from dif_neg h).symm)))
+    ⟨fun i j k l hij hik hil hjk hkl =>
+      ((((congrArg₂ (· + ·) (congrArg₂ (· + ·) ((congrArg (χ i j k * ·) (as i j k)).trans
+          (mul_left_comm _ _ _))
+        ((congrArg (χ i k l * ·) (as i k l)).trans (mul_left_comm _ _ _)))
+        ((congrArg (χ i l j * ·) (as i l j)).trans (mul_left_comm _ _ _))).trans
+        (congrArg (· + _) (mul_add c _ _).symm)).trans (mul_add c _ _).symm).trans
+        ((congrArg (c * ·) (ha.1 i j k l hij hik hil hjk hkl)).trans (mul_zero c))),
+     fun j k hjr hkr hjk =>
+      ((((congrArg₂ (· + ·) (congrArg₂ (· + ·) (as r j k) (as j r k)) (as k r j)).trans
+        (congrArg (· + _) (mul_add c _ _).symm)).trans (mul_add c _ _).symm).trans
+        ((congrArg (c * ·) (ha.2 j k hjr hkr hjk)).trans (mul_zero c)))⟩
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.witnessTablePi6 (PlanarAngleRealizability/Defs.lean:554-570)
+noncomputable def witnessTablePi6 : AngleData 4 :=
+  fun t =>
+    let unit := Real.pi / 6
+    match t.1.1.1, t.1.2.1.1, t.1.2.2.1 with
+    | 0, 1, 2 => 1 * unit
+    | 0, 1, 3 => 2 * unit
+    | 0, 2, 3 => 1 * unit
+    | 1, 0, 2 => 2 * unit
+    | 1, 0, 3 => 1 * unit
+    | 1, 2, 3 => 3 * unit
+    | 2, 0, 1 => 3 * unit
+    | 2, 0, 3 => 1 * unit
+    | 2, 1, 3 => 2 * unit
+    | 3, 0, 1 => 3 * unit
+    | 3, 0, 2 => 4 * unit
+    | 3, 1, 2 => 1 * unit
+    | _, _, _ => 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesBranchCode4
+-- (PlanarAngleRealizability/Defs.lean:463-466)
+def SatisfiesBranchCode4 (code : BranchCode4) (θ : AngleData 4) : Prop :=
+  ∀ i : Fin 4,
+    (∑ j : Fin 4, offDiagAngle4 θ i j) =
+      if code i = i then 2 * Real.pi else 2 * offDiagAngle4 θ i (code i)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.offDiagAngle4 (PlanarAngleRealizability/Defs.lean:456-460)
+def offDiagAngle4 (θ : AngleData 4) (i j : Fin 4) : ℝ :=
+  if i = j then 0
+  else
+    let others := (Finset.univ.erase i).erase j
+    ∑ k ∈ others, ∑ l ∈ others, if k < l then angleAt θ i k l else 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.BranchCode4 (PlanarAngleRealizability/Defs.lean:453)
+abbrev BranchCode4 := Fin 4 → Fin 4
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SameCircularOrders (PlanarAngleRealizability/Defs.lean:586-588)
+def SameCircularOrders {N : ℕ} (p q : Fin N → ℝ × ℝ) : Prop :=
+  ∀ i a b c : Fin N, i ≠ a → i ≠ b → i ≠ c → a ≠ b → a ≠ c → b ≠ c →
+    (IsCCWTripleAt p i a b c ↔ IsCCWTripleAt q i a b c)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsCCWTripleAt (PlanarAngleRealizability/Defs.lean:582-583)
+def IsCCWTripleAt {N : ℕ} (p : Fin N → ℝ × ℝ) (i a b c : Fin N) : Prop :=
+  0 < chirotope p i a b + chirotope p i b c + chirotope p i c a
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.twinConfig2 (PlanarAngleRealizability/Defs.lean:577-578)
+def twinConfig2 : Fin 4 → ℝ × ℝ :=
+  ![(0, 0), (0, 9), (3, 3), (9, 0)]
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.twinConfig1 (PlanarAngleRealizability/Defs.lean:573-574)
+def twinConfig1 : Fin 4 → ℝ × ℝ :=
+  ![(0, 0), (9, 0), (0, 9), (3, 3)]
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.RealizableInDim (PlanarAngleRealizability/Defs.lean:105-112)
+def RealizableInDim {N : ℕ} (d : ℕ) (θ : AngleData N) : Prop :=
+  ∃ p : Fin N → (Fin d → ℝ),
+    ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      let dot := ∑ m : Fin d, (p j m - p i m) * (p k m - p i m)
+      let nj := ∑ m : Fin d, (p j m - p i m) ^ 2
+      let nk := ∑ m : Fin d, (p k m - p i m) ^ 2
+      dot ^ 2 < nj * nk ∧
+      Real.arccos (dot / (Real.sqrt nj * Real.sqrt nk)) = angleAt θ i j k
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.fixedFanTable (PlanarAngleRealizability/Defs.lean:412-443)
+noncomputable def fixedFanTable {N : ℕ} (o : Fin N) (θ₀ : AngleData N)
+    (u : FixedFanCoord o → ℝ) : AngleData N :=
+  fun t =>
+    let a := t.1.1
+    let b := t.1.2.1
+    let c := t.1.2.2
+    if ha : a = o then
+      θ₀ t
+    else if hb : b = o then
+      have hco : c ≠ o := fun h => ne_of_lt t.2.2.2 (hb.trans h.symm)
+      if hlt : a < c then
+        u (Sum.inl ⟨(a, c), ha, hco, hlt⟩)
+      else
+        Real.pi - angleAt θ₀ o c a -
+          u (Sum.inl ⟨(c, a), hco, ha, lt_of_le_of_ne (not_lt.mp hlt) t.2.2.1.symm⟩)
+    else if hc : c = o then
+      if hlt : a < b then
+        u (Sum.inl ⟨(a, b), ha, hb, hlt⟩)
+      else
+        Real.pi - angleAt θ₀ o b a -
+          u (Sum.inl ⟨(b, a), hb, ha, lt_of_le_of_ne (not_lt.mp hlt) t.2.1.symm⟩)
+    else
+      if h1 : a < b then
+        u (Sum.inr (⟨(a, b, c), ha, hb, hc, h1, t.2.2.2⟩, 0))
+      else if h2 : a < c then
+        u (Sum.inr (⟨(b, a, c), hb, ha, hc, lt_of_le_of_ne (not_lt.mp h1)
+            t.2.1.symm, h2⟩, 1))
+      else
+        Real.pi -
+          u (Sum.inr (⟨(b, c, a), hb, hc, ha, t.2.2.2,
+            lt_of_le_of_ne (not_lt.mp h2) t.2.2.1.symm⟩, 0)) -
+          u (Sum.inr (⟨(b, c, a), hb, hc, ha, t.2.2.2,
+            lt_of_le_of_ne (not_lt.mp h2) t.2.2.1.symm⟩, 1))
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.FixedFanCoord (PlanarAngleRealizability/Defs.lean:399)
+abbrev FixedFanCoord {N : ℕ} (o : Fin N) := WEdge o ⊕ (WTri o × Fin 2)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.FixedFanOpenDomain (PlanarAngleRealizability/Defs.lean:402-408)
+def FixedFanOpenDomain {N : ℕ} (o : Fin N) (θ₀ : AngleData N) :
+    Set (FixedFanCoord o → ℝ) :=
+  {u |
+    (∀ e : WEdge o, 0 < u (Sum.inl e) ∧ u (Sum.inl e) < Real.pi - angleAt θ₀ o e.1.1 e.1.2)
+        ∧
+    (∀ t : WTri o,
+      0 < u (Sum.inr (t, 0)) ∧ 0 < u (Sum.inr (t, 1)) ∧
+      u (Sum.inr (t, 0)) + u (Sum.inr (t, 1)) < Real.pi)}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.toFixedFanCoord (PlanarAngleRealizability/Defs.lean:446-449)
+def toFixedFanCoord {N : ℕ} (o : Fin N) (θ : AngleData N) : FixedFanCoord o → ℝ
+  | Sum.inl e => angleAt θ e.1.1 o e.1.2
+  | Sum.inr (t, 0) => angleAt θ t.1.1 t.1.2.1 t.1.2.2
+  | Sum.inr (t, 1) => angleAt θ t.1.2.1 t.1.1 t.1.2.2
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.testRank (PlanarAngleRealizability/Defs.lean:314-315)
+noncomputable def testRank {N : ℕ} (Q : Finset (HubSpec N)) : ℕ :=
+  Module.finrank ℝ (Submodule.span ℝ (hubRow '' (Q : Set (HubSpec N))))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.hubRow (PlanarAngleRealizability/Defs.lean:306-311)
+def hubRow {N : ℕ} (h : HubSpec N) : TriCoord N → ℝ :=
+  let t := hubTuple h
+  fun coord =>
+    yCoeff t.1 t.2.1 t.2.2.1 coord +
+    yCoeff t.1 t.2.2.1 t.2.2.2 coord +
+    yCoeff t.1 t.2.2.2 t.2.1 coord
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.yCoeff (PlanarAngleRealizability/Defs.lean:291-303)
+def yCoeff {N : ℕ} (a b c : Fin N) (coord : TriCoord N) : ℝ :=
+  let i := coord.1.1.1
+  let j := coord.1.1.2.1
+  let k := coord.1.1.2.2
+  if (a = i ∨ a = j ∨ a = k) ∧ (b = i ∨ b = j ∨ b = k) ∧ (c = i ∨ c = j ∨ c = k) ∧
+     a ≠ b ∧ a ≠ c ∧ b ≠ c then
+    let pos_b : ℝ :=
+      if coord.2 = 0 then (if b = i then 1 else 0) else (if b = j then 1 else 0)
+    let pos_c : ℝ :=
+      if coord.2 = 0 then (if c = i then 1 else 0) else (if c = j then 1 else 0)
+    pos_b - pos_c
+  else
+    0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.TriIdx (PlanarAngleRealizability/Defs.lean:231-232)
+abbrev TriIdx (N : ℕ) :=
+  {t : Fin N × Fin N × Fin N // t.1 < t.2.1 ∧ t.2.1 < t.2.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.TriCoord (PlanarAngleRealizability/Defs.lean:242)
+abbrev TriCoord (N : ℕ) := TriIdx N × Fin 2
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.hubTuple (PlanarAngleRealizability/Defs.lean:278-287)
+def hubTuple {N : ℕ} (h : HubSpec N) : Fin N × Fin N × Fin N × Fin N :=
+  let v0 := h.1.1.1
+  let v1 := h.1.1.2.1
+  let v2 := h.1.1.2.2.1
+  let v3 := h.1.1.2.2.2
+  match h.2 with
+  | ⟨0, _⟩ => (v0, v1, v2, v3)
+  | ⟨1, _⟩ => (v1, v0, v2, v3)
+  | ⟨2, _⟩ => (v2, v0, v1, v3)
+  | ⟨3, _⟩ => (v3, v0, v1, v2)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.HubSpec (PlanarAngleRealizability/Defs.lean:275)
+abbrev HubSpec (N : ℕ) := QuadIdx N × Fin 4
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.PassesHubSpec (PlanarAngleRealizability/Defs.lean:318-320)
+def PassesHubSpec {N : ℕ} (θ : AngleData N) (h : HubSpec N) : Prop :=
+  let t := hubTuple h
+  sineLogF θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.logSineDiffVec (PlanarAngleRealizability/Defs.lean:263-271)
+noncomputable def logSineDiffVec {N : ℕ} (θ : AngleData N) : TriCoord N → ℝ :=
+  fun c =>
+    let i := c.1.1.1
+    let j := c.1.1.2.1
+    let k := c.1.1.2.2
+    if c.2 = 0 then
+      Real.log (Real.sin (angleAt θ i j k)) - Real.log (Real.sin (angleAt θ k i j))
+    else
+      Real.log (Real.sin (angleAt θ j i k)) - Real.log (Real.sin (angleAt θ k i j))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SingleFanAssumptions
+-- (PlanarAngleRealizability/Defs.lean:393-394)
+def SingleFanAssumptions {N : ℕ} (o : Fin N) (θ : AngleData N) : Prop :=
+  IsValidAngleData θ ∧ SatisfiesT θ ∧ HasFan θ o
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.HasFan (PlanarAngleRealizability/Defs.lean:387-390)
+def HasFan {N : ℕ} (θ : AngleData N) (i : Fin N) : Prop :=
+  ∃ u : {j : Fin N // j ≠ i} → ℝ × ℝ,
+    (∀ j, normSq2 (u j) = 1) ∧
+    (∀ j k, j ≠ k → dot2 (u j) (u k) = Real.cos (angleAt θ i j.1 k.1))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.explicitBasisHubs (PlanarAngleRealizability/Defs.lean:325-334)
+def explicitBasisHubs {N : ℕ} (o s : Fin N) : Finset (HubSpec N) :=
+  Finset.univ.filter fun h =>
+    let t := hubTuple h
+    let a := t.1
+    let b := t.2.1
+    let c := t.2.2.1
+    let d' := t.2.2.2
+    (a = o ∧ (b = s ∨ c = s ∨ d' = s)) ∨
+    (a ≠ o ∧ (b = o ∨ c = o ∨ d' = o) ∧
+      ((b ≠ o ∧ a < b) ∨ (c ≠ o ∧ a < c) ∨ (d' ≠ o ∧ a < d')))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.lengthDiffMap (PlanarAngleRealizability/Defs.lean:245-260)
+def lengthDiffMap (N : ℕ) : (EdgeIdx N → ℝ) →ₗ[ℝ] (TriCoord N → ℝ) where
+  toFun x c :=
+    let i := c.1.1.1
+    let j := c.1.1.2.1
+    let k := c.1.1.2.2
+    let base : EdgeIdx N := ⟨(i, j), c.1.2.1⟩
+    if c.2 = 0 then
+      x ⟨(j, k), c.1.2.2⟩ - x base
+    else
+      x ⟨(i, k), lt_trans c.1.2.1 c.1.2.2⟩ - x base
+  map_add' x y := funext fun c => dite (c.2 = 0)
+    (fun h => (if_pos h).trans ((add_sub_add_comm _ _ _ _).trans (congrArg₂ (· + ·)
+        (if_pos h).symm (if_pos h).symm)))
+    (fun h => (if_neg h).trans ((add_sub_add_comm _ _ _ _).trans (congrArg₂ (· + ·)
+        (if_neg h).symm (if_neg h).symm)))
+  map_smul' a x := funext fun c => dite (c.2 = 0)
+    (fun h => (if_pos h).trans ((mul_sub a _ _).symm.trans (congrArg (a * ·)
+        (if_pos h).symm)))
+    (fun h => (if_neg h).trans ((mul_sub a _ _).symm.trans (congrArg (a * ·)
+        (if_neg h).symm)))
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.EdgeIdx (PlanarAngleRealizability/Defs.lean:228)
+abbrev EdgeIdx (N : ℕ) := {e : Fin N × Fin N // e.1 < e.2}
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.branchCodeRank4 (PlanarAngleRealizability/Defs.lean:543-544)
+noncomputable def branchCodeRank4 (code : BranchCode4) : ℕ :=
+  12 - Module.finrank ℝ (BranchCodeHomSpace4 code)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.BranchCodeHomSpace4 (PlanarAngleRealizability/Defs.lean:473-540)
+def BranchCodeHomSpace4 (code : BranchCode4) : Submodule ℝ (AngleData 4) where
+  carrier :=
+    {δ : AngleData 4 |
+      (∀ i : Fin 4,
+        (∑ j : Fin 4, offDiagAngle4 δ i j) =
+          if code i = i then 0 else 2 * offDiagAngle4 δ i (code i)) ∧
+      (∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k →
+        angleAt δ i j k + angleAt δ j i k + angleAt δ k i j = 0)}
+  zero_mem' :=
+    let az (i j k : Fin 4) : angleAt (0 : AngleData 4) i j k = 0 :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => (dif_pos h).trans (dite (j < k) (fun hjk => dif_pos hjk)
+            (fun hjk => dif_neg hjk)))
+        (fun h => dif_neg h)
+    let oz (i j : Fin 4) : offDiagAngle4 (0 : AngleData 4) i j = 0 :=
+      dite (i = j) (fun h => if_pos h) (fun h => (if_neg h).trans
+        (Finset.sum_eq_zero fun k _ => Finset.sum_eq_zero fun l _ =>
+          dite (k < l) (fun hkl => (if_pos hkl).trans (az i k l)) (fun hkl => if_neg hkl)))
+    ⟨fun i => (Finset.sum_eq_zero fun j _ => oz i j).trans (dite (code i = i)
+        (fun h => (if_pos h).symm)
+        (fun h => ((congrArg (2 * ·) (oz i (code i))).trans (mul_zero (2 : ℝ))).symm.trans
+            (if_neg h).symm)),
+     fun i j k _ _ _ => ((congrArg₂ (· + ·) (congrArg₂ (· + ·) (az i j k) (az j i k))
+         (az k i j)).trans
+       (congrArg (· + (0 : ℝ)) (zero_add (0 : ℝ)))).trans (zero_add (0 : ℝ))⟩
+  add_mem' := fun {a b} ha hb =>
+    let aa (i j k : Fin 4) : angleAt (a + b) i j k = angleAt a i j k + angleAt b i j k :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => dite (j < k)
+          (fun hjk => (show angleAt (a + b) i j k = (a + b) ⟨(i, j, k), h.1, h.2.1,
+              hjk⟩ from (dif_pos h).trans (dif_pos hjk)).trans
+            (congrArg₂ (· + ·) (show angleAt a i j k = _ from (dif_pos h).trans
+                (dif_pos hjk)).symm
+              (show angleAt b i j k = _ from (dif_pos h).trans (dif_pos hjk)).symm))
+          (fun hjk => (show angleAt (a + b) i j k = (a + b) ⟨(i, k, j), h.2.1, h.1,
+              lt_of_le_of_ne (not_lt.mp hjk) h.2.2.symm⟩ from (dif_pos h).trans
+              (dif_neg hjk)).trans
+            (congrArg₂ (· + ·) (show angleAt a i j k = _ from (dif_pos h).trans
+                (dif_neg hjk)).symm
+              (show angleAt b i j k = _ from (dif_pos h).trans (dif_neg hjk)).symm)))
+        (fun h => (dif_neg h).trans ((zero_add (0 : ℝ)).symm.trans (congrArg₂ (· + ·)
+            (show angleAt a i j k = 0 from dif_neg h).symm (show angleAt b i j k = 0 from
+            dif_neg h).symm)))
+    let oa (i j : Fin 4) : offDiagAngle4 (a + b) i j = offDiagAngle4 a i j
+        + offDiagAngle4 b i j :=
+      dite (i = j)
+        (fun h => (if_pos h).trans ((zero_add (0 : ℝ)).symm.trans (congrArg₂ (· + ·)
+            (if_pos h).symm (if_pos h).symm)))
+        (fun h => (if_neg h).trans (((Finset.sum_congr rfl fun k _ => (Finset.sum_congr
+            rfl fun l _ =>
+          dite (k < l) (fun hkl => (if_pos hkl).trans ((aa i k l).trans (congrArg₂ (· + ·)
+              (if_pos hkl).symm (if_pos hkl).symm)))
+            (fun hkl => (if_neg hkl).trans ((zero_add (0 : ℝ)).symm.trans (congrArg₂ (· + ·)
+                (if_neg hkl).symm (if_neg hkl).symm)))).trans
+          Finset.sum_add_distrib).trans Finset.sum_add_distrib).trans (congrArg₂ (· + ·)
+              (if_neg h).symm (if_neg h).symm)))
+    ⟨fun i => ((Finset.sum_congr rfl fun j _ => oa i j).trans Finset.sum_add_distrib).trans
+        ((congrArg₂ (· + ·) (ha.1 i) (hb.1 i)).trans (dite (code i = i)
+          (fun h => (congrArg₂ (· + ·) (if_pos h) (if_pos h)).trans
+              ((zero_add (0 : ℝ)).trans (if_pos h).symm))
+          (fun h => (congrArg₂ (· + ·) (if_neg h) (if_neg h)).trans
+            (((mul_add (2 : ℝ) _ _).symm.trans (congrArg (2 * ·)
+                (oa i (code i)).symm)).trans (if_neg h).symm)))),
+     fun i j k hij hik hjk => (((((congrArg₂ (· + ·) (congrArg₂ (· + ·) (aa i j k)
+         (aa j i k)) (aa k i j)).trans
+       (congrArg (· + _) (add_add_add_comm _ _ _ _))).trans (add_add_add_comm _
+           _ _ _)).trans
+       (congrArg₂ (· + ·) (ha.2 i j k hij hik hjk) (hb.2 i j k hij hik hjk))).trans
+           (zero_add (0 : ℝ)))⟩
+  smul_mem' := fun c {a} ha =>
+    let as (i j k : Fin 4) : angleAt (c • a) i j k = c * angleAt a i j k :=
+      dite (i ≠ j ∧ i ≠ k ∧ j ≠ k)
+        (fun h => (dif_pos h).trans ((dite (j < k)
+          (fun hjk => (dif_pos hjk).trans (congrArg (c * ·) (dif_pos hjk).symm))
+          (fun hjk => (dif_neg hjk).trans (congrArg (c * ·) (dif_neg hjk).symm))).trans
+              (congrArg (c * ·) (show angleAt a i j k = _ from dif_pos h).symm)))
+        (fun h => (dif_neg h).trans ((mul_zero c).symm.trans (congrArg (c * ·)
+            (show angleAt a i j k = 0 from dif_neg h).symm)))
+    let os (i j : Fin 4) : offDiagAngle4 (c • a) i j = c * offDiagAngle4 a i j :=
+      dite (i = j) (fun h => (if_pos h).trans ((mul_zero c).symm.trans (congrArg (c * ·)
+          (if_pos h).symm)))
+        (fun h => (if_neg h).trans (((Finset.sum_congr rfl fun k _ => (Finset.sum_congr
+            rfl fun l _ =>
+          dite (k < l) (fun hkl => (if_pos hkl).trans ((as i k l).trans (congrArg (c * ·)
+              (if_pos hkl).symm)))
+            (fun hkl => (if_neg hkl).trans ((mul_zero c).symm.trans (congrArg (c * ·)
+                (if_neg hkl).symm)))).trans
+          (Finset.mul_sum _ _ c).symm).trans (Finset.mul_sum _ _ c).symm).trans
+              (congrArg (c * ·) (if_neg h).symm)))
+    ⟨fun i => ((Finset.sum_congr rfl fun j _ => os i j).trans (Finset.mul_sum _ _
+        c).symm).trans
+        ((congrArg (c * ·) (ha.1 i)).trans (dite (code i = i)
+          (fun h => (congrArg (c * ·) (if_pos h)).trans ((mul_zero c).trans
+              (if_pos h).symm))
+          (fun h => (congrArg (c * ·) (if_neg h)).trans
+            (((mul_left_comm c (2 : ℝ) _).trans (congrArg (2 * ·)
+                (os i (code i)).symm)).trans (if_neg h).symm)))),
+     fun i j k hij hik hjk => ((((congrArg₂ (· + ·) (congrArg₂ (· + ·) (as i j k)
+         (as j i k)) (as k i j)).trans
+       (congrArg (· + _) (mul_add c _ _).symm)).trans (mul_add c _ _).symm).trans
+       ((congrArg (c * ·) (ha.2 i j k hij hik hjk)).trans (mul_zero c)))⟩
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.ReferenceCodes4 (PlanarAngleRealizability/Defs.lean:548-550)
+def ReferenceCodes4 : Finset BranchCode4 :=
+  { ![1, 0, 3, 2], ![2, 3, 0, 1], ![3, 2, 1, 0],
+    ![0, 0, 0, 0], ![1, 1, 1, 1], ![2, 2, 2, 2], ![3, 3, 3, 3] }
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsFeasibleCode4 (PlanarAngleRealizability/Defs.lean:469-470)
+def IsFeasibleCode4 (code : BranchCode4) : Prop :=
+  ∃ θ : AngleData 4, IsValidAngleData θ ∧ SatisfiesT θ ∧ SatisfiesBranchCode4 code θ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsExtremeVertex (PlanarAngleRealizability/Defs.lean:603-604)
+def IsExtremeVertex {N : ℕ} (p : Fin N → ℝ × ℝ) (v : Fin N) : Prop :=
+  ∃ ξ : ℝ × ℝ, ∀ y : Fin N, y ≠ v → 0 < dot2 ξ (sub2 (p y) (p v))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsHullSector (PlanarAngleRealizability/Defs.lean:609-614)
+def IsHullSector {N : ℕ} (p : Fin N → ℝ × ℝ) (v u w : Fin N) : Prop :=
+  u ≠ v ∧ w ≠ v ∧ u ≠ w ∧
+  0 < det2 (sub2 (p u) (p v)) (sub2 (p w) (p v)) ∧
+  ∀ y : Fin N, y ≠ v → y ≠ u → y ≠ w →
+    0 < det2 (sub2 (p u) (p v)) (sub2 (p y) (p v)) ∧
+    0 < det2 (sub2 (p y) (p v)) (sub2 (p w) (p v))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsConvexCycle4 (PlanarAngleRealizability/Defs.lean:591-596)
+def IsConvexCycle4 (p : Fin 4 → ℝ × ℝ) (a b c d' : Fin 4) : Prop :=
+  a ≠ b ∧ a ≠ c ∧ a ≠ d' ∧ b ≠ c ∧ b ≠ d' ∧ c ≠ d' ∧
+  0 < det2 (sub2 (p b) (p a)) (sub2 (p c) (p a)) ∧
+  0 < det2 (sub2 (p c) (p b)) (sub2 (p d') (p b)) ∧
+  0 < det2 (sub2 (p d') (p c)) (sub2 (p a) (p c)) ∧
+  0 < det2 (sub2 (p a) (p d')) (sub2 (p b) (p d'))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsConvexQuad4 (PlanarAngleRealizability/Defs.lean:599-600)
+def IsConvexQuad4 (p : Fin 4 → ℝ × ℝ) : Prop :=
+  ∃ a b c d' : Fin 4, IsConvexCycle4 p a b c d'
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.upperBoundM (PlanarAngleRealizability/Defs.lean:630-632)
+noncomputable def upperBoundM {N : ℕ} (θ : AngleData N) (v i j k : Fin N) : ℝ :=
+  min (angleAt θ i v j + angleAt θ i v k)
+      (2 * Real.pi - angleAt θ i v j - angleAt θ i v k)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsConnectedCrossGraph
+-- (PlanarAngleRealizability/Defs.lean:642-647)
+def IsConnectedCrossGraph {M : ℕ} (b : Fin M)
+    (E : Finset (Fin M × Fin M)) : Prop :=
+  (∀ e ∈ E, e.1 < b ∧ b < e.2) ∧
+  ∀ x y : {z : Fin M // z ≠ b},
+    Relation.ReflTransGen
+      (fun u v : {z : Fin M // z ≠ b} => (u.1, v.1) ∈ E ∨ (v.1, u.1) ∈ E) x y
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesM (PlanarAngleRealizability/Defs.lean:635-638)
+def SatisfiesM {N : ℕ} (θ : AngleData N) (v a b c : Fin N) : Prop :=
+  lowerBoundM θ v a b c ≤ angleAt θ a b c ∧
+  lowerBoundM θ v c a b ≤ angleAt θ c a b ∧
+  upperBoundM θ v b a c ≤ angleAt θ b a c
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.lowerBoundM (PlanarAngleRealizability/Defs.lean:626-627)
+def lowerBoundM {N : ℕ} (θ : AngleData N) (v i j k : Fin N) : ℝ :=
+  |angleAt θ i v j - angleAt θ i v k|
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsSemicircleFanOrder
+-- (PlanarAngleRealizability/Defs.lean:618-623)
+def IsSemicircleFanOrder {N : ℕ} (θ : AngleData N) (v : Fin N)
+    (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}) : Prop :=
+  ∃ u : {i : Fin N // i ≠ v} → ℝ × ℝ,
+    (∀ i, normSq2 (u i) = 1) ∧
+    (∀ i j, i ≠ j → dot2 (u i) (u j) = Real.cos (angleAt θ v i.1 j.1)) ∧
+    (∀ a b : Fin (N - 1), a < b → 0 < det2 (u (ord a)) (u (ord b)))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.ccwTurn (PlanarAngleRealizability/Defs.lean:651-653)
+noncomputable def ccwTurn {N : ℕ} (p : Fin N → ℝ × ℝ) (i j k : Fin N) : ℝ :=
+  if 0 < det2 (sub2 (p j) (p i)) (sub2 (p k) (p i)) then realizedAngle p i j k
+  else 2 * Real.pi - realizedAngle p i j k
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.IsRayCycle (PlanarAngleRealizability/Defs.lean:658-662)
+def IsRayCycle {N : ℕ} (p : Fin N → ℝ × ℝ) (i : Fin N) (ray : ℕ → Fin N) : Prop :=
+  (∀ t, ray t ≠ i) ∧ (∀ t, ray (t + (N - 1)) = ray t) ∧
+  (∀ j, j ≠ i → ∃ t, t < N - 1 ∧ ray t = j) ∧
+  ∀ s t u, s < t → t < u → u < s + (N - 1) →
+    ccwTurn p i (ray s) (ray t) < ccwTurn p i (ray s) (ray u)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.arcSum (PlanarAngleRealizability/Defs.lean:665-666)
+def arcSum {N : ℕ} (θ : AngleData N) (i : Fin N) (ray : ℕ → Fin N) (s n : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range n, angleAt θ i (ray (s + k)) (ray (s + k + 1))
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.SatisfiesAdjacentSums
+-- (PlanarAngleRealizability/Defs.lean:673-682)
+def SatisfiesAdjacentSums {N : ℕ} (p : Fin N → ℝ × ℝ) (θ : AngleData N) (i : Fin N)
+    (ray : ℕ → Fin N) : Prop :=
+  (∀ g, Real.pi < ccwTurn p i (ray g) (ray (g + 1)) →
+    ∀ s t, g < s → s + 1 < t → t ≤ g + (N - 1) →
+      angleAt θ i (ray s) (ray t) = arcSum θ i ray s (t - s)) ∧
+  ((∀ g, ¬ Real.pi < ccwTurn p i (ray g) (ray (g + 1))) →
+    arcSum θ i ray 0 (N - 1) = 2 * Real.pi ∧
+    ∀ s n, 2 ≤ n → n + 2 ≤ N - 1 →
+      ccwTurn p i (ray s) (ray (s + n)) < ccwTurn p i (ray (s + n)) (ray s) →
+      angleAt θ i (ray s) (ray (s + n)) = arcSum θ i ray s n)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\section{Verbatim Lean~4 Theorem Signatures}
+
+Every theorem below is extracted verbatim from the pinned Lean~4 sources and uses only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, with zero \texttt{sorry} and zero \texttt{native\_decide}. Each listing displays the verbatim Lean~4 type signature up to \texttt{:=}; cited line spans refer to the full declaration (including its proof body) in the pinned source file.
+
+\begin{sloppypar}
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+\raggedright
+\item \textbf{Theorem~1.} For every $N \ge 3$, noncollinear reference configuration p₀ with signs χ = chirotope(p₀), root r, choice of one ordering per four-set, and valid angle table θ in (0, π), the linear system (S) + (Tʳ) together with four-set sine-law equations (source Eq. (5) of Dümbgen et al., 2020) holds if and only if there is a noncollinear planar realization p of θ with chirotope χ, unique up to similarity including reflection; sufficiency also holds for any alternating ±1 triple-sign assignment χ without presupposing realizability, and unrestricted realizability is equivalent to existence of a passing branch. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part1\_\allowbreak{}reference\_\allowbreak{}conjecture}
+\item \textbf{Theorem~2.} For every $N \ge 3$, alternating sign assignment χ, root r, and valid table θ, the linear system (S) + (Tʳ) implies all triangle sums (T) and makes all hub choices on each four-set equivalent as zero tests. Fixing any pivot o and subset J of triples in W = V \textbackslash{} \{o\} (one arbitrary hub per \{o\} ∪ t), passing the linear equations and J guarantees realizability on a reference branch if and only if the oriented boundaries of J span the real cycle space of K(W), with sharp minimum $C(N - 2, 2)$ attained by star triples through any s ∈ W and arbitrarily close non-realizable tables whenever spanning fails. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part2\_\allowbreak{}pivot\_\allowbreak{}cycle\_\allowbreak{}span}
+\item \textbf{Theorem~3.} On any reference branch for $N \ge 3$, the angle count is $M = N$·$C(N - 1, 2)$ and the exact real linear rank is $L = N$·$C(N - 2, 2) + C(N - 1, 2) = M - C(N, 2) + 1$. Moreover, the full affine solution space of the linear system (before angle bounds) equals the affine hull of realizable tables on that branch restricted to any ε-neighborhood of the reference configuration. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull}
+\item \textbf{Theorem~4.} At $N = 4$, the ordered point sets ($(0, 0)$,$(9, 0)$,$(0, 9)$,$(3, 3)$) and ($(0, 0)$,$(0, 9)$,$(3, 3)$,$(9, 0)$) are noncollinear, share identical directed circular neighbor lists at every vertex, belong to distinct branch codes (444∗ versus 33∗3), and have union affine hull equal to (T) for every root r; furthermore, the explicit $\pi/6$ table θ∗ satisfies (T) and passes a four-set sine-law test without being planar-realizable. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part4\_\allowbreak{}clockwise\_\allowbreak{}ambiguity}
+\item \textbf{Theorem~5.} For every $N \ge 3$, ker B consists of constant edge vectors (dimension 1) and the hub rows span ker $B^T$ of dimension $R = 2$·$C(N, 3) - C(N, 2) + 1 = C(N - 2, 2) + 2$·$C(N - 1, 3)$ with explicit basis through any pivot o and star vertex $s \ne o$. Under the single-fan assumptions at o, realizability is equivalent to d(θ) ∈ im B, and a hub set Q guarantees realizability for all single-fan inputs if and only if $r(Q) = R$. On the open fixed-fan domain around any realizable table, a global real-analytic ($C^{\omega}$, in particular $C^{\infty}$) diffeomorphism straightens the Q-passing locus to codimension r(Q) and the realizable locus inside it to codimension $R - r(Q)$; whenever $r(Q) < R$, arbitrarily close fixed-fan passing tables fail realization in every Euclidean dimension ℝᵈ. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness}
+\item \textbf{Theorem~6.} For every $N \ge 4$ and k ∈ \{1, 2, 3, 4\}, the maximum rank using at most k hubs per four-set equals min(R, k·C(N, 4)), giving exact minimum uniform budgets 3 for N ∈ \{4, 5\}, 2 for $6 \le N \le 9$, and 1 for $N \ge 10$. Every choice of at least 3 distinct hubs per four-set suffices globally, whereas deficient 2-hub choices exist for every $N \ge 4$. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}uniform\_\allowbreak{}hub\_\allowbreak{}budgets}
+\item \textbf{Theorem~7.} At $N = 4$ with validity, (T), and planar fans at all four vertices, every pair of hubs admits non-realizable passing tables while any three hubs suffice, and locally around any realizable table with margin δ any single hub suffices within strict $L^{\infty}$ radius $2\delta/3$. Exactly 37 of the 256 four-point branch codes admit valid angles satisfying (T): the 7 reference codes (2143, 3412, 4321, ∗111, 2∗22, 33∗3, 444∗) each have rank 7 with (T) and admit a noncollinear planar realization, while each of the remaining 30 feasible codes has rank 8 with (T), is satisfied by no noncollinear four-point configuration, and lies in the S₄-relabeling orbit of 2311 or 2341. The explicit $\pi/6$ table θ∗ has code 3142, satisfies (T) and all four fans, passes hubs 1 and 2, fails hubs 3 and 4, and fails every reference linear system. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}four\_\allowbreak{}point\_\allowbreak{}branches\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}radius}
+\item \textbf{Theorem~8.} On four noncollinear points, directed circular neighbor lists distinguish convex position from an interior-point triangle, and conditional on convex position uniquely determine the CCW hull cycle. For $N \ge 4$ in general position, an extreme vertex v with short hull sector (u, w) and a fourth extreme vertex x fixes the sector and full chirotope from circular lists alone. In an unsigned fan at v, short-arc membership is equivalent to θᵥ(u,x) + θᵥ(x,w) = θᵥ(u,w). Identical circular lists occur for distinct triangular hulls (p¹ and p²), and at $N = 4$ there exists a valid table with independent planar fans at all four vertices matching a convex quadrilateral's circular lists, satisfying (T), and passing hubs 1 and 2 while violating the convex short-arc equation at vertex 2. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part1\_\allowbreak{}circular\_\allowbreak{}orders}
+\item \textbf{Theorem~9.} For $N \ge 3$ under the single-fan assumptions at v with rays in an open semicircle, realizability is equivalent to the $C(N - 2, 2)$ star hub tests at v together with triple inequalities (M). Every noncollinear configuration has an extreme semicircular vertex. When all vertices have planar fans alongside validity and (T) and the fan at v lies in an open semicircle, in addition to the $C(N - 2, 2)$ star hub tests at v, testing the middle inequality $A(b) \ge U(b)$ on any connected bipartite cross-graph joining earlier to later positions at each interior position suffices for realizability; every interior position admits such a spanning tree of size $N - 3$, totaling $(N - 3)^2$ middle comparisons across all $N - 3$ interior positions. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees}
+\item \textbf{Lemma~10.} For every $N \ge 3$ and every reference $p_{\mathrm{ref}}$ with no three collinear points, each vertex has a counterclockwise cyclic listing of its $N - 1$ reference rays, and for every choice of listings and every real table θ (no bounds on θ) the single-point system (S) for the chirotope of $p_{\mathrm{ref}}$ holds if and only if at every vertex: when a gap between consecutive reference rays exceeds π, in the order cut at that gap each nonconsecutive pair has the sum of the consecutive angles between its rays; when no gap exceeds π, the consecutive angles sum to 2π and each cyclically nonadjacent pair has the consecutive sum along its shorter reference path. Lean: \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums}
+\end{itemize}
+\end{sloppypar}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem1_part1_reference_conjecture
+-- (PlanarAngleRealizability/SinglePoint.lean:1457-1599)
+theorem theorem1_part1_reference_conjecture {N : ℕ} (hN : 3 ≤ N) :
+    (∀ (p_ref : Fin N → ℝ × ℝ), NoThreeCollinear p_ref →
+      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
+        IsValidQuadOrdering ord →
+        ∀ (θ : AngleData N), IsValidAngleData θ →
+          ((SatisfiesLinear (chirotope p_ref) r θ ∧
+              ∀ q : QuadIdx N,
+                let t := ord q
+                sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) ↔
+            ∃ p : Fin N → ℝ × ℝ, Realizes p θ ∧ chirotope p = chirotope p_ref)) ∧
+    (∀ (θ : AngleData N) (p q : Fin N → ℝ × ℝ),
+      Realizes p θ → Realizes q θ → SimilarConfigs p q) ∧
+    (∀ (χ : Fin N → Fin N → Fin N → ℝ), IsAltSign χ →
+      ∀ (r : Fin N) (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
+        IsValidQuadOrdering ord →
+        ∀ (θ : AngleData N), IsValidAngleData θ →
+          SatisfiesLinear χ r θ →
+          (∀ q : QuadIdx N,
+            let t := ord q
+            sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0) →
+          ∃ p : Fin N → ℝ × ℝ, Realizes p θ ∧
+            ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → chirotope p i j k = χ i j k) ∧
+    (∀ (θ : AngleData N), IsValidAngleData θ →
+      (IsRealizable θ ↔
+        ∃ (χ : Fin N → Fin N → Fin N → ℝ) (r : Fin N)
+          (ord : QuadIdx N → Fin N × Fin N × Fin N × Fin N),
+          IsAltSign χ ∧ IsValidQuadOrdering ord ∧
+          SatisfiesLinear χ r θ ∧
+          ∀ q : QuadIdx N,
+            let t := ord q
+            sineRatioProd θ t.1 t.2.1 t.2.2.1 t.2.2.2 = 0))
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem1_part2_pivot_cycle_span
+-- (PlanarAngleRealizability/SinglePoint.lean:1610-1997)
+theorem theorem1_part2_pivot_cycle_span {N : ℕ} (hN : 3 ≤ N) :
+    (∀ (χ : Fin N → Fin N → Fin N → ℝ), IsAltSign χ →
+      ∀ (r : Fin N) (θ : AngleData N), IsValidAngleData θ → SatisfiesLinear χ r θ →
+        SatisfiesT θ ∧
+        ∀ (a b c d' : Fin N),
+          a ≠ b → a ≠ c → a ≠ d' → b ≠ c → b ≠ d' → c ≠ d' →
+          (sineLogF θ a b c d' = 0 ↔ sineLogF θ b a c d' = 0) ∧
+          (sineLogF θ a b c d' = 0 ↔ sineLogF θ a c b d' = 0)) ∧
+    (∀ (p_ref : Fin N → ℝ × ℝ), NoThreeCollinear p_ref →
+      ∀ (r o : Fin N) (J : Finset (WTri o))
+        (hubChoice : WTri o → Fin N × Fin N × Fin N × Fin N),
+        (∀ t : WTri o,
+          let hc := hubChoice t
+          hc.1 ≠ hc.2.1 ∧ hc.1 ≠ hc.2.2.1 ∧ hc.1 ≠ hc.2.2.2 ∧
+          hc.2.1 ≠ hc.2.2.1 ∧ hc.2.1 ≠ hc.2.2.2 ∧ hc.2.2.1 ≠ hc.2.2.2 ∧
+          ({hc.1, hc.2.1, hc.2.2.1, hc.2.2.2} : Finset (Fin N)) = {o, t.1.1,
+              t.1.2.1, t.1.2.2}) →
+        ((∀ θ : AngleData N, IsValidAngleData θ → SatisfiesLinear (chirotope p_ref) r θ →
+            (∀ t ∈ J, let hc := hubChoice t; sineLogF θ hc.1 hc.2.1 hc.2.2.1 hc.2.2.2 = 0) →
+            IsRealizable θ) ↔
+          Submodule.span ℝ (triBoundaryW o '' (J : Set (WTri o))) = cycleSpaceW o) ∧
+        (Submodule.span ℝ (triBoundaryW o '' (J : Set (WTri o))) = cycleSpaceW o →
+          (N - 2).choose 2 ≤ J.card) ∧
+        (Submodule.span ℝ (triBoundaryW o '' (J : Set (WTri o))) ≠ cycleSpaceW o →
+          ∀ (p₀ : Fin N → ℝ × ℝ), NoThreeCollinear p₀ → chirotope p₀ = chirotope p_ref →
+            ∀ ε : ℝ, 0 < ε →
+              ∃ θ : AngleData N,
+                IsValidAngleData θ ∧ SatisfiesLinear (chirotope p_ref) r θ ∧
+                (∀ t ∈ J, let hc := hubChoice t; sineLogF θ hc.1 hc.2.1 hc.2.2.1
+                hc.2.2.2 = 0) ∧
+                (∀ idx : AngleTriple N, |θ idx - realizedTable p₀ idx| < ε) ∧
+                ¬ IsRealizable θ)) ∧
+    (∀ (o s : Fin N), s ≠ o →
+      let Jstar : Finset (WTri o) :=
+        Finset.univ.filter (fun t => t.1.1 = s ∨ t.1.2.1 = s ∨ t.1.2.2 = s)
+      Jstar.card = (N - 2).choose 2 ∧
+      Submodule.span ℝ (triBoundaryW o '' (Jstar : Set (WTri o))) = cycleSpaceW o)
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem1_part3_rank_and_affine_hull
+-- (PlanarAngleRealizability/RankAffine.lean:723-1063)
+theorem theorem1_part3_rank_and_affine_hull {N : ℕ} (hN : 3 ≤ N)
+    (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) (r : Fin N) :
+    let M := Fintype.card (AngleTriple N)
+    let L := M - Module.finrank ℝ (LinearHomSpace (chirotope p_ref) r)
+    M = N * (N - 1).choose 2 ∧
+    L = N * (N - 2).choose 2 + (N - 1).choose 2 ∧
+    L + N.choose 2 = M + 1 ∧
+    (∀ ε : ℝ, 0 < ε →
+      affineSpan ℝ
+        {θ : AngleData N |
+          ∃ p : Fin N → ℝ × ℝ,
+            Realizes p θ ∧ chirotope p = chirotope p_ref ∧
+            ∀ i : Fin N, norm2 (sub2 (p i) (p_ref i)) < ε} =
+      (affineSpan ℝ {θ : AngleData N | SatisfiesLinear (chirotope p_ref) r θ})) ∧
+    (∀ θ : AngleData N,
+      θ ∈ affineSpan ℝ {θ' : AngleData N | SatisfiesLinear (chirotope p_ref) r θ'} ↔
+      SatisfiesLinear (chirotope p_ref) r θ)
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem1_part4_clockwise_ambiguity
+-- (PlanarAngleRealizability/RankAffine.lean:1275-1632)
+theorem theorem1_part4_clockwise_ambiguity :
+    NoThreeCollinear twinConfig1 ∧
+    NoThreeCollinear twinConfig2 ∧
+    SameCircularOrders twinConfig1 twinConfig2 ∧
+    SatisfiesBranchCode4 ![3, 3, 3, 3] (realizedTable twinConfig1) ∧
+    SatisfiesBranchCode4 ![2, 2, 2, 2] (realizedTable twinConfig2) ∧
+    ¬ SatisfiesS (chirotope twinConfig1) (realizedTable twinConfig2) ∧
+    (∀ r : Fin 4,
+      ∀ θ : AngleData 4,
+        θ ∈ affineSpan ℝ
+          ({θ' : AngleData 4 | SatisfiesLinear (chirotope twinConfig1) r θ'} ∪
+           {θ' : AngleData 4 | SatisfiesLinear (chirotope twinConfig2) r θ'}) ↔
+        SatisfiesT θ) ∧
+    (IsValidAngleData witnessTablePi6 ∧ SatisfiesT witnessTablePi6 ∧
+      sineRatioProd witnessTablePi6 0 1 2 3 = 0 ∧ ¬ IsRealizable witnessTablePi6)
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem2_rank_criterion_and_local_sharpness
+-- (PlanarAngleRealizability/SingleFan.lean:2428-2545)
+theorem theorem2_rank_criterion_and_local_sharpness {N : ℕ} (hN : 3 ≤ N) :
+    let R := 2 * N.choose 3 + 1 - N.choose 2
+    (∀ x : EdgeIdx N → ℝ,
+      x ∈ LinearMap.ker (lengthDiffMap N) ↔ ∃ c : ℝ, ∀ e : EdgeIdx N, x e = c) ∧
+    Module.finrank ℝ (LinearMap.ker (lengthDiffMap N)) = 1 ∧
+    R = (N - 2).choose 2 + 2 * (N - 1).choose 3 ∧
+    (∀ o s : Fin N, s ≠ o →
+      let Bset := explicitBasisHubs o s
+      Bset.card = R ∧
+      LinearIndependent ℝ (fun h : Bset => hubRow h.1) ∧
+      Submodule.span ℝ (hubRow '' (Bset : Set (HubSpec N))) =
+        Submodule.span ℝ (Set.range (hubRow : HubSpec N → TriCoord N → ℝ)) ∧
+      (∀ v : TriCoord N → ℝ,
+        v ∈ Submodule.span ℝ (Set.range (hubRow : HubSpec N → TriCoord N → ℝ)) ↔
+          ∀ x : EdgeIdx N → ℝ, ∑ c : TriCoord N, v c * lengthDiffMap N x c = 0) ∧
+      Module.finrank ℝ (Submodule.span ℝ (Set.range (hubRow : HubSpec N → TriCoord N
+          → ℝ))) = R) ∧
+    (∀ (o : Fin N) (θ : AngleData N), SingleFanAssumptions o θ →
+      (IsRealizable θ ↔ ∃ x : EdgeIdx N → ℝ, lengthDiffMap N x = logSineDiffVec θ)) ∧
+    (∀ (o : Fin N) (Q : Finset (HubSpec N)),
+      ((∀ θ : AngleData N, SingleFanAssumptions o θ →
+          (∀ h ∈ Q, PassesHubSpec θ h) → IsRealizable θ) ↔
+        testRank Q = R)) ∧
+    (∀ (o : Fin N) (p₀ : Fin N → ℝ × ℝ), NoThreeCollinear p₀ →
+      let θ₀ := realizedTable p₀
+      let u₀ := toFixedFanCoord o θ₀
+      ∀ (Q : Finset (HubSpec N)),
+        ∃ (U V : Set (FixedFanCoord o → ℝ))
+          (Φ Ψ : (FixedFanCoord o → ℝ) → (FixedFanCoord o → ℝ))
+          (S_pass S_real : Submodule ℝ (FixedFanCoord o → ℝ)),
+          IsOpen U ∧ IsOpen V ∧ u₀ ∈ U ∧ U = FixedFanOpenDomain o θ₀ ∧
+          Set.MapsTo Φ U V ∧ Set.MapsTo Ψ V U ∧
+          (∀ u ∈ U, Ψ (Φ u) = u) ∧ (∀ v ∈ V, Φ (Ψ v) = v) ∧
+          ContDiffOn ℝ ⊤ Φ U ∧ ContDiffOn ℝ ⊤ Ψ V ∧
+          S_real ≤ S_pass ∧
+          Module.finrank ℝ (FixedFanCoord o → ℝ) = (N - 2) + R ∧
+          Module.finrank ℝ S_pass + testRank Q = (N - 2) + R ∧
+          Module.finrank ℝ S_real = N - 2 ∧
+          (∀ u ∈ U, (∀ h ∈ Q, PassesHubSpec (fixedFanTable o θ₀ u) h) ↔ Φ u ∈ S_pass) ∧
+          (∀ u ∈ U, IsRealizable (fixedFanTable o θ₀ u) ↔ Φ u ∈ S_real) ∧
+          (testRank Q < R →
+            ∀ ε : ℝ, 0 < ε →
+              ∃ u ∈ FixedFanOpenDomain o θ₀,
+                let θ := fixedFanTable o θ₀ u
+                SingleFanAssumptions o θ ∧
+                (∀ h ∈ Q, PassesHubSpec θ h) ∧
+                (∀ idx : AngleTriple N, |θ idx - θ₀ idx| < ε) ∧
+                (∀ d : ℕ, ¬ RealizableInDim d θ)))
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem3_uniform_hub_budgets
+-- (PlanarAngleRealizability/HubBudgets.lean:953-1516)
+theorem theorem3_uniform_hub_budgets {N : ℕ} (hN : 4 ≤ N) :
+    let R := 2 * N.choose 3 + 1 - N.choose 2
+    (∀ k : ℕ, 1 ≤ k → k ≤ 4 →
+      (∀ Q : Finset (HubSpec N),
+        (∀ q : QuadIdx N, (Q.filter (fun h => h.1 = q)).card ≤ k) →
+        testRank Q ≤ min R (k * N.choose 4)) ∧
+      ∃ Q : Finset (HubSpec N),
+        (∀ q : QuadIdx N, (Q.filter (fun h => h.1 = q)).card ≤ k) ∧
+        testRank Q = min R (k * N.choose 4)) ∧
+    ((N = 4 ∨ N = 5) → 2 * N.choose 4 < R ∧ R ≤ 3 * N.choose 4) ∧
+    ((6 ≤ N ∧ N ≤ 9) → 1 * N.choose 4 < R ∧ R ≤ 2 * N.choose 4) ∧
+    (10 ≤ N → R ≤ 1 * N.choose 4) ∧
+    (∀ Q : Finset (HubSpec N),
+      (∀ q : QuadIdx N, 3 ≤ (Q.filter (fun h => h.1 = q)).card) →
+      testRank Q = R) ∧
+    (∃ Q : Finset (HubSpec N),
+      (∀ q : QuadIdx N, (Q.filter (fun h => h.1 = q)).card = 2) ∧
+      testRank Q < R)
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem3_four_point_branches_and_local_radius
+-- (PlanarAngleRealizability/FourPoint.lean:2053-2326)
+theorem theorem3_four_point_branches_and_local_radius :
+    (∀ h₁ h₂ : Fin 4, h₁ ≠ h₂ →
+      ∃ θ : AngleData 4,
+        IsValidAngleData θ ∧ SatisfiesT θ ∧ (∀ i : Fin 4, HasFan θ i) ∧
+        (∀ q : QuadIdx 4, PassesHubSpec θ (q, h₁) ∧ PassesHubSpec θ (q, h₂)) ∧
+        ¬ IsRealizable θ) ∧
+    (∀ (θ : AngleData 4) (S : Finset (Fin 4)),
+      IsValidAngleData θ → SatisfiesT θ → (∀ i : Fin 4, HasFan θ i) →
+      3 ≤ S.card → (∀ h ∈ S, ∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) →
+      IsRealizable θ) ∧
+    (∀ (p₀ : Fin 4 → ℝ × ℝ), NoThreeCollinear p₀ →
+      let θ₀ := realizedTable p₀
+      ∀ δ : ℝ, (∀ idx : AngleTriple 4, δ ≤ θ₀ idx ∧ δ ≤ Real.pi - θ₀ idx) →
+      ∀ (θ : AngleData 4) (h : Fin 4),
+        IsValidAngleData θ → SatisfiesT θ → (∀ i : Fin 4, HasFan θ i) →
+        (∀ idx : AngleTriple 4, |θ idx - θ₀ idx| < 2 * δ / 3) →
+        (∀ q : QuadIdx 4, PassesHubSpec θ (q, h)) →
+        IsRealizable θ) ∧
+    (∃ F : Finset BranchCode4,
+      (∀ c : BranchCode4, c ∈ F ↔ IsFeasibleCode4 c) ∧
+      F.card = 37 ∧
+      ReferenceCodes4 ⊆ F ∧
+      ReferenceCodes4.card = 7 ∧
+      (∀ c ∈ ReferenceCodes4,
+        branchCodeRank4 c = 7 ∧
+        ∃ p : Fin 4 → ℝ × ℝ, NoThreeCollinear p
+            ∧ SatisfiesBranchCode4 c (realizedTable p)) ∧
+      (∀ c ∈ F \ ReferenceCodes4,
+        branchCodeRank4 c = 8 ∧
+        (∃ σ : Equiv.Perm (Fin 4),
+          (∀ i, c (σ i) = σ (![1, 2, 0, 0] i)) ∨
+          (∀ i, c (σ i) = σ (![1, 2, 3, 0] i))) ∧
+        ∀ p : Fin 4 → ℝ × ℝ, NoThreeCollinear p
+            → ¬ SatisfiesBranchCode4 c (realizedTable p))) ∧
+    (IsValidAngleData witnessTablePi6 ∧
+      SatisfiesT witnessTablePi6 ∧
+      (∀ i : Fin 4, HasFan witnessTablePi6 i) ∧
+      SatisfiesBranchCode4 ![2, 0, 3, 1] witnessTablePi6 ∧
+      (∀ q : QuadIdx 4,
+        PassesHubSpec witnessTablePi6 (q, 0) ∧
+        PassesHubSpec witnessTablePi6 (q, 1) ∧
+        ¬ PassesHubSpec witnessTablePi6 (q, 2) ∧
+        ¬ PassesHubSpec witnessTablePi6 (q, 3)) ∧
+      (∀ (p_ref : Fin 4 → ℝ × ℝ), NoThreeCollinear p_ref →
+        ∀ r : Fin 4, ¬ SatisfiesLinear (chirotope p_ref) r witnessTablePi6))
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem4_part1_circular_orders
+-- (PlanarAngleRealizability/CircularAndMiddle.lean:746-953)
+theorem theorem4_part1_circular_orders :
+    (∀ p q : Fin 4 → ℝ × ℝ, NoThreeCollinear p → NoThreeCollinear q →
+      SameCircularOrders p q →
+      (IsConvexQuad4 p ↔ IsConvexQuad4 q) ∧
+      (∀ a b c d' : Fin 4, IsConvexCycle4 p a b c d' → IsConvexCycle4 q a b c d')) ∧
+    (∀ {N : ℕ}, 4 ≤ N →
+      ∀ (p q : Fin N → ℝ × ℝ), NoThreeCollinear p → NoThreeCollinear q →
+        SameCircularOrders p q →
+        ∀ v u w x : Fin N,
+          IsHullSector p v u w → IsExtremeVertex p x →
+          x ≠ v → x ≠ u → x ≠ w →
+          IsHullSector q v u w ∧ chirotope q = chirotope p) ∧
+    (∀ {N : ℕ} (θ : AngleData N), IsValidAngleData θ →
+      ∀ (v u w x : Fin N) (huv : u ≠ v) (hwv : w ≠ v) (hxv : x ≠ v),
+        u ≠ w → u ≠ x → w ≠ x →
+        ∀ (ray : {i : Fin N // i ≠ v} → ℝ × ℝ),
+          (∀ i, normSq2 (ray i) = 1) →
+          (∀ i j, i ≠ j → dot2 (ray i) (ray j) = Real.cos (angleAt θ v i.1 j.1)) →
+          0 < det2 (ray ⟨u, huv⟩) (ray ⟨w, hwv⟩) →
+          ((0 < det2 (ray ⟨u, huv⟩) (ray ⟨x, hxv⟩) ∧
+              0 < det2 (ray ⟨x, hxv⟩) (ray ⟨w, hwv⟩)) ↔
+            angleAt θ v u x + angleAt θ v x w = angleAt θ v u w)) ∧
+    (SameCircularOrders twinConfig1 twinConfig2 ∧
+      ¬ (∀ i j k : Fin 4, chirotope twinConfig1 i j k = chirotope twinConfig2 i j k)) ∧
+    (∃ (θ : AngleData 4) (rays : (i : Fin 4) → {j : Fin 4 // j ≠ i} → ℝ × ℝ),
+      IsValidAngleData θ ∧ SatisfiesT θ ∧
+      (∀ i j, normSq2 (rays i j) = 1) ∧
+      (∀ i j k, j ≠ k → dot2 (rays i j) (rays i k) = Real.cos (angleAt θ i j.1 k.1)) ∧
+      (∀ q : QuadIdx 4, PassesHubSpec θ (q, 0) ∧ PassesHubSpec θ (q, 1)) ∧
+      (∃ p_conv : Fin 4 → ℝ × ℝ, IsConvexCycle4 p_conv 0 1 2 3 ∧
+        (∀ i a b c : Fin 4,
+          (ha : a ≠ i) → (hb : b ≠ i) → (hc : c ≠ i) → a ≠ b → a ≠ c → b ≠ c →
+          let s := (if 0 < det2 (rays i ⟨a, ha⟩) (rays i ⟨b, hb⟩) then (1 : ℝ) else -1) +
+                   (if 0 < det2 (rays i ⟨b, hb⟩) (rays i ⟨c, hc⟩) then 1 else -1) +
+                   (if 0 < det2 (rays i ⟨c, hc⟩) (rays i ⟨a, ha⟩) then 1 else -1)
+          (0 < s ↔ IsCCWTripleAt p_conv i a b c))) ∧
+      angleAt θ 1 0 3 + angleAt θ 1 3 2 ≠ angleAt θ 1 0 2)
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{6\baselineskip}
+\begin{leancode}
+-- PlanarAngleRealizability.theorem4_part2_middle_comparison_and_spanning_trees
+-- (PlanarAngleRealizability/CircularAndMiddle.lean:2001-2046)
+theorem theorem4_part2_middle_comparison_and_spanning_trees {N : ℕ} (hN : 3 ≤ N) :
+    (∀ (θ : AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),
+      SingleFanAssumptions v θ → IsSemicircleFanOrder θ v ord →
+      ∀ s : Fin N, s ≠ v →
+        (IsRealizable θ ↔
+          (∀ i j : Fin N, i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j →
+            sineLogF θ v s i j = 0) ∧
+          (∀ a b c : Fin (N - 1), a < b → b < c →
+            SatisfiesM θ v (ord a).1 (ord b).1 (ord c).1))) ∧
+    (∀ (p : Fin N → ℝ × ℝ), NoThreeCollinear p →
+      ∃ (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),
+        IsExtremeVertex p v ∧ IsSemicircleFanOrder (realizedTable p) v ord) ∧
+    (∀ (θ : AngleData N) (v : Fin N) (ord : Fin (N - 1) ≃ {i : Fin N // i ≠ v}),
+      IsValidAngleData θ → SatisfiesT θ → (∀ i : Fin N, HasFan θ i) →
+      IsSemicircleFanOrder θ v ord →
+      ∀ (s : Fin N), s ≠ v →
+      ∀ (trees : Fin (N - 1) → Finset (Fin (N - 1) × Fin (N - 1))),
+        (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 →
+          IsConnectedCrossGraph b (trees b)) →
+        (∀ i j : Fin N, i ≠ v → j ≠ v → i ≠ s → j ≠ s → i < j →
+          sineLogF θ v s i j = 0) →
+        (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 →
+          ∀ e ∈ trees b,
+            upperBoundM θ v (ord b).1 (ord e.1).1 (ord e.2).1 ≤
+              angleAt θ (ord b).1 (ord e.1).1 (ord e.2).1) →
+        IsRealizable θ) ∧
+    (∀ b : Fin (N - 1), 0 < b.1 → b.1 + 1 < N - 1 →
+      ∃ T : Finset (Fin (N - 1) × Fin (N - 1)),
+        IsConnectedCrossGraph b T ∧ T.card = N - 3) ∧
+    ((Finset.univ.filter (fun b : Fin (N - 1) => 0 < b.1
+        ∧ b.1 + 1 < N - 1)).card * (N - 3) =
+      (N - 3) ^ 2)
+\end{leancode}
+\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\noindent\begin{minipage}[b]{\linewidth}
+\begin{leancode}
+-- PlanarAngleRealizability.single_point_equations_iff_adjacent_sums
+-- (PlanarAngleRealizability/AdjacentSums.lean:742-754)
+theorem single_point_equations_iff_adjacent_sums {N : ℕ} (hN : 3 ≤ N)
+    (p_ref : Fin N → ℝ × ℝ) (hp : NoThreeCollinear p_ref) :
+    (∀ i : Fin N, ∃ ray : ℕ → Fin N, IsRayCycle p_ref i ray) ∧
+    ∀ ray : Fin N → ℕ → Fin N, (∀ i, IsRayCycle p_ref i (ray i)) →
+      ∀ θ : AngleData N,
+        (∀ i, SatisfiesAdjacentSums p_ref θ i (ray i)) ↔ SatisfiesS (chirotope p_ref) θ
+\end{leancode}
+\end{minipage}\par\vspace{1.8pt plus 1.5pt minus 1pt}
+
+\Needspace*{12\baselineskip}
+\subsection{Checked Sanity and Binder-Inhabitation Checks}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Checked theorem binder-inhabitation checks in the Lean~4 formalization. A binder-inhabitation check supplies values for the parameters and proofs of any hypotheses.}\label{tab:nonvac-witnesses}\\
+\toprule
+Witness declaration & Location & Witnessed theorem / role \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}c@{}}{\footnotesize\textsc{Table~\ref{tab:nonvac-witnesses}} (continued).}\\[4pt]
+\toprule
+Witness declaration & Location & Witnessed theorem / role \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem1\_\allowbreak{}part1\_\allowbreak{}reference\_\allowbreak{}conjecture} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:571} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part1\_\allowbreak{}reference\_\allowbreak{}conjecture}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem1\_\allowbreak{}part2\_\allowbreak{}pivot\_\allowbreak{}cycle\_\allowbreak{}span} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:576} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part2\_\allowbreak{}pivot\_\allowbreak{}cycle\_\allowbreak{}span}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:581} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:587} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem3\_\allowbreak{}uniform\_\allowbreak{}hub\_\allowbreak{}budgets} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:592} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}uniform\_\allowbreak{}hub\_\allowbreak{}budgets}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:597} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\*
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Sanity.\allowbreak{}hyp\_\allowbreak{}single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean:602} & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums}: Binder-inhabitation check (Sanity.lean in Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json) \\
+\noalign{\nobreak\kern0pt}
+\end{longtable}}
+
+\Needspace*{18\baselineskip}
+\section{Semantic Domain-Guard Audit}
+
+Table~\ref{tab:guards} audits checked arithmetic truncating and partial-domain operations (natural-number subtraction, integer/natural division and remainder, floor, real division by a non-constant denominator, truncating natural-number conversions, real logarithms/powers, and classical choice) in the formalized definitions and theorem interfaces; container and sequence indexing proof guards are checked directly in the transcribed Lean~4 definitions above; real divisions by nonzero numeric constants cannot divide by zero and are not listed.
+
+\Needspace*{8\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\caption{Audit of checked truncating and partial-domain arithmetic operations in the Lean~4 interface.}\label{tab:guards}\\
+\toprule
+Declaration & Operation & Domain guard and mathematical fidelity \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}c@{}}{\footnotesize\textsc{Table~\ref{tab:guards}} (continued).}\\[4pt]
+\toprule
+Declaration & Operation & Domain guard and mathematical fidelity \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sine\allowbreak{}Ratio\allowbreak{}Prod} & Real div (\texttt{Real.sin (Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}angle\allowbreak{}At · · · · ·)}) & Every sine denominator is evaluated on a valid inner angle in (0, π), hence strictly positive. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part2\_\allowbreak{}pivot\_\allowbreak{}cycle\_\allowbreak{}span} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sine\allowbreak{}Log\allowbreak{}Y} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines of valid angles in (0, π). \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull} & Nat sub (\texttt{· - Module.\allowbreak{}finrank.\allowbreak{}\{0, 0\} Real (Subtype.\{1\} (Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Angle\allowbreak{}Data ·) (fun (x : Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Angle\allowbreak{}Data ·) => Membership.\allowbreak{}mem.\allowbreak{}\{0, 0\} ...}) & Linear rank subtraction M - finrank(HomSpace) never underflows because HomSpace is a submodule of the M-dimensional ambient space. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness} & Nat sub (\texttt{((2 * Nat.choose · 3) + 1) - Nat.choose · 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$ (equality at $N = 3$), so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Realizable\allowbreak{}In\allowbreak{}Dim} & \texttt{Real.sqrt} & \texttt{Real.sqrt} is applied exclusively to nonnegative real sums of squares. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}log\allowbreak{}Sine\allowbreak{}Diff\allowbreak{}Vec} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines of valid angles in (0, π). \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}branch\allowbreak{}Code\allowbreak{}Rank4} & Nat sub (\texttt{12 - Module.finrank Real (Subtype (Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Angle\allowbreak{}Data 4) (fun (x : Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Angle\allowbreak{}Data (OfNat.ofNat.\{0\} Nat 4 (instOfNatNat 4))) => ...}) & Linear rank subtraction M - finrank(HomSpace) never underflows because HomSpace is a submodule of the M-dimensional ambient space. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees} & Nat sub (\texttt{- 3}) & Guarded by $N \ge 3$, giving 0 interior positions/edges at $N = 3$ without underflow. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Semicircle\allowbreak{}Fan\allowbreak{}Order} & Nat sub (\texttt{- 1}) & v : Fin N ensures $N \ge 1$ so $N - 1$ never underflows; every theorem invocation carries the $N \ge 3$ binder, giving $N - 1 \ge 2$. \\
+\texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}norm2} & \texttt{Real.sqrt} & \texttt{Real.sqrt} is applied exclusively to nonnegative real sums of squares or 3. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}realized\allowbreak{}Angle} & Real div (\texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}norm2 (Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}sub2 (· ·) (· ·)) * Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}norm2 (Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}sub2 (· ·) (· ·))}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Realizable\allowbreak{}In\allowbreak{}Dim} & Real div (\texttt{Real.sqrt · * Real.sqrt ·}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}uniform\_\allowbreak{}hub\_\allowbreak{}budgets} & Nat sub (\texttt{((2 * Nat.choose · 3) + 1) - Nat.choose · 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$, so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}angle\allowbreak{}At\_\allowbreak{}sub} & Real sub (\texttt{- θ₂}) & Operand \texttt{- θ₂} is an exact real difference in ℝ. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}card\_\allowbreak{}angle\allowbreak{}Triple} & Nat sub (\texttt{- 1}) & The lemma quantifies over all N : Nat with no lower bound. For $N \ge 1$, $N - 1$ is the exact predecessor; at $N = 0$ both sides are 0 (AngleTriple 0 is empty and the factor N is 0), so truncated subtraction never changes the value. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}card\_\allowbreak{}w\allowbreak{}Edge} & Nat sub (\texttt{- 1}) & The lemma has no $N \ge 3$ binder; the pivot o : Fin N gives $N \ge 1$, so $N - 1$ is the exact predecessor and $(N - 1)$.choose 2 counts edges among the $N - 1$ non-pivot vertices. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}card\_\allowbreak{}w\allowbreak{}Tri} & Nat sub (\texttt{- 1}) & The lemma has no $N \ge 3$ binder; the pivot o : Fin N gives $N \ge 1$, so $N - 1$ is the exact predecessor and $(N - 1)$.choose 3 counts triangles among the $N - 1$ non-pivot vertices. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}choose\_\allowbreak{}R\_\allowbreak{}identity} & Nat sub (\texttt{- N.choose 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$, so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}choose\_\allowbreak{}R\_\allowbreak{}identity} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}choose\_\allowbreak{}R\_\allowbreak{}identity} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ and $C(N, 2) - 1 \ge 2$ never underflow. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}coeff\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}rational\_\allowbreak{}vanish} & Complex div (\texttt{(z - p j)}) & Evaluated away from poles and cleared into a polynomial identity. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}cos\_\allowbreak{}ratio\_\allowbreak{}bounds} & Division (\texttt{(norm2 u * norm2 v)}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}cos\_\allowbreak{}realized\allowbreak{}Angle} & Division (\texttt{(norm2 (sub2 (p j) (p i)) * norm2 (sub2 (p k) (p i)))}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}det2\_\allowbreak{}unit2} & Division (\texttt{(norm2 u * norm2 v)}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}dim\_\allowbreak{}span\_\allowbreak{}quads\_\allowbreak{}ge} & Nat sub (\texttt{- N.choose 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$, so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}dot2\_\allowbreak{}unit2} & Division (\texttt{(norm2 u * norm2 v)}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}edge\allowbreak{}Arg\allowbreak{}Change\_\allowbreak{}angle\allowbreak{}At} & Real sub (\texttt{- qval i j hij}) & Operand \texttt{- qval i j hij} is an exact real difference in ℝ. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}explicit\allowbreak{}Basis\allowbreak{}Hubs\_\allowbreak{}spec} & Nat sub (\texttt{- N.choose 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$, so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}finrank\_\allowbreak{}Linear\allowbreak{}Hom\allowbreak{}Space} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ and $C(N, 2) - 1 \ge 2$ never underflow. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}fixed\allowbreak{}Fan\_\allowbreak{}smooth\_\allowbreak{}chart} & Nat sub (\texttt{- N.choose 2}) & For $N \ge 3$, $2C(N, 3) + 1 \ge C(N, 2)$, so natural subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}fixed\allowbreak{}Fan\_\allowbreak{}smooth\_\allowbreak{}chart} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}has\allowbreak{}Deriv\allowbreak{}At\_\allowbreak{}ray\_\allowbreak{}angle\_\allowbreak{}shift} & Division (\texttt{dot2}) & Ray-angle shift derivative divides only by strictly positive squared norm. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}has\allowbreak{}Deriv\allowbreak{}At\_\allowbreak{}ray\_\allowbreak{}angle\_\allowbreak{}shift} & Division (\texttt{normSq2}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inner\_\allowbreak{}y\allowbreak{}Coeff\_\allowbreak{}length\allowbreak{}Diff\allowbreak{}Map} & Real sub (\texttt{- xval a b hab}) & Operand \texttt{- xval a b hab} is an exact real difference in ℝ. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Free\allowbreak{}Angles\_\allowbreak{}cos\_\allowbreak{}bounds} & Division (\texttt{(2 * b)}) & Denominator \texttt{(2 * b)} uses strictly positive reconstructed side lengths. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Free\allowbreak{}Angles\_\allowbreak{}cos\_\allowbreak{}bounds} & Division (\texttt{(2 * a)}) & Denominator \texttt{(2 * a)} uses strictly positive reconstructed side lengths. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Free\allowbreak{}Angles\_\allowbreak{}cos\_\allowbreak{}bounds} & Division (\texttt{(2 * a * b)}) & Denominator \texttt{(2 * a * b)} uses strictly positive reconstructed side lengths. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Free\allowbreak{}Angles\_\allowbreak{}log\_\allowbreak{}sin\_\allowbreak{}ratios} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines or side ratios. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Free\allowbreak{}Angles\_\allowbreak{}spec} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines or side ratios. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}inv\allowbreak{}Star\allowbreak{}Angle\_\allowbreak{}log\_\allowbreak{}sin\_\allowbreak{}ratio} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines or side ratios. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}log\_\allowbreak{}sin\_\allowbreak{}ratio\_\allowbreak{}inv\allowbreak{}Star\allowbreak{}Angle} & \texttt{Real.log} & \texttt{Real.log} is applied exclusively to strictly positive sines or side ratios. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}planar\_\allowbreak{}law\_\allowbreak{}of\_\allowbreak{}sines} & Real div (\texttt{Real.sin}) & Sine denominator is evaluated strictly on valid angles in (0, π). \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sas\_\allowbreak{}triangle\_\allowbreak{}angles} & Real div (\texttt{Real.sin}) & Sine denominator is evaluated strictly on valid angles in (0, π). \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sas\_\allowbreak{}triangle\_\allowbreak{}angles} & Division (\texttt{(norm2 (sub2 (0, 0) P) * norm2 (sub2 Q P))}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sas\_\allowbreak{}triangle\_\allowbreak{}angles} & Division (\texttt{(norm2 (sub2 (0, 0) Q) * norm2 (sub2 P Q))}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sin\_\allowbreak{}pi\_\allowbreak{}div\_\allowbreak{}six\_\allowbreak{}multiples} & \texttt{Real.sqrt} & \texttt{Real.sqrt} is applied exclusively to nonnegative real sums of squares or 3. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}sin\_\allowbreak{}realized\allowbreak{}Angle} & Division (\texttt{(norm2 (sub2 (p j) (p i)) * norm2 (sub2 (p k) (p i)))}) & Norm/\allowbreak{}square-root denominator is strictly positive on noncollinear rays. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}star\_\allowbreak{}triples\_\allowbreak{}basis\_\allowbreak{}cycle\allowbreak{}Space\allowbreak{}W} & Nat sub (\texttt{- 2}) & Guarded by $N \ge 3$, so $N - 2 \ge 1$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Ray\allowbreak{}Cycle} & Nat sub (\texttt{- 1}) & i : Fin N ensures $N \ge 1$, so $N - 1$ is the exact number of rays at i and never underflows; the compared theorem \texttt{single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums} carries the $N \ge 3$ binder, giving $N - 1 \ge 2$. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Satisfies\allowbreak{}Adjacent\allowbreak{}Sums} & Nat sub (\texttt{- 1}) & i : Fin N ensures $N \ge 1$, so $N - 1$ is the exact number of rays at i and never underflows; the compared theorem \texttt{single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums} carries the $N \ge 3$ binder, giving $N - 1 \ge 2$. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Satisfies\allowbreak{}Adjacent\allowbreak{}Sums} & Nat sub & The hypothesis $s + 1 < t$ comes before $t - s$ in the same clause, so $t - s \ge 2$ is the exact number of consecutive angles from position s to position t. \\
+\texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability.\allowbreak{}arc\penalty5000{}Sum} & \texttt{Finset.range} & The range 0, ..., $n - 1$ adds exactly the n consecutive angles that start at position s, and ray takes every natural index, so no position is out of range. At $n = 0$ the sum is 0. The uses are $n = t - s$ with $s + 1 < t$, $n = N - 1$ with $N \ge 3$, and n with $2 \le n$, so no use is empty. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Ray\allowbreak{}Cycle.\allowbreak{}ray\_\allowbreak{}mod} & Nat mod (\texttt{\% (N - 1)}) & The lemma has no $N \ge 3$ binder. Its hypothesis \texttt{IsRayCycle} p i ray gives ray t : Fin N with ray t different from i, so $N \ge 2$ and $N - 1 \ge 1$: the modulus is positive. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Ray\allowbreak{}Cycle.\allowbreak{}ray\_\allowbreak{}mod} & Nat sub (\texttt{- 1}) & The lemma has no $N \ge 3$ binder. Its hypothesis \texttt{IsRayCycle} p i ray gives ray t : Fin N with ray t different from i, so $N \ge 2$ and $N - 1 \ge 1$: the subtraction never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Ray\allowbreak{}Cycle.\allowbreak{}ray\_\allowbreak{}ne} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}Is\allowbreak{}Ray\allowbreak{}Cycle.\allowbreak{}turn\_\allowbreak{}add} & Nat sub (\texttt{- 1}) & Guarded by the $N \ge 3$ binder, so $N - 1 \ge 2$ never underflows. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}additive\_\allowbreak{}of\_\allowbreak{}adjacent\_\allowbreak{}sums} & \texttt{Finset.range} & The ranges over m, n and $t - s$ have at least two terms, by $2 \le m$, $2 \le n$ and $s + 1 < t$ in the lemma, so no sum is empty and $t - s$ is exact. The lemma is applied with $m = N - 1$ under the $N \ge 3$ binder. \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}adjacent\_\allowbreak{}sums\_\allowbreak{}of\_\allowbreak{}additive} & \texttt{Finset.range} & The ranges over m, n and $t - s$ have at least two terms, by $2 \le m$, $2 \le n$ and $s + 1 < t$ in the lemma, so no sum is empty and $t - s$ is exact. The lemma is applied with $m = N - 1$ under the $N \ge 3$ binder. \\*
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}arc\_\allowbreak{}split} & \texttt{Finset.range} & The lemma splits a sum of $a + b$ consecutive terms into the first a and the next b. An empty range has sum 0, so the identity also holds at $a = 0$ or $b = 0$. \\
+\noalign{\nobreak\kern0pt}
+\end{longtable}}
+
+\Needspace*{6\baselineskip}
+\subsection{Domain-Modeling and Assumption Fidelity}\label{subsec:domain-modeling}
+
+No external empirical, physical, or protocol domain-model assumptions apply beyond the pure-mathematical definitions in Section~2.
+
+\Needspace*{18\baselineskip}
+\section{Module and Toolchain SHA-256 Provenance}
+
+Table~\ref{tab:hashes} lists the full SHA-256 checksum and exact line count of all $20$ audited Lean~4, comparator, and toolchain files (verified byte-for-byte against the archived proof sources; companion archive \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}).
+
+\Needspace*{8\baselineskip}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}r>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\caption{Full SHA-256 checksums and line counts of audited formalization files.}\label{tab:hashes}\\
+\toprule
+File & SHA-256 checksum & Lines & Role \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}c@{}}{\footnotesize\textsc{Table~\ref{tab:hashes}} (continued).}\\[4pt]
+\toprule
+File & SHA-256 checksum & Lines & Role \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability.lean} & \texttt{8973ced973511b09\allowbreak{}3089812411e01806\allowbreak{}45e6cd071aad4e82\allowbreak{}50876d7b46962ccf} & 11 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Adjacent\allowbreak{}Sums.lean} & \texttt{f8f0c0d97291a929\allowbreak{}bf763b7f834f76b0\allowbreak{}ae19d46fb82740fd\allowbreak{}3f523ef6f7249764} & 756 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Circular\allowbreak{}And\allowbreak{}Middle.lean} & \texttt{6747ac71930f6d01\allowbreak{}112d5433b9aaaa3e\allowbreak{}22a34f725cc3612b\allowbreak{}17a78c029efaa674} & 2048 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Defs.lean} & \texttt{6e9b7d2bd0143a4f\allowbreak{}66c77ba681548c21\allowbreak{}cfd015a9c304a869\allowbreak{}ee32726ed68c2b29} & 684 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Four\allowbreak{}Point.lean} & \texttt{5118adccd2cec75a\allowbreak{}a52984f4160ddd1e\allowbreak{}87f4c05999990efb\allowbreak{}e2b981a647221d1f} & 2328 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Hub\allowbreak{}Budgets.lean} & \texttt{3a8b2097130b7b37\allowbreak{}15d07b58edf5b633\allowbreak{}1117bd4cf8706d14\allowbreak{}996c14ac75f8ba8a} & 1518 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Rank\allowbreak{}Affine.lean} & \texttt{b8159d7c68b4046c\allowbreak{}82e0f73ae4acc9c0\allowbreak{}60486b89837d559b\allowbreak{}d881c00165b25cff} & 1634 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Sanity.lean} & \texttt{e5e2533979018d15\allowbreak{}6d9c1c1a8e65013a\allowbreak{}e5964ab4707f405e\allowbreak{}1d8e93a596046f1e} & 957 & Sanity \& binder-inhabitation test suite \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Single\allowbreak{}Fan.lean} & \texttt{c9160c4e3d956fcd\allowbreak{}ea2f422744bb743a\allowbreak{}1d6bd23726c7c0b8\allowbreak{}1118454775ece01d} & 2547 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Single\allowbreak{}Point.lean} & \texttt{382d457afba5c5e8\allowbreak{}8a2179ed60d51d74\allowbreak{}74a7031ed60a79be\allowbreak{}1ea8f20f38c1766f} & 2000 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Trig\allowbreak{}Geom.lean} & \texttt{5fd6472e60f5dfbc\allowbreak{}64bcd1248dd5c458\allowbreak{}b3e7ab1dd900c186\allowbreak{}1e301b1dd1e2de67} & 1484 & Lean 4 proof module \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}Verify.lean} & \texttt{35fc101e04d722bf\allowbreak{}8e196181a3cca3de\allowbreak{}480ce76cff6c7ee0\allowbreak{}e38eda129a9c4c8e} & 476 & Axiom audit entrypoint \\
+\texttt{Challenge.lean} & \texttt{dba4e05e60963700\allowbreak{}5ac4d28e148c6631\allowbreak{}e30a7eb35907ca93\allowbreak{}6b0f5839cd27429a} & 998 & Comparator theorem statements \\
+\texttt{Solution.lean} & \texttt{0d4d0ba70aefd8ed\allowbreak{}ddc4ca6eb67ab2da\allowbreak{}67c38f45c890e637\allowbreak{}137df83c7f026cc1} & 3 & Comparator proof bindings \\
+\texttt{comparator.json} & \texttt{df12d42755c74c8e\allowbreak{}5c39e9ee1ed730cc\allowbreak{}9c97d47eb080089b\allowbreak{}bbf268bf9e5eddc0} & 22 & Comparator theorem mapping \\
+\texttt{lean-toolchain} & \texttt{ca5f1f601d34c490\allowbreak{}79e38d7e7041eb0f\allowbreak{}2a9c227fbc1df0f4\allowbreak{}04820069a052330c} & 1 & Pinned Lean 4 toolchain \\
+\texttt{lakefile.toml} & \texttt{340cef7f5608372a\allowbreak{}aa27ebd6df177857\allowbreak{}1261cb105ad49c61\allowbreak{}f81e0960a180eb2b} & 21 & Lake build configuration \\
+\texttt{lake-manifest.json} & \texttt{aa346c824a4d158a\allowbreak{}eaeeb4259c8ae0c4\allowbreak{}35fca6ccb42fb83c\allowbreak{}b3bb9a6f18cfa581} & 117 & Pinned Mathlib / dependency lockfile \\
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}axioms.out} & \texttt{72280351362aff0a\allowbreak{}d09c7498b7ce3fa9\allowbreak{}a05856dfdd7d9b2b\allowbreak{}1bc4a314234a8417} & 1892 & Recorded \#print axioms output \\*
+\texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability/\allowbreak{}receipt.json} & \texttt{45bab09c2b78ebb2\allowbreak{}b52e6b7d30f37980\allowbreak{}0ed2c6c4554c5536\allowbreak{}b5ae8b05abc383e2} & 6318 & Lean verification receipt \\
+\noalign{\nobreak\kern0pt}
+\end{longtable}}
+
+\end{document}

@@ -1,0 +1,920 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.90in,footskip=24pt]{geometry}
+\raggedbottom
+\emergencystretch=3.0em
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{verbatim,fancyvrb}
+\usepackage{microtype}
+\AddToHook{env/verbatim/begin}{\microtypesetup{protrusion=false}}
+\AddToHook{env/Verbatim/begin}{\microtypesetup{protrusion=false}}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{float}
+\newfloat{paperbox}{htbp}{lob}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{newunicodechar}
+\newunicodechar{₀}{\ifmmode_0\else\textsubscript{0}\fi}
+\newunicodechar{₁}{\ifmmode_1\else\textsubscript{1}\fi}
+\newunicodechar{₂}{\ifmmode_2\else\textsubscript{2}\fi}
+\newunicodechar{₃}{\ifmmode_3\else\textsubscript{3}\fi}
+\newunicodechar{₄}{\ifmmode_4\else\textsubscript{4}\fi}
+\newunicodechar{₅}{\ifmmode_5\else\textsubscript{5}\fi}
+\newunicodechar{₆}{\ifmmode_6\else\textsubscript{6}\fi}
+\newunicodechar{₇}{\ifmmode_7\else\textsubscript{7}\fi}
+\newunicodechar{₈}{\ifmmode_8\else\textsubscript{8}\fi}
+\newunicodechar{₉}{\ifmmode_9\else\textsubscript{9}\fi}
+\newunicodechar{⁰}{\ifmmode^0\else\textsuperscript{0}\fi}
+\newunicodechar{⁴}{\ifmmode^4\else\textsuperscript{4}\fi}
+\newunicodechar{⁵}{\ifmmode^5\else\textsuperscript{5}\fi}
+\newunicodechar{⁶}{\ifmmode^6\else\textsuperscript{6}\fi}
+\newunicodechar{⁷}{\ifmmode^7\else\textsuperscript{7}\fi}
+\newunicodechar{⁸}{\ifmmode^8\else\textsuperscript{8}\fi}
+\newunicodechar{⁹}{\ifmmode^9\else\textsuperscript{9}\fi}
+\newunicodechar{ᵃ}{\ifmmode^a\else\textsuperscript{a}\fi}
+\newunicodechar{ᵇ}{\ifmmode^b\else\textsuperscript{b}\fi}
+\newunicodechar{ᶜ}{\ifmmode^c\else\textsuperscript{c}\fi}
+\newunicodechar{ᵈ}{\ifmmode^d\else\textsuperscript{d}\fi}
+\newunicodechar{ᵉ}{\ifmmode^e\else\textsuperscript{e}\fi}
+\newunicodechar{ᶠ}{\ifmmode^f\else\textsuperscript{f}\fi}
+\newunicodechar{ᵍ}{\ifmmode^g\else\textsuperscript{g}\fi}
+\newunicodechar{ʰ}{\ifmmode^h\else\textsuperscript{h}\fi}
+\newunicodechar{ⁱ}{\ifmmode^i\else\textsuperscript{i}\fi}
+\newunicodechar{ʲ}{\ifmmode^j\else\textsuperscript{j}\fi}
+\newunicodechar{ᵏ}{\ifmmode^k\else\textsuperscript{k}\fi}
+\newunicodechar{ˡ}{\ifmmode^l\else\textsuperscript{l}\fi}
+\newunicodechar{ᵐ}{\ifmmode^m\else\textsuperscript{m}\fi}
+\newunicodechar{ⁿ}{\ifmmode^n\else\textsuperscript{n}\fi}
+\newunicodechar{ᵒ}{\ifmmode^o\else\textsuperscript{o}\fi}
+\newunicodechar{ᵖ}{\ifmmode^p\else\textsuperscript{p}\fi}
+\newunicodechar{ʳ}{\ifmmode^r\else\textsuperscript{r}\fi}
+\newunicodechar{ˢ}{\ifmmode^s\else\textsuperscript{s}\fi}
+\newunicodechar{ᵗ}{\ifmmode^t\else\textsuperscript{t}\fi}
+\newunicodechar{ᵘ}{\ifmmode^u\else\textsuperscript{u}\fi}
+\newunicodechar{ᵛ}{\ifmmode^v\else\textsuperscript{v}\fi}
+\newunicodechar{ʷ}{\ifmmode^w\else\textsuperscript{w}\fi}
+\newunicodechar{ˣ}{\ifmmode^x\else\textsuperscript{x}\fi}
+\newunicodechar{ʸ}{\ifmmode^y\else\textsuperscript{y}\fi}
+\newunicodechar{ᶻ}{\ifmmode^z\else\textsuperscript{z}\fi}
+\newunicodechar{ᵀ}{\ifmmode^T\else\textsuperscript{T}\fi}
+\newunicodechar{⁺}{\ifmmode^+\else\textsuperscript{+}\fi}
+\newunicodechar{⁻}{\ifmmode^-\else\textsuperscript{-}\fi}
+\newunicodechar{ᐟ}{\ifmmode\text{\textsuperscript{/}}\else\textsuperscript{/}\fi}
+\newunicodechar{⁄}{/}
+\newunicodechar{∕}{/}
+\newunicodechar{⊗}{\ifmmode\otimes\else$\otimes$\fi}
+\newunicodechar{⊕}{\ifmmode\oplus\else$\oplus$\fi}
+\newunicodechar{⊖}{\ifmmode\ominus\else$\ominus$\fi}
+\newunicodechar{⊘}{\ifmmode\oslash\else$\oslash$\fi}
+\newunicodechar{⊙}{\ifmmode\odot\else$\odot$\fi}
+\newunicodechar{†}{\ifmmode\dagger\else\textdagger\fi}
+\newunicodechar{ℏ}{\ifmmode\hbar\else$\hbar$\fi}
+\newunicodechar{⟪}{\ifmmode\langle\!\langle\else$\langle\!\langle$\fi}
+\newunicodechar{⟫}{\ifmmode\rangle\!\rangle\else$\rangle\!\rangle$\fi}
+\newunicodechar{‖}{\ifmmode\Vert\else$\Vert$\fi}
+\newunicodechar{′}{\ifmmode\text{$'$}\else$'$\fi}
+\newunicodechar{″}{\ifmmode\text{$''$}\else$''$\fi}
+\newunicodechar{‴}{\ifmmode\text{$'''$}\else$'''$\fi}
+\newunicodechar{⪯}{\ifmmode\preceq\else$\preceq$\fi}
+\newunicodechar{⪰}{\ifmmode\succeq\else$\succeq$\fi}
+\newunicodechar{≼}{\ifmmode\preccurlyeq\else$\preccurlyeq$\fi}
+\newunicodechar{≽}{\ifmmode\succcurlyeq\else$\succcurlyeq$\fi}
+\newunicodechar{≺}{\ifmmode\prec\else$\prec$\fi}
+\newunicodechar{≻}{\ifmmode\succ\else$\succ$\fi}
+\newunicodechar{≾}{\ifmmode\precsim\else$\precsim$\fi}
+\newunicodechar{≿}{\ifmmode\succsim\else$\succsim$\fi}
+\newunicodechar{⊢}{\ifmmode\vdash\else$\vdash$\fi}
+\newunicodechar{⊣}{\ifmmode\dashv\else$\dashv$\fi}
+\newunicodechar{⊨}{\ifmmode\models\else$\models$\fi}
+\newunicodechar{⊩}{\ifmmode\Vdash\else$\Vdash$\fi}
+\newunicodechar{⊬}{\ifmmode\nvdash\else$\nvdash$\fi}
+\newunicodechar{⊭}{\ifmmode\nvDash\else$\nvDash$\fi}
+\newunicodechar{⟦}{\ifmmode[\![\else$[\![$\fi}
+\newunicodechar{⟧}{\ifmmode]\!]\else$]\!]$\fi}
+\newunicodechar{⊸}{\ifmmode\multimap\else$\multimap$\fi}
+\newunicodechar{⇓}{\ifmmode\Downarrow\else$\Downarrow$\fi}
+\newunicodechar{⇑}{\ifmmode\Uparrow\else$\Uparrow$\fi}
+\newunicodechar{⟶}{\ifmmode\longrightarrow\else$\longrightarrow$\fi}
+\newunicodechar{⟹}{\ifmmode\Longrightarrow\else$\Longrightarrow$\fi}
+\newunicodechar{⟺}{\ifmmode\Longleftrightarrow\else$\Longleftrightarrow$\fi}
+\newunicodechar{□}{\ifmmode\square\else$\square$\fi}
+\newunicodechar{◇}{\ifmmode\lozenge\else$\lozenge$\fi}
+\newunicodechar{⇌}{\ifmmode\rightleftharpoons\else$\rightleftharpoons$\fi}
+\newunicodechar{⊻}{\ifmmode\veebar\else$\veebar$\fi}
+\newunicodechar{ℋ}{\ifmmode\mathcal{H}\else$\mathcal{H}$\fi}
+\newunicodechar{ℒ}{\ifmmode\mathcal{L}\else$\mathcal{L}$\fi}
+\usepackage[
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+]{hyperref}
+\pdfstringdefDisableCommands{%
+  \def\allowbreak{}%
+  \def\_{\string_}%
+  \def\textunderscore{\string_}%
+  \def\textasciicircum{\string^}%
+  \def\textasciitilde{\string~}%
+}
+\hypersetup{
+  pdftitle={Planar Angle Realizability on Fixed Branches and from a Single Fan},
+  pdfauthor={Tyler B. Hughes},
+  pdfsubject={MSC 2020: 52C35, 51M04, 05B35},
+  pdfkeywords={planar angle realizability, sine-law constraints, chirotopes, single-fan criteria, cycle space, Lean 4 formalization}
+}
+\def\UrlBreaks{\do\/\do-\do.\do_}
+\def\UrlNoBreaks{\do\:}
+
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{rulegray}{HTML}{C6D2DC}
+\definecolor{codebg}{HTML}{F7F9FB}
+\providecolor{hcsNavy}{HTML}{1B4F72}
+\providecolor{hcsLinkBlue}{HTML}{0055CC}
+\providecolor{hcsDarkNavy}{HTML}{163A54}
+\providecolor{hcsGold}{HTML}{D49B1A}
+\providecolor{hcsAmberInk}{HTML}{8A5A00}
+\providecolor{hcsAmberBg}{HTML}{FDF6E7}
+\providecolor{hcsGreen}{HTML}{1E6B45}
+\providecolor{hcsGreenBg}{HTML}{EAF5EF}
+\providecolor{hcsRed}{HTML}{A62626}
+\providecolor{hcsRedBg}{HTML}{FCEAEA}
+\providecolor{hcsTint}{HTML}{EDF3F7}
+\providecolor{hcsPanel}{HTML}{F2F4F6}
+\providecolor{hcsRule}{HTML}{A6BCCB}
+\providecolor{hcsMuted}{HTML}{4A5568}
+\providecolor{hcsInk}{HTML}{1A1A1A}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {2.2ex \@plus 0.6ex \@minus 0.2ex}%
+  {1.1ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {1.6ex \@plus 0.4ex \@minus 0.2ex}%
+  {0.7ex \@plus 0.2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.2ex \@plus 0.3ex \@minus 0.1ex}%
+  {-0.6em}%
+  {\normalfont\normalsize\bfseries}}
+\mathchardef\paper@comma=\mathcode`\,
+\mathcode`\,="8000
+{\catcode`\,=\active \gdef,{\paper@comma\penalty200\relax}}
+\AtBeginEnvironment{Verbatim}{\mathcode`\,=\paper@comma}
+\AtBeginEnvironment{BVerbatim}{\mathcode`\,=\paper@comma}
+\AtBeginEnvironment{LVerbatim}{\mathcode`\,=\paper@comma}
+\AtBeginEnvironment{SaveVerbatim}{\mathcode`\,=\paper@comma}
+\apptocmd{\FV@CatCodes}{\mathcode`\,=\paper@comma}{}{}
+\AtBeginEnvironment{theorem}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\AtBeginEnvironment{proposition}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\AtBeginEnvironment{lemma}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\AtBeginEnvironment{corollary}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\AtBeginEnvironment{conjecture}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\AtBeginEnvironment{mainresult}{\if@nobreak\else\needspace{5\baselineskip}\fi}
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \centering\footnotesize\textsc{#1{#2.}}\enspace #3\endgraf\vskip\baselineskip}%
+  \hss}}}
+\makeatother
+
+\newenvironment{highlightbox}[1][]{\par\medskip\noindent\ignorespaces}{\par\medskip}
+\newenvironment{wideeq}{}{}
+\newenvironment{keyresult}[1][]{\par\medskip\noindent\ifstrempty{#1}{}{\textbf{#1.}\ }\ignorespaces}{\par\medskip}
+\newenvironment{calloutbox}[1][]{\par\medskip\noindent\ifstrempty{#1}{}{\textbf{#1.}\ }\ignorespaces}{\par\medskip}
+\newenvironment{scopebox}[1][]{\par\medskip\noindent\ifstrempty{#1}{}{\textbf{#1.}\ }\ignorespaces}{\par\medskip}
+\newcommand{\hcstoprule}{\toprule}
+\newcommand{\hcsbottomrule}{\bottomrule}
+\newcommand{\tablesubhead}[2]{\multicolumn{#1}{c}{\textbf{#2}}\\}
+\newcommand{\tierlean}{Lean Kernel}
+\newcommand{\tierwritten}{Written}
+\newcommand{\tierexternal}{External}
+\newcommand{\tierconditional}{Lean (conditional)}
+\newcommand{\tierimplication}{Lean (implication)}
+\newcommand{\tiercert}{Cert-only}
+\newcommand{\tiercertonly}{Cert-only}
+\newcommand{\tiernative}{Native-decide}
+\newcommand{\tieropen}{Open}
+\newcommand{\statuspass}[1]{\textsf{#1}}
+\newcommand{\statuswarn}[1]{\textsf{#1}}
+\newcommand{\statusfail}[1]{\textsf{#1}}
+\newcommand{\statusna}[1]{\textsf{#1}}
+\newcommand{\auditpass}[1]{\textsf{#1}}
+\newcommand{\auditwarn}[1]{\textsf{#1}}
+\newcommand{\auditfail}[1]{\textsf{#1}}
+\newcommand{\auditna}[1]{\textsf{#1}}
+\providecommand{\datesbox}[2]{}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{note}[theorem]{Note}
+\theoremstyle{plain}
+\newtheorem{applemma}{Lemma}[section]
+
+\usepackage{needspace}
+
+\makeatletter
+\let\paper@resizebox\resizebox
+\newsavebox\paper@fitbox
+\newdimen\paper@fitwd
+\newcount\paper@permille
+\def\paper@fitid{0}
+\def\paper@fitlog#1{\typeout{table-fit: id=\paper@fitid\space mode=#1 permille=\the\paper@permille}}
+\def\paper@fittry#1#2{\sbox\paper@fitbox{#1#2}%
+  \ifdim\wd\paper@fitbox>\paper@fitwd\relax\else\paper@permille=1000\relax\fi}
+\newcommand\papertablefit[1]{\def\paper@fitid{#1}\gdef\paper@lastfitid{#1}%
+  \columnwidth\linewidth\let\resizebox\paper@tableresizebox}
+\gdef\paper@lastfitid{0}
+\newsavebox\paper@rotbox
+\newenvironment{papersideways}{\begin{lrbox}\paper@rotbox\begin{minipage}{\textheight}}{%
+  \end{minipage}\end{lrbox}%
+  \@tempdima\ht\paper@rotbox\advance\@tempdima\dp\paper@rotbox
+  \ifdim\@tempdima>\textwidth
+    \paper@permille=\numexpr\textwidth*1000/\@tempdima\relax
+    \typeout{table-fit: id=\paper@lastfitid\space mode=sideways-tall permille=\the\paper@permille}%
+  \fi
+  \centering\rotatebox{90}{\usebox\paper@rotbox}}
+\def\paper@tableresizebox{\@ifstar{\paper@resizebox*}{\paper@fitresize}}
+\def\paper@fitresize#1#2#3{\def\@tempa{#2}\def\@tempb{!}%
+  \ifx\@tempa\@tempb\paper@fit{#1}{#3}\else\paper@resizebox{#1}{#2}{#3}\fi}
+\def\paper@fit#1#2{\setlength\paper@fitwd{#1}\paper@permille=0\relax
+  \paper@fittry{\small}{#2}%
+  \ifnum\paper@permille=1000 \paper@fitlog{small}\else
+  \paper@fittry{\footnotesize}{#2}%
+  \ifnum\paper@permille=1000 \paper@fitlog{footnotesize}\else
+  \paper@fittry{}{#2}%
+  \ifnum\paper@permille=1000 \paper@fitlog{natural}\else
+  \paper@fittry{\setlength\tabcolsep{0.5\tabcolsep}}{#2}%
+  \ifnum\paper@permille=1000 \paper@fitlog{tabcolsep}\else
+  \paper@permille=\numexpr\paper@fitwd*1000/\wd\paper@fitbox\relax
+  \paper@fitlog{shrink}%
+  \sbox\paper@fitbox{\paper@resizebox{\paper@fitwd}{!}{\usebox\paper@fitbox}}%
+  \fi\fi\fi\fi
+  \usebox\paper@fitbox}
+\makeatother
+
+\input{numbers.gen.tex}
+
+\title[Planar angle realizability and sharp cycle tests]{Planar Angle Realizability on Fixed Branches and from a Single Fan}
+\author{Tyler B.\ Hughes}
+\address{Independent Researcher, United States}
+\date{December 23, 2026}
+\subjclass[2020]{52C35, 51M04, 05B35}
+\keywords{planar angle realizability, sine-law constraints, chirotopes, single-fan criteria, cycle space, Lean~4 formalization}
+\thanks{AI-assisted preprint: AI systems generated and checked this work; no human mathematician has yet refereed the proof. $9$ of $9$ main results are formally verified in pure-kernel Lean~4 with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only; see Section~\ref{sec:verif}, the companion verification dossier, and \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}. The statement audit is an automated check only.}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Conjecture 1 of D\"umbgen, El Helou, and Scholefield (2020) for complete nondegenerate planar angle tables in $(0,\pi)$ on $N\ge 3$ points. On any fixed reference branch, single-point, rooted-triangle, and four-set sine-law equations characterize same-sign realizability (sufficing for arbitrary alternating signs), unique up to similarity with reflection. Cycle-space-spanning families on $K_{N-1}$ suffice (sharp minimum $\binom{N-2}{2}$). Linear rank $L=M-\binom{N}{2}+1$ has local affine-hull equality. Two $N=4$ branches sharing clockwise lists pool to triangle sums alone, refining our class-wide companion result. Under triangle sums and one fan, hub sets suffice at rank $R=\binom{N-2}{2}+2\binom{N-1}{3}$ (minimum per-four-set budgets $3$ for $N=4,5$; $2$ for $6\le N\le 9$; $1$ for $N\ge 10$). At $N=4$, 37 codes are feasible; under triangle sums and four fans, one hub suffices strictly within $2\delta/3$ of a realization (margin $\delta$). We reprove circular-order chirotope recovery for nontriangular hulls (Aichholzer et al.), separating independent fans. Triangle sums and all fans, one semicircular, make star hubs and spanning-tree middle comparisons suffice. All 9 theorems are pure-kernel Lean 4. Companion page and archive: \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Source Conventions, and Main Results}
+\label{sec:intro}
+
+As an angle analogue of Euclidean distance matrices~\cite{dokmanic2015}, D\"umbgen, El Helou, and Scholefield~\cite{dumbgen2020} study complete tables of planar inner angles $\theta_i(j,k) \in (0,\pi)$ among $N \ge 3$ labeled points in general position. They pair linear constraints $A\theta = b$ (adjacent-angle and triangle sums) with $K = \binom{N}{4}$ four-point sine-law equations, prove necessity (Proposition~1), and pose sufficiency as Conjecture~1 (\S4.4, p.~3): \emph{if both linear and non-linear constraints are satisfied, then the angle set $\theta$ is realizable.}
+
+Prieto-Mart\'{\i}nez~\cite{prietomartinez2022} treats conformal embeddability of abstract angle spaces: in the noncollinear setting his Lemma~5 and Theorem~6 reduce Euclidean distance compatibility to four-point subspaces, Proposition~7(c) tests all permutations of a hub sine identity~(EC3) with ratio consistency~(EC4), and Theorem~9 adds an unordered adjacent-angle disjunction from a Gram determinant (Eq.~(11)) on every tetragon. It leaves open the single-hub reduction, the linear rank, single-fan sharpness, and sparse test budgets. Related work treats angles on a fixed triangulation~\cite{dibattista1996}, angle rigidity and localization~\cite{chen2021,jing2022,huang2026}, subtended angles~\cite{balister2015}, and order types from radial systems of genuine point sets~\cite{aichholzer2014,aichholzer2017}.
+
+We resolve Conjecture~1 under both readings of its linear hypothesis (Theorems~\ref{thm:c1}--\ref{thm:c4}, on fixed reference branches) and build a reference-free theory from a single planar fan (Theorems~\ref{thm:c5}--\ref{thm:c9}); Section~\ref{subsec:sharpness} shows that the star hub tests and the four-fan hypothesis cannot be dropped.
+
+Our companion paper~\cite{hughes2026classwide} pools tests over whole clockwise classes. It already reconstructs a drawing from the single-point equations for arbitrary alternating signs, all triangle sums and one star of sine tests (its Theorem~2), shows that no test in that star can be omitted (Proposition~5), and shows that at $N = 4$ the triangle sums alone give the affine hull of each class with triangular hull (Theorem~8). This paper adds the reduction to triangle sums at one root, the cycle-space criterion for arbitrary test families at a pivot, local affine-hull equality within a fixed branch, the two-branch form of the pooling failure (Theorem~\ref{thm:c4}), and the single-fan theory.
+
+\subsection{Setup and reconciliation of source conventions}
+\label{subsec:setup}
+
+For $N \ge 3$, set $V = \{1,\dots,N\}$, $E = \binom{V}{2}$, $\mathcal{T} = \binom{V}{3}$, $ij = \{i,j\}$, and $ijk = \{i,j,k\}$. Following \S3.1 of~\cite{dumbgen2020}, an \emph{angle table} $\theta \in \mathbb{R}^M$ assigns an inner angle $\theta_i(j,k) = \theta_i(k,j)$ to each of the $M = N\binom{N-1}{2} = 3|\mathcal{T}|$ triples $(i;\{j,k\})$; it is \emph{valid} if every entry lies in $(0,\pi)$. A configuration $p \in (\mathbb{R}^2)^N$ is \emph{noncollinear} if $\det(p_j - p_i, p_k - p_i) \neq 0$ for all distinct $i,j,k$, and it \emph{realizes} $\theta$ if the smaller angle between $p_j - p_i$ and $p_k - p_i$ equals $\theta_i(j,k)$. Similarities include reflections.
+
+The \emph{chirotope} of $p$ is $\chi_p(i,j,k) = \operatorname{sgn}\det(p_j - p_i, p_k - p_i)$. An \emph{alternating sign assignment} $\chi$ assigns $\pm 1$ to ordered distinct triples with $\chi(i,k,j) = -\chi(i,j,k) = -\chi(j,k,i)$. Given $\chi$, the single-point system $(S)$ imposes, for every $i \in V$ and every $j < k < l$ in $V \setminus \{i\}$ with $c_{ab} = \chi(i,a,b)$,
+\begin{equation}
+\label{eq:S}
+  c_{jk}\theta_i(j,k) + c_{kl}\theta_i(k,l) + c_{lj}\theta_i(l,j)
+  = \begin{cases}
+      2\pi c_{jk}, & c_{jk} = c_{kl} = c_{lj},\\
+      0, & \text{otherwise}.
+    \end{cases}
+\end{equation}
+For $N = 3$, system~\eqref{eq:S} is vacuous. Write $(T)$ for all triangle angle-sum equations
+\begin{equation}
+\label{eq:T}
+  \theta_i(j,k) + \theta_j(i,k) + \theta_k(i,j) = \pi
+  \qquad (ijk \in \mathcal{T}),
+\end{equation}
+and $(T_r)$ for the $\binom{N-1}{2}$ equations of~\eqref{eq:T} containing a fixed root $r \in V$. The reference linear system $A_\chi\theta = b_\chi$ consists of~\eqref{eq:S} at every vertex together with $(T_r)$.
+
+For each four-set $\{a,b,c,d'\} \subseteq V$ and choice of hub $a$ with nonhub cyclic order $(b,c,d')$, the sine-law equation (Eq.~(5) of~\cite{dumbgen2020}) is
+\begin{equation}
+\label{eq:sine5}
+  \frac{\sin\theta_b(a,c)}{\sin\theta_b(a,d')}
+  \frac{\sin\theta_c(a,d')}{\sin\theta_c(a,b)}
+  \frac{\sin\theta_{d'}(a,b)}{\sin\theta_{d'}(a,c)} - 1 = 0.
+\end{equation}
+On valid tables, set $y^a_{bc} = \log\sin\theta_b(a,c) - \log\sin\theta_c(a,b)$ and define the logarithmic sine-law residual
+\begin{equation}
+\label{eq:F}
+  F(a;b,c,d') = y^a_{bc} + y^a_{cd'} + y^a_{d'b}.
+\end{equation}
+Then $F(a;b,c,d') = 0$ is equivalent to~\eqref{eq:sine5}, and reversing the nonhub cycle negates $F$.
+
+\paragraph{Four printed slips in~\cite{dumbgen2020}.}
+(i)~Eq.~(3) prints $L_{\mathrm{single}} = N \sum_{i=1}^{N-2} i = M$; the rank per vertex is $\sum_{i=1}^{N-3} i = \binom{N-2}{2}$ (Theorem~\ref{thm:c3}). (ii)~The arc sum $\sum_{i=k}^{k+\ell} \theta_n(i, i+1) = \theta_n(k, k+\ell)$ of \S4.1 should end at $i = k + \ell - 1$, and full turns need cyclic wrapping; \eqref{eq:S} covers both. (iii)~\S4.2 takes the SVD of $C^\top$, not of the sample matrix $\Theta$ in $\Theta C^\top = 0$ (Eq.~(4)). (iv)~Eq.~(6) leaves $K = \binom{N}{4}$ after $\mathrm{DOF} = 2N - 4$ and $L$; the true residual $\binom{N-2}{2}$ is smaller for $N \ge 5$ (Table~\ref{tab:counts}).
+
+\subsection{Statements of the nine main theorems}
+\label{subsec:statements}
+
+The first four theorems treat fixed reference branches.
+
+\begin{highlightbox}
+\begin{theorem}[Reference-based Conjecture 1 and arbitrary signs]\label{thm:c1}
+Let $N \ge 3$.
+\begin{enumerate}
+\item For every noncollinear reference configuration $p_{\mathrm{ref}} \in (\mathbb{R}^2)^N$ with chirotope $\chi = \chi_{p_{\mathrm{ref}}}$, every root $r \in V$, every choice of one ordering $(a,b,c,d')$ per four-set, and every valid angle table $\theta$, the linear system $A_\chi\theta = b_\chi$ together with~\eqref{eq:sine5} on all four-sets holds if and only if there exists a noncollinear planar realization $p$ of $\theta$ with $\chi_p = \chi$.
+\item Any two planar realizations of $\theta$ are related by a similarity (translation, positive scaling, and an orthogonal map including reflection).
+\item Sufficiency holds even when~\eqref{eq:S} is defined by an arbitrary alternating sign assignment $\chi$ on distinct triples (without presupposing $\chi$ is realizable), yielding a realization $p$ with $\chi_p(i,j,k) = \chi(i,j,k)$ on all distinct triples.
+\item A valid table $\theta$ is planar-realizable if and only if there exist an alternating sign assignment $\chi$, a root $r$, and valid four-set orderings satisfying $A_\chi\theta = b_\chi$ and~\eqref{eq:sine5} on all four-sets.
+\end{enumerate}
+\end{theorem}
+\end{highlightbox}
+
+\begin{theorem}[Pivot cycle-space criterion and sharp minimum]\label{thm:c2}
+Let $N \ge 3$.
+\begin{enumerate}
+\item For every alternating $\chi$, root $r \in V$, and valid $\theta$, the linear system $A_\chi\theta = b_\chi$ implies all triangle sums~\eqref{eq:T} and makes all hub choices and nonhub orderings on each four-set equivalent as zero tests: $F(a;b,c,d') = 0 \iff F(b;a,c,d') = 0 \iff F(a;c,b,d') = 0$.
+\item Fix any noncollinear reference $p_{\mathrm{ref}}$, root $r \in V$, pivot $o \in V$ with $W = V \setminus \{o\}$, subset $J \subseteq \binom{W}{3}$, and one arbitrary valid ordering on $\{o\} \cup t$ for each $t \in J$. Passing $A_{\chi_{p_{\mathrm{ref}}}}\theta = b_{\chi_{p_{\mathrm{ref}}}}$ and the chosen test $F = 0$ on every $t \in J$ guarantees realizability for all valid inputs on that branch if and only if the oriented triangle boundaries of $J$ span the real cycle space of the complete graph $K_W$ (the kernel of its oriented vertex-edge incidence matrix).
+\item Every spanning $J$ satisfies $|J| \ge \binom{N-2}{2}$, attained by the star family $J_s^* = \{t \in \binom{W}{3} : s \in t\}$ for any fixed $s \in W$. Whenever the boundaries of $J$ fail to span the cycle space of $K_W$, every realization $p_0$ on branch $\chi_{p_{\mathrm{ref}}}$ and every $\varepsilon > 0$ admit a valid non-realizable table $\theta$ on that branch passing all chosen tests on $J$ with $\|\theta - \theta(p_0)\|_\infty < \varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact linear rank and local affine-hull density]\label{thm:c3}
+For every $N \ge 3$, every noncollinear reference $p_{\mathrm{ref}} \in (\mathbb{R}^2)^N$, and every root $r \in V$, the angle count is $M = N\binom{N-1}{2}$ and the real rank of $A_{\chi_{p_{\mathrm{ref}}}}$ is
+\[
+  L = N\binom{N-2}{2} + \binom{N-1}{2} = M - \binom{N}{2} + 1.
+\]
+Moreover, for every $\varepsilon > 0$, the affine hull in $\mathbb{R}^M$ of the realizable angle tables $\theta(p)$ on branch $\chi_{p_{\mathrm{ref}}}$ with $\|p_i - p_{\mathrm{ref},i}\|_2 < \varepsilon$ for all $i \in V$ equals the full affine solution space $\{\theta \in \mathbb{R}^M : A_{\chi_{p_{\mathrm{ref}}}}\theta = b_{\chi_{p_{\mathrm{ref}}}}\}$ before angle bounds.
+\end{theorem}
+
+\begin{theorem}[Clockwise equivalency-class ambiguity at $N = 4$]\label{thm:c4}
+At $N = 4$, the ordered point sets
+\begin{align*}
+  p^{(1)} &= \big((0,0),(9,0),(0,9),(3,3)\big), \\
+  p^{(2)} &= \big((0,0),(0,9),(3,3),(9,0)\big)
+\end{align*}
+are noncollinear, share identical directed circular (and hence clockwise) neighbor lists at every vertex, and belong to distinct reference branches (codes $\texttt{444*}$ and $\texttt{33*3}$), with $\theta(p^{(2)})$ violating~\eqref{eq:S} for $\chi_{p^{(1)}}$. For every root $r \in \{1,2,3,4\}$, the affine hull of the union of their two branch affine spaces equals exactly $\{\theta \in \mathbb{R}^{12} : \text{\eqref{eq:T} holds}\}$. Furthermore, the explicit $\pi/6$-unit table $\theta^*$ in Theorem~\ref{thm:c7} is valid, satisfies~\eqref{eq:T} and the hub-$1$ sine-law test~\eqref{eq:sine5}, and is not planar-realizable.
+\end{theorem}
+
+\begin{table}[htbp]\papertablefit{1}
+\centering
+\caption{Counts, ranks, and uniform hub budgets (Theorem~\ref{thm:c6}) for $N = 3,\dots,10$: $M = 3\binom{N}{3}$, $\mathrm{DOF} = 2N-4$, $L = M - \binom{N}{2} + 1$, fixed-branch minimum $\binom{N-2}{2} = M - \mathrm{DOF} - L$, $R = \binom{N-2}{2} + 2\binom{N-1}{3}$, $K = \binom{N}{4}$, $k_{\min} = \lceil R/K \rceil$.}
+\label{tab:counts}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$N$ & $M$ & $\mathrm{DOF}$ & Linear rank $L$ & Fixed min $\binom{N-2}{2}$ & Ref.-free rank $R$ & Raw $K = \binom{N}{4}$ & $R / K$ & $k_{\min}$ \\
+\midrule
+3  & \val{m_3}  & \val{dof_3}  & \val{l_3}  & \val{cfixed_3}  & \val{r_3}  & \val{k_3}  & --- & --- \\
+4  & \val{m_4}  & \val{dof_4}  & \val{l_4}  & \val{cfixed_4}  & \val{r_4}  & \val{k_4}  & \val{ratio_4}  & \val{kmin_4} \\
+5  & \val{m_5}  & \val{dof_5}  & \val{l_5}  & \val{cfixed_5}  & \val{r_5}  & \val{k_5}  & \val{ratio_5}  & \val{kmin_5} \\
+6  & \val{m_6}  & \val{dof_6}  & \val{l_6}  & \val{cfixed_6}  & \val{r_6}  & \val{k_6}  & \val{ratio_6}  & \val{kmin_6} \\
+7  & \val{m_7}  & \val{dof_7}  & \val{l_7}  & \val{cfixed_7}  & \val{r_7}  & \val{k_7}  & \val{ratio_7}  & \val{kmin_7} \\
+8  & \val{m_8}  & \val{dof_8}  & \val{l_8}  & \val{cfixed_8}  & \val{r_8}  & \val{k_8}  & \val{ratio_8}  & \val{kmin_8} \\
+9  & \val{m_9}  & \val{dof_9}  & \val{l_9}  & \val{cfixed_9}  & \val{r_9}  & \val{k_9}  & \val{ratio_9}  & \val{kmin_9} \\
+10 & \val{m_10} & \val{dof_10} & \val{l_10} & \val{cfixed_10} & \val{r_10} & \val{k_10} & \val{ratio_10} & \val{kmin_10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A \emph{planar fan} at $i \in V$ is a family of unit vectors $u_{ij} \in \mathbb{R}^2$ ($j \neq i$) with $u_{ij}\cdot u_{ik} = \cos\theta_i(j,k)$. The \emph{single-fan assumptions} at a pivot $o$ require validity, all of~\eqref{eq:T}, and a planar fan at $o$. On each triangle $t = ijk$ ($i < j < k$) take base edge $e_t = ij$ and set $s_{t,e} = \log\sin\theta_v(u,w)$ for $e = uw \subset t$ opposite $v$. Putting $d_{t,e} = s_{t,e} - s_{t,e_t}$ and $(Bx)_{t,e} = x_e - x_{e_t}$ for $e \in \{jk, ik\}$ defines $B : \mathbb{R}^E \to \mathbb{R}^{2|\mathcal{T}|}$ and $d(\theta)$. Each hub test $F(a;b,c,d') = 0$ is linear in $d(\theta)$ with row $h(a;b,c,d')$ (canonical up to sign), and $r(Q)$ is the rank of the rows of a collection $Q$ of hub specifications $(q,a)$ with $q \in \binom{V}{4}$, $a \in q$.
+
+\begin{highlightbox}
+\begin{theorem}[Reference-free rank criterion and smooth submanifold]\label{thm:c5}
+Let $N \ge 3$. The kernel of $B$ is the one-dimensional space of constant edge vectors, and the hub rows span $\ker B^\top$ of dimension
+\[
+  R = 2\binom{N}{3} - \binom{N}{2} + 1 = \binom{N-2}{2} + 2\binom{N-1}{3}.
+\]
+For every pivot $o \in V$ and every $s \in W = V \setminus \{o\}$, the family
+\begin{align*}
+  &\{F(o;s,i,j) : i < j \text{ in } W \setminus \{s\}\} \\
+  &\qquad \cup \{F(i;o,j,k),\, F(j;o,i,k) : i < j < k \text{ in } W\}
+\end{align*}
+is an explicit basis of $\ker B^\top$. Under the single-fan assumptions at $o$, a valid table $\theta$ is planar-realizable if and only if $d(\theta) \in \operatorname{im} B$, and a hub collection $Q$ guarantees realizability for all single-fan inputs if and only if $r(Q) = R$. (Whenever a realization exists, uniqueness up to similarity including reflection holds by Theorem~\ref{thm:c1}(2).)
+
+More precisely, fix any noncollinear $p_0$ with table $\theta^0$, any $o \in V$, and any hub collection $Q$. On the open product domain $U \subset \mathbb{R}^{(N-2)+R}$ of free triangle-angle coordinates subject to~\eqref{eq:T} and the fixed fan table at $o$, there exist an open set $V \subset \mathbb{R}^{(N-2)+R}$, a real-analytic ($C^\omega$, in particular $C^\infty$) diffeomorphism $\Phi : U \to V$, and linear subspaces $S_{\mathrm{real}} \le S_{\mathrm{pass}}$ of dimensions $N - 2$ and $(N - 2) + R - r(Q)$ such that $\Phi$ maps the $Q$-passing locus onto $V \cap S_{\mathrm{pass}}$ (codimension $r(Q)$) and the realizable locus onto $V \cap S_{\mathrm{real}}$ (codimension $R - r(Q)$ inside $S_{\mathrm{pass}}$). Whenever $r(Q) < R$, for every $\varepsilon > 0$ there exists a valid table $\theta$ with the exact same fan at $o$ passing $Q$ and satisfying $\|\theta - \theta^0\|_\infty < \varepsilon$ that admits no realization in $\mathbb{R}^d$ for any dimension $d \in \mathbb{N}$.
+\end{theorem}
+\end{highlightbox}
+
+\begin{theorem}[Uniform four-set hub budgets]\label{thm:c6}
+For every $N \ge 4$ and every $k \in \{1,2,3,4\}$, the maximum possible rank $r(Q)$ over hub collections $Q$ choosing at most $k$ hubs on each four-set equals $\min\{R, k\binom{N}{4}\}$. Consequently, the smallest uniform budget $k$ admitting a full-rank (sufficient) choice is $3$ for $N \in \{4,5\}$, $2$ for $6 \le N \le 9$, and $1$ for $N \ge 10$. Every choice of at least $3$ distinct hubs per four-set satisfies $r(Q) = R$ globally, whereas for every $N \ge 4$ there exists a deficient choice using exactly $2$ distinct hubs per four-set with $r(Q) < R$.
+\end{theorem}
+
+At $N = 4$, write $x_{ij} = \theta_i(k,l)$ for $\{i,j,k,l\} = \{1,2,3,4\}$ and $s_i = \sum_{j \neq i} x_{ij}$. A \emph{branch code} lists one local equation per vertex: symbol $j$ means $s_i = 2x_{ij}$ (middle ray $j$), and $*$ means $s_i = 2\pi$ (rays surround $i$).
+
+\begin{theorem}[Four-point branch census, witness $\texttt{3142}$, and radius $2\delta/3$]\label{thm:c7}
+At $N = 4$, consider valid angle tables satisfying~\eqref{eq:T} and having planar fans at all four vertices.
+\begin{enumerate}
+\item Every specified pair of distinct hubs admits a non-realizable four-fan table passing those two hubs, whereas any three distinct hubs guarantee realizability.
+\item Locally, for any realizable table $\theta^0$ and any $\delta \le \min_m\{\theta^0_m, \pi - \theta^0_m\}$, every valid four-fan table $\theta$ satisfying~\eqref{eq:T}, $\|\theta - \theta^0\|_\infty < 2\delta/3$, and any single hub test is realizable.
+\item Among the $4^4 = \val{codes_total_n4}$ branch codes, exactly $\val{codes_feasible_n4}$ admit valid angles in $(0,\pi)$ satisfying~\eqref{eq:T}: the $\val{codes_reference_n4}$ reference codes $\texttt{2143}$, $\texttt{3412}$, $\texttt{4321}$, $\texttt{*111}$, $\texttt{2*22}$, $\texttt{33*3}$, and $\texttt{444*}$ each have rank $7$ with~\eqref{eq:T} and admit a noncollinear planar realization, while each of the remaining $\val{codes_nonrealizable_n4}$ feasible codes has rank $8$ with~\eqref{eq:T}, is satisfied by no noncollinear four-point configuration, and lies in the $S_4$-relabeling orbit of $\texttt{2311}$ or $\texttt{2341}$.
+\item The explicit table $\theta^*$ with rows (in lexicographic neighbor-pair order, in units of $\pi/6$)
+\[
+  (1,2,1),\quad (2,1,3),\quad (3,1,2),\quad (3,4,1)
+\]
+is valid, satisfies~\eqref{eq:T} and all four fans, has branch code $\texttt{3142}$, passes hubs $1$ and $2$, fails hubs $3$ and $4$, and fails $A_{\chi_{p_{\mathrm{ref}}}}\theta^* = b_{\chi_{p_{\mathrm{ref}}}}$ for every noncollinear four-point reference $p_{\mathrm{ref}}$ and every root $r$.
+\end{enumerate}
+\end{theorem}
+
+A directed circular order at $i$ records, for each neighbor triple $(a,b,c)$, whether $\chi_p(i,a,b) + \chi_p(i,b,c) + \chi_p(i,c,a) > 0$. A vertex $v$ is \emph{extreme} if a linear functional strictly separates $p_v$ from the other points; its counterclockwise hull neighbors $(u,w)$ form a \emph{short hull sector} if $\det(p_u - p_v, p_w - p_v) > 0$ and every other ray lies strictly inside the sector from $u$ to $w$.
+
+\begin{theorem}[Circular-order propagation and independent-fan separation]\label{thm:c8}
+\leavevmode
+\begin{enumerate}
+\item On four noncollinear points, the four directed circular neighbor lists distinguish convex position from a triangle with an interior point, and in convex position uniquely determine the counterclockwise hull cycle.
+\item For $N \ge 4$ in general position, if $v$ is extreme with short hull sector $(u,w)$ and there exists a fourth extreme vertex $x \notin \{v,u,w\}$, then in every noncollinear configuration $q$ with identical directed circular neighbor lists at every vertex, $(u,w)$ remains a short hull sector at $v$ and $\chi_q = \chi_p$.
+\item In an unsigned unit-vector fan at $v$ with $\det(u_{vu}, u_{vw}) > 0$, ray $u_{vx}$ lies strictly in the short counterclockwise sector from $u_{vu}$ to $u_{vw}$ if and only if $\theta_v(u,x) + \theta_v(x,w) = \theta_v(u,w)$.
+\item Identical directed circular lists occur for distinct triangular hulls ($p^{(1)}$ and $p^{(2)}$ of Theorem~\ref{thm:c4}), and at $N = 4$ there exists a valid angle table $\theta$ equipped with independent planar unit-vector fans at all four vertices matching the directed circular lists of a convex quadrilateral, satisfying~\eqref{eq:T} and passing hubs $1$ and $2$, yet violating the convex short-arc equation at vertex $2$.
+\end{enumerate}
+\end{theorem}
+
+For a fan at $v$ inside an open semicircle, order $V \setminus \{v\}$ along it. For $a < b < c$ and $i \in \{a,b,c\}$ with $\{j,k\} = \{a,b,c\} \setminus \{i\}$, set
+\begin{gather*}
+  A_i = \theta_i(j,k), \quad P_i = \theta_i(v,j), \quad Q_i = \theta_i(v,k), \\
+  L_i = |P_i - Q_i|, \quad U_i = \min(P_i + Q_i,\, 2\pi - P_i - Q_i).
+\end{gather*}
+Condition $(M)$ on $(a,b,c)$ requires
+\begin{equation}
+\label{eq:M}
+  A_a \ge L_a, \qquad A_c \ge L_c, \qquad A_b \ge U_b.
+\end{equation}
+
+\begin{highlightbox}
+\begin{theorem}[Open-semicircle middle comparison and spanning trees]\label{thm:c9}
+Let $N \ge 3$.
+\begin{enumerate}
+\item Under the single-fan assumptions at $v$ with a fan lying in an open semicircle (in order $\mathrm{ord}$), for any fixed $s \neq v$, the table $\theta$ is planar-realizable if and only if the $\binom{N-2}{2}$ star hub tests $F(v;s,i,j) = 0$ ($i < j$ in $V \setminus \{v,s\}$) hold and condition~\eqref{eq:M} holds for every ordered triple $a < b < c$ in $\mathrm{ord}$.
+\item Every noncollinear configuration $p \in (\mathbb{R}^2)^N$ possesses an extreme vertex $v$ whose rays to all other vertices lie in an open semicircle.
+\item When all vertices have planar fans (alongside validity and~\eqref{eq:T}) and the fan at $v$ lies in an open semicircle, in addition to the $\binom{N-2}{2}$ star hub tests at $v$, testing the middle inequality $A_b \ge U_b$ on any connected bipartite cross-graph joining earlier ($< b$) to later ($> b$) labels at each of the $N - 3$ interior positions $b$ suffices for realizability. Every interior position admits such a connected cross-graph (spanning tree) of size $N - 3$, totaling $(N - 3)^2$ middle comparisons across all $N - 3$ interior positions.
+\end{enumerate}
+\end{theorem}
+\end{highlightbox}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_counts_and_budgets.png}
+\caption{Nonlinear counts and the $N = 4$ grid census. (a)~$\binom{N-2}{2}$ (Theorem~\ref{thm:c2}), $R$ (Theorem~\ref{thm:c5}) and $K = \binom{N}{4}$ for $N = 4,\dots,12$: Eq.~(6) of~\cite{dumbgen2020} overcounts for $N \ge 5$, and $R \le K$ from $N = 10$. (b)~The $\val{grid_total_tables}$ valid four-fan tables satisfying~\eqref{eq:T} on the $\pi/6$ grid by passing hubs: $\val{grid_pass_0}$ pass zero, $\val{grid_pass_1}$ one, $\val{grid_pass_2}$ two (all six pairs occur), $\val{grid_pass_3}$ three, and $\val{grid_pass_4}$ all four and realize.}
+\label{fig:counts}
+\end{figure}
+
+\section{Fixed-Branch Realizability, Cycle-Space Sharpness, and Affine Hull}
+\label{sec:fixed-branch}
+
+Angles lie in $(0,\pi)$ and ranks are over $\mathbb{R}$.
+
+\subsection{Single-point equivalence and fan alignment}
+\label{subsec:fan-align}
+
+At $p_i$ of a noncollinear configuration, the directed turn from $p_j - p_i$ to $p_k - p_i$ is $\chi(i,j,k)\theta_i(j,k) \in (-\pi, \pi) \setminus \{0\}$. Around a neighbor triple $(j,k,l)$ the three turns sum to a multiple of $2\pi$ in $(-3\pi, 3\pi)$; equal signs give $2\pi c_{jk}$, while mixed signs give a sum in $(-2\pi, 2\pi)$, hence $0$. Thus every realization with chirotope $\chi$ satisfies~\eqref{eq:S}, \eqref{eq:T}, and the arc and full-turn equations of \S4.1 of~\cite{dumbgen2020}.
+
+\begin{lemma}[Adjacent-angle form of the single-point system]\label{lem:adjacent}
+Let $N \ge 3$ and let $p_{\mathrm{ref}}$ be noncollinear with chirotope $\chi$. The rays at each vertex have a counterclockwise cyclic listing, and for every choice of listings a table $\theta \in \mathbb{R}^M$ satisfies~\eqref{eq:S} if and only if at every vertex: when a gap between consecutive reference rays exceeds $\pi$, in the order cut at that gap each nonconsecutive pair has the sum of the consecutive angles between its rays; when no gap exceeds $\pi$, the consecutive angles sum to $2\pi$ and each cyclically nonadjacent pair has the consecutive sum along its shorter reference path.
+\end{lemma}
+
+\begin{proof}
+Both systems are affine in $\theta$ and hold at $p_{\mathrm{ref}}$, so compare homogeneous parts. For deviations $z_i(j,k) = \chi(i,j,k)\Delta\theta_i(j,k)$ (antisymmetric), \eqref{eq:S} says $z_i(j,k) + z_i(k,l) + z_i(l,j) = 0$, equivalently $z_i(j,k) = h_{ik} - h_{ij}$ with $h_{ik} = z_i(j_0, k)$ and $h_{ij_0} = 0$ for a fixed $j_0 \neq i$. Such differences telescope along short arcs and vanish around full turns; conversely, accumulating consecutive values of $z_i$ along the listing defines $h$.
+\end{proof}
+
+On $m = N - 1$ neighbors these differences span dimension $m - 1$, so the rank per vertex is $\binom{m}{2} - (m - 1) = \binom{N-2}{2}$.
+
+\paragraph{Fan alignment and implication of $(T)$.}
+Let $\chi$ be alternating, $r$ a root, and $\theta$ valid with $A_\chi\theta = b_\chi$. We show that $\theta$ satisfies~\eqref{eq:T} and that there are unit vectors $u_{ij}$ ($i \neq j$) with $u_{ji} = -u_{ij}$ whose directed turn from $u_{ij}$ to $u_{ik}$ is $\chi(i,j,k)\theta_i(j,k) \pmod{2\pi}$.
+
+Work modulo $2\pi$. At each $i$, fix $j_0 \neq i$, set $\alpha_{ij_0} = 0$ and $\alpha_{ik} = \chi(i,j_0,k)\theta_i(j_0,k)$. Since the right side of~\eqref{eq:S} is $0 \pmod{2\pi}$,
+\[
+  \alpha_{ik} - \alpha_{ij} \equiv \chi(i,j,k)\theta_i(j,k) \pmod{2\pi}.
+\]
+The edge discrepancy $g_{ij} = \alpha_{ij} + \pi - \alpha_{ji}$ satisfies $g_{ji} \equiv -g_{ij}$, and since $\chi(i,j,k) = \chi(j,k,i) = \chi(k,i,j)$,
+\begin{align*}
+  g_{ij} + g_{jk} + g_{ki}
+  &\equiv 3\pi + (\alpha_{ij} - \alpha_{ik}) \\
+  &\quad + (\alpha_{jk} - \alpha_{ji}) + (\alpha_{ki} - \alpha_{kj}) \\
+  &\equiv 3\pi - \chi(i,j,k)\big(\theta_i(j,k) \\
+  &\qquad + \theta_j(k,i) + \theta_k(i,j)\big) \pmod{2\pi}.
+\end{align*}
+On triangles through $r$, $(T_r)$ gives $g_{rj} + g_{jk} + g_{kr} \equiv 3\pi \mp \pi \equiv 0$, so ($g_{rr} = 0$) $g_{jk} \equiv g_{rk} - g_{rj}$. Rotating each fan by $\tilde{\alpha}_{ij} = \alpha_{ij} + g_{ri}$ gives $\tilde{\alpha}_{ij} + \pi - \tilde{\alpha}_{ji} \equiv 0$, so $u_{ij} = (\cos\tilde{\alpha}_{ij}, \sin\tilde{\alpha}_{ij})$ satisfies $u_{ji} = -u_{ij}$, and every triangle has $3\pi - \chi(i,j,k)(\theta_i(j,k) + \theta_j(k,i) + \theta_k(i,j)) \equiv 0$. As the angle sum lies in $(0, 3\pi)$, it equals $\pi$.
+
+\subsection{Proof of Theorems~\ref{thm:c1} and~\ref{thm:c2}}
+\label{subsec:proof-c1-c2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c1} and Theorem~\ref{thm:c2}]
+Let $\theta$ be valid with $A_\chi\theta = b_\chi$ for an alternating $\chi$; by \S\ref{subsec:fan-align} it satisfies~\eqref{eq:T} with aligned fans. Fix a pivot $o$ and $W = V \setminus \{o\}$. Radii $\rho_i > 0$ ($i \in W$) with
+\begin{equation}
+\label{eq:radii}
+  \log\rho_j - \log\rho_i = y^o_{ij}
+  \qquad (i,j \in W,\; i \neq j)
+\end{equation}
+yield a realization $p$ with $\chi_p = \chi$: set $p_o = 0$ and $p_i = \rho_i u_{oi}$. For $i,j \in W$, triangle $oij$ has angle sum $\pi$, so a Euclidean triangle with angles $(\theta_o(i,j), \theta_i(o,j), \theta_j(o,i))$ exists, with side ratio $\sin\theta_j(o,i)/\sin\theta_i(o,j) = \exp(-y^o_{ij}) = \rho_i/\rho_j$. By SAS at $p_o$ (included angle $\theta_o(i,j)$, turn $\chi(o,i,j)\theta_o(i,j)$), $\triangle p_o p_i p_j$ is that triangle and $\chi_p(o,i,j) = \chi(o,i,j)$. At $i$ the turn from $u_{io}$ to $p_j - p_i$ is $\chi(i,o,j)\theta_i(o,j)$, so $p_j - p_i$ points along $u_{ij}$. Hence every triangle $ijk \subseteq W$ has edge directions $u_{ij}, u_{ik}, u_{jk}$, matching all angles and signs with no collinearities.
+
+Conversely, a realization satisfies~\eqref{eq:radii} with $\rho_i = \|p_i - p_o\|_2$ by the law of sines, hence~\eqref{eq:sine5} for every ordered four-tuple. For uniqueness, the Gram matrix $\cos\theta_o(i,j)$ fixes the rays at $o$ up to an orthogonal map, \eqref{eq:radii} fixes $\log\rho_i$ up to a constant, and $p_o$ fixes translation.
+
+On a four-set $\{a,b,c,d'\}$, the reconstruction with pivot $a$ shows that $F(a;b,c,d') = 0$ is exactly consistency of~\eqref{eq:radii} around $bcd'$; it realizes the four-set, so $F = 0$ for every hub and ordering there. This proves Theorem~\ref{thm:c2}(1) (alignment is global, so $r$ need not lie in the four-set).
+
+Orient the edges of $K_W$ and view $y^o \in \mathbb{R}^{E(K_W)}$; it is a coboundary $\log\rho_j - \log\rho_i$ if and only if it annihilates the cycle space $\mathcal{C}(K_W)$. A triangle $t = (i,j,k) \subseteq W$ has $\langle \partial t, y^o \rangle = y^o_{ij} + y^o_{jk} - y^o_{ik} = F(o;i,j,k)$, which vanishes exactly when the chosen test on $\{o\} \cup t$ does. As $\dim\mathcal{C}(K_W) = \binom{N-1}{2} - (N - 2) = \binom{N-2}{2}$, a family $J$ whose boundaries span $\mathcal{C}(K_W)$ forces a realization (for $N = 3$, $\mathcal{C}(K_W) = \{0\}$). The star family $J_s^*$ has $\binom{N-2}{2}$ independent boundaries (each edge $ij$ off $s$ lies only in $sij$), attaining the bound. Taking $J = \binom{W}{3}$ proves Theorem~\ref{thm:c1}(1)--(4).
+
+For sharpness, use the parametrization~\eqref{eq:edge-param} of Theorem~\ref{thm:c3} (proved independently in \S\ref{subsec:proof-c3}). Start at a realization $p_0$ on branch $\chi = \chi_{p_{\mathrm{ref}}}$, hold $q_{oi} = 0$, and vary $q_{ij}$ ($i,j \in W$). Among pivot ratios this changes only $y^o_{ij}$, moving $B = \theta_i(o,j)$ and $C = \theta_j(o,i)$ at opposite unit speeds and preserving $\theta_o(i,j)$, \eqref{eq:S} and~\eqref{eq:T}, with
+\[
+  \pm(\cot B + \cot C) = \pm\frac{\sin\theta_o(i,j)}{\sin B\sin C} \neq 0.
+\]
+By the inverse function theorem, $y^o$ covers a neighborhood of $y^o(\theta(p_0))$ through valid branch-$\chi$ tables near $\theta(p_0)$. A functional $v$ annihilating $\operatorname{span}\{\partial t : t \in J\}$ but not $\mathcal{C}(K_W)$ gives shifts $y^o + tv$ ($t \neq 0$ small) passing all tests on $J$ yet violating $y^o \perp \mathcal{C}(K_W)$, so no realization exists.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:c3}}
+\label{subsec:proof-c3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c3}]
+Fix a noncollinear reference $p_{\mathrm{ref}}$ with chirotope $\chi$ and root $r$. By \S\ref{subsec:fan-align}, $\Delta\theta$ satisfies homogeneous~\eqref{eq:S} if and only if $\chi(i,j,k)\Delta\theta_i(j,k) = h_{ik} - h_{ij}$ for scalars $h_{ij}$ ($i \neq j$). Substituting into homogeneous $(T_r)$ on $rjk$ and dividing by the common sign $\chi(r,j,k) = \chi(j,k,r) = \chi(k,r,j)$ gives $(h_{rk} - h_{rj}) + (h_{jr} - h_{jk}) + (h_{kj} - h_{kr}) = 0$, so $d_{ij} = h_{ij} - h_{ji}$ sums to zero around every triangle through $r$ and $d_{ij} = \phi_j - \phi_i$ for potentials $\phi_i$. Then $q_{ij} = h_{ij} + \phi_i$ keeps the differences $h_{ik} - h_{ij}$ and is symmetric on edges $e = ij \in E$. Hence the homogeneous solution space of $A_\chi$ is exactly
+\begin{equation}
+\label{eq:edge-param}
+  \Delta\theta_i(j,k) = \chi(i,j,k)(q_{ik} - q_{ij}),
+  \qquad q \in \mathbb{R}^E.
+\end{equation}
+Conversely, every $q \in \mathbb{R}^E$ telescopes in homogeneous~\eqref{eq:S} and around every triangle, and since $K_V$ is connected,~\eqref{eq:edge-param} vanishes identically if and only if $q$ is constant. So $\dim\ker A_\chi = \binom{N}{2} - 1$ and $L = M - \binom{N}{2} + 1 = N\binom{N-2}{2} + \binom{N-1}{2}$.
+
+For affine-hull density, identify $\mathbb{R}^2$ with $\mathbb{C}$, fix $\varepsilon > 0$, and shrink $\varepsilon' \in (0,\varepsilon]$ so that every $p$ in the open product ball $B(p_{\mathrm{ref}}, \varepsilon')$ is noncollinear with chirotope $\chi$ and admits smooth arguments $\varphi_{ij}(p) = \arg(p_j - p_i)$ with $\varphi_{ji} = \varphi_{ij} + \pi$. Then $\theta(p) - \theta(p_{\mathrm{ref}})$ has the form~\eqref{eq:edge-param} with $q_{ij}(p) = \varphi_{ij}(p) - \varphi_{ij}(p_{\mathrm{ref}})$. Suppose real weights $c_{ij} = c_{ji}$ satisfy $\sum_{i < j} c_{ij} q_{ij}(p) = 0$ on $B(p_{\mathrm{ref}}, \varepsilon')$. Moving $p_i$ in a direction $w \in \mathbb{C}$ and differentiating $\varphi_{ij}(p) = \operatorname{Im}\log(p_j - p_i)$ gives
+\[
+  \operatorname{Im}\!\left(w \sum_{j \neq i} \frac{c_{ij}}{p_i - p_j}\right) = 0
+\]
+for all such $p$ and $w$. Taking $w = 1$ and $w = \mathrm{i}$, the rational function $z \mapsto \sum_{j \neq i} c_{ij}/(z - p_j)$ vanishes on an open disk; clearing denominators gives a polynomial identity, and evaluating at each $z = p_k$ ($k \neq i$) forces $c_{ik} = 0$. Hence the $q(p)$ span $\mathbb{R}^E$, their images span $\ker A_\chi$, and the affine hull of realizable tables in $B(p_{\mathrm{ref}}, \varepsilon)$ is $\{\theta : A_\chi\theta = b_\chi\}$.
+\end{proof}
+
+\section{Reference-Free Rank Criterion and Smooth-Submanifold Sharpness}
+\label{sec:single-fan}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c5}]
+If $x \in \ker B$, the three entries $x_e$ ($e \subset t$) agree on every triangle $t$. Two edges sharing an endpoint lie in a common triangle, and disjoint edges $ij, kl$ are joined through $ik$; so $\ker B$ is the line of constant edge vectors, $\operatorname{rank} B = |E| - 1$, and
+\[
+  R = \dim\ker B^\top = 2\binom{N}{3} - \binom{N}{2} + 1 = \binom{N-2}{2} + 2\binom{N-1}{3}.
+\]
+
+Every hub row $h(a;b,c,d')$ annihilates $\operatorname{im} B$: on $d = Bx$ we have $y^a_{bc} = (x_{ac} - x_{e_{abc}}) - (x_{ab} - x_{e_{abc}}) = x_{ac} - x_{ab}$, which telescopes around $(b,c,d')$. Fix $o \in V$ and $s \in W = V \setminus \{o\}$. The family $\mathcal{B}_{o,s}$ consists of the Group~1 rows $F(o;s,i,j)$ ($i < j$ in $W \setminus \{s\}$) and the Group~2 rows $F(i;o,j,k)$, $F(j;o,i,k)$ ($i < j < k$ in $W$), $R$ rows in all. Suppose a combination of them vanishes. On the two coordinates of a triangle $ijk \subset W$ only the two Group~2 rows for $\{o,i,j,k\}$ are supported; they restrict to $x_{ik} - x_{ij}$ and $x_{jk} - x_{ij}$ up to sign, which are independent whatever the base edge of $ijk$. So every Group~2 coefficient vanishes. On the coordinates of $oij$ ($i < j$ in $W \setminus \{s\}$) only $F(o;s,i,j)$ remains (encoding $x_{oj} - x_{oi}$), so every Group~1 coefficient vanishes. Hence $\mathcal{B}_{o,s}$ is a basis of $\ker B^\top$, and the hub rows span $\ker B^\top$.
+
+Assume the single-fan hypotheses at $o$: $\theta$ is valid, satisfies~\eqref{eq:T}, and has unit vectors $u_{oi}$ ($i \in W$) with $u_{oi}\cdot u_{oj} = \cos\theta_o(i,j)$. A realization gives $Bx = d(\theta)$ for $x_e = \log\|p_j - p_i\|_2$ by the law of sines. Conversely, let $Bx = d(\theta)$ and $\ell_e = \exp(x_e) > 0$. On each triangle the three lengths $\ell_e$ are proportional to the sines of the opposite angles, so by~\eqref{eq:T} they are the sides of a genuine Euclidean triangle with those angles. Put $p_o = (0,0)$ and $p_i = \ell_{oi} u_{oi}$. By SAS (two radii and the included angle $\theta_o(i,j)$), each $\triangle p_o p_i p_j$ matches the abstract triangle $oij$, so $\|p_j - p_i\|_2 = \ell_{ij}$. Then SSS matches every triangle $ijk \subset W$ and rules out coincidences and collinearities. Uniqueness up to similarity follows from $\dim\ker B = 1$ (scaling) and the Gram matrix of $\{u_{oi}\}$ (an orthogonal map, possibly a reflection). Since realizability amounts to $d(\theta) \in \operatorname{im} B = (\ker B^\top)^\perp$, any $Q$ with $r(Q) = R$ spans $\ker B^\top$ and forces realizability. Group~1 alone already sets $x_{os} = 0$ and $x_{oi} = y^o_{si}$, so $x_{oj} - x_{oi} = y^o_{ij}$ on $W$; this yields a point set matching every angle at $o$, though collinearity off $o$ is not yet excluded.
+
+For the chart and local sharpness, fix a noncollinear $p_0$ with table $\theta^0$. Holding the fan at $o$ and~\eqref{eq:T} fixed leaves one free angle $u_{ij} = \theta_i(o,j) \in (0, \pi - \theta_o(i,j))$ for each edge $ij \in E(K_W)$ and two free angles $(u_{t,0}, u_{t,1}) = (\theta_i(j,k), \theta_j(i,k))$ in the open simplex $\Delta = \{a, b > 0,\, a + b < \pi\}$ for each triangle $t = (i,j,k) \in \binom{W}{3}$. These form an open product domain $U \subset \mathbb{R}^{(N-2)+R}$, and each $u \in U$ gives a valid single-fan table $\theta(u)$ with the same fan at $o$.
+
+On a triangle through $o$ with fixed angle $A = \theta_o(i,j)$, free angle $B_1 = u_{ij} \in (0, \pi - A)$ and $C_1 = \pi - A - B_1$, the ratio $y = y^o_{ij} = \log\sin B_1 - \log\sin C_1$ satisfies $e^{-y} = \cos A + \sin A \cot B_1$ and
+\[
+  \frac{\partial y^o_{ij}}{\partial B_1} = \cot B_1 + \cot C_1 = \frac{\sin A}{\sin B_1 \sin C_1} > 0 .
+\]
+So $B_1 \mapsto y^o_{ij}$ is a real-analytic diffeomorphism of $(0, \pi - A)$ onto $\mathbb{R}$, with inverse $B_1 = \operatorname{arccot}((e^{-y} - \cos A)/\sin A)$. On a free triangle $t = ijk \subset W$ with angles $A = u_{t,0}$, $B_1 = u_{t,1}$ and $C_1 = \pi - A - B_1$ in the open simplex $\Delta$, the map $(A, B_1) \mapsto (\xi_1, \xi_2) = (\log\sin A - \log\sin C_1,\, \log\sin B_1 - \log\sin C_1)$ has Jacobian
+\[
+  J(A, B_1) = \begin{pmatrix}
+    \cot A + \cot C_1 & \cot C_1 \\
+    \cot C_1 & \cot B_1 + \cot C_1
+  \end{pmatrix},
+\]
+and $\det J = \cot A \cot B_1 + \cot C_1(\cot A + \cot B_1) = 1$ identically because $A + B_1 = \pi - C_1$. By the law of sines, the image of $\Delta$ is the open triangle-inequality domain
+\[
+  \mathcal{D}_{\triangle} = \{\xi \in \mathbb{R}^2 : e^{\xi_1} + e^{\xi_2} > 1,\ |e^{\xi_1} - e^{\xi_2}| < 1\} \subsetneq \mathbb{R}^2
+\]
+(for example $(\log 3, 0) \notin \mathcal{D}_{\triangle}$). On $\mathcal{D}_{\triangle}$ the law of cosines for the sides $(e^{\xi_1}, e^{\xi_2}, 1)$ recovers $(A, B_1)$ uniquely and real-analytically, so $\Delta \to \mathcal{D}_{\triangle}$ is a real-analytic diffeomorphism.
+
+Let $C : \mathbb{R}^{2|\mathcal{T}|} \to \mathbb{R}^R$ evaluate the basis $\mathcal{B}_{o,s}$, and define $\Phi : U \to \mathbb{R}^{N-2} \times \mathbb{R}^R$ by
+\[
+  \Phi(u) = \Big(\big(y^o_{si}(u)\big)_{i \in W \setminus \{s\}},\; C\,d(\theta(u))\Big).
+\]
+On each free triangle $t = ijk \subset W$ the two Group~2 rows are triangular: $F(j; o, i, k) = \xi_1(u_t) + \mathrm{off}_0$ and $F(i; o, j, k) = \xi_2(u_t) + \mathrm{off}_1$, where
+\[
+  \mathrm{off}_0 = \log\frac{\sin\theta^0_o(j,i)\,\sin\theta_k(j,o)}{\sin\theta_i(j,o)\,\sin\theta^0_o(j,k)}
+\]
+and $\mathrm{off}_1$ is $\mathrm{off}_0$ with $i$ and $j$ exchanged. Both offsets depend real-analytically on the pivot coordinates $u_{\mathrm{star}} = (u_{ab})_{ab \in E(K_W)}$ alone. We invert $\Phi(u) = (w, z)$ in three real-analytic steps. First, $w = (y^o_{si})$ and the Group~1 values $z^{(1)}_{ij} = y^o_{si} + y^o_{ij} - y^o_{sj}$ give every pivot ratio $y^o_{ab}$ linearly. Second, the $\operatorname{arccot}$ inverse gives $u_{\mathrm{star}}$. Third, subtracting the offsets from the Group~2 pair $(z^{(2)}_{t,0}, z^{(2)}_{t,1})$ gives the free-triangle pair $\tau(w, z; t) \in \mathbb{R}^2$. The set
+\[
+  V = \Big\{(w, z) : \tau(w, z; t) \in \mathcal{D}_{\triangle} \text{ for all } t \in \textstyle\binom{W}{3}\Big\}
+\]
+is open, and the law-of-cosines inverse defines a real-analytic $\Psi : V \to U$ inverting $\Phi$. Hence $\Phi$ is a real-analytic ($C^\omega$) diffeomorphism of $U$ onto the open set $V \subset \mathbb{R}^{(N-2)+R}$.
+
+Write the hub rows of $Q$ as $HC$ with $\operatorname{rank} H = r(Q)$ ($C$ is onto $\mathbb{R}^R$). In $\Phi$-coordinates, passing $Q$ is the subspace $S_{\mathrm{pass}} = \mathbb{R}^{N-2} \times \ker H$ of dimension $(N - 2) + R - r(Q)$, and realizability is $S_{\mathrm{real}} = \mathbb{R}^{N-2} \times \{0\}$ of dimension $N - 2$. If $r(Q) < R$, pick nonzero $z \in \ker H$. For small $t \neq 0$, $\Phi^{-1}(\Phi(u_0) + (0, t z))$ is a valid table with the same fan at $o$, passing $Q$, arbitrarily close to $\theta^0$, with $Cd(\theta) = t z \neq 0$. It has no realization in $\mathbb{R}^d$ for any $d$: a Euclidean realization with noncollinear triples obeys the law of sines on every triangle, which forces $Cd(\theta) = 0$.
+\end{proof}
+
+\section{Uniform Hub Budgets, Four-Point Census, and Clockwise Ambiguity}
+\label{sec:budgets-n4}
+
+\subsection{Proof of Theorem~\ref{thm:c6}}
+\label{subsec:proof-c6}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c6}]
+Let $N \ge 4$ and $m = \binom{N}{4}$. A collection $Q$ with at most $k$ hubs per four-set has $|Q| \le km$ rows inside the $R$-dimensional space $\ker B^\top$, so $r(Q) \le \min(R, km)$.
+
+For equality, let $D_J$ be the span of the hub rows on four-sets in $J \subseteq \binom{V}{4}$. We claim
+\begin{equation}
+\label{eq:perm-avg}
+  \dim D_J \ge \frac{R\,|J|}{m}.
+\end{equation}
+The group $S_N$ acts invertibly on $\mathbb{R}^{2|\mathcal{T}|}$ (a triangle's two non-base coordinates are its three log-sines modulo a constant) and maps the basis $\mathcal{B}_{o,s}$ of Theorem~\ref{thm:c5} to $R$ independent hub rows up to sign. For uniformly random $\sigma \in S_N$ each row lands on a uniformly random four-set, so on average $R|J|/m$ rows of $\sigma(\mathcal{B}_{o,s})$ lie on $J$, and each such count is at most $\dim D_J$, giving~\eqref{eq:perm-avg}.
+
+We use the vector-space case of Rado's theorem~\cite{rado1942}, proved here: if finite vector sets $S_1,\dots,S_t$ satisfy $\dim\operatorname{span}(\bigcup_{i \in I} S_i) \ge |I|$ for every $I \subseteq \{1,\dots,t\}$, there are independent $v_i \in S_i$. Induct on $t$; the cases $t = 0, 1$ are immediate. If some nonempty proper $I$ has equality, choose representatives for $I$ by induction; they span $W_I = \operatorname{span}(\bigcup_{i \in I} S_i)$, and the images $\overline{S_j}$ ($j \notin I$) modulo $W_I$ satisfy
+\[
+  \dim\operatorname{span}\!\Big(\bigcup_{j \in I'} \overline{S_j}\Big)
+  = \dim\operatorname{span}\!\Big(\bigcup_{i \in I \cup I'} S_i\Big) - |I|
+  \ge |I'|,
+\]
+so induction lifts quotient representatives to complete the transversal. If every nonempty proper subset is strict, pick nonzero $v_1 \in S_1$ and pass to the quotient by $\mathbb{R} v_1$; each remaining nonempty subset loses at most one dimension.
+
+Give each four-set $q$ $k$ slots offering the four hub rows on $q$, and adjoin to every slot the same $h = \max(0, km - R)$ basis vectors of a complementary $\mathbb{R}^h$. The empty sublist satisfies the rank condition trivially. A nonempty sublist of $s$ slots, meeting the family $J$ of four-sets, has $s \le k|J|$ and span of dimension at least
+\[
+  \dim D_J + h \ge \frac{R|J|}{m} + \max(0, km - R) \ge k|J| \ge s,
+\]
+since $R|J|/m + (km - R) = k|J| + (k - R/m)(m - |J|) \ge k|J|$ when $km \ge R$, and $R|J|/m \ge k|J|$ when $km < R$. The transversal gives $km$ independent vectors, at most $h$ of them auxiliary, leaving $km - h = \min(R, km)$ independent hub rows with at most $k$ per four-set.
+
+From $R = (N-2)(N-3)(2N+1)/6$ we get $R/m = 4(2N+1)/(N(N-1))$, strictly decreasing for $N \ge 4$, with values $3$, $\frac{\val{r_5}}{\val{k_5}}$, $\frac{\val{r_6}}{\val{k_6}}$, $\frac{\val{r_9}}{\val{k_9}}$ and $\frac{\val{r_10}}{\val{k_10}}$ at $N = 4,5,6,9,10$ (Table~\ref{tab:counts}), giving minimum budgets $3$ ($N \in \{4,5\}$), $2$ ($6 \le N \le 9$) and $1$ ($N \ge 10$). At $N = 4$, $R = 3$ and any three hub rows on a four-set span all four, so three hubs per four-set attain rank $R$. To defeat two hubs for any $N \ge 4$, fix $i < j < k$ and on each four-set $\{i,j,k,w\}$ choose hubs $w$ and $i$ (arbitrary elsewhere). Hub $w$ misses triangle $ijk$ (its terms lie on $wij$, $wjk$, $wki$), hub $i$ contributes $y^i_{jk} = s_{ijk,ik} - s_{ijk,ij} = d_{ijk,ik}$, and other four-sets miss $ijk$. So every selected row vanishes on $d_{ijk,jk}$, while the hub-$j$ row on $\{i,j,k,w\}$ does not, and $r(Q) < R$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:c7} and~\ref{thm:c4}}
+\label{subsec:proof-c7-c4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c7} and Theorem~\ref{thm:c4}]
+At $N = 4$ write valid angles as the off-diagonal array $x_{ij} = \theta_i(k,l)$ ($\{i,j,k,l\} = \{1,2,3,4\}$) with row sums $s_i$; under~\eqref{eq:T} every column sums to $\pi$. Three unit rays at $i$ either surround the origin ($s_i = 2\pi$, symbol $*$) or lie in an open semicircle with a unique middle ray $j$ ($s_i = 2x_{ij}$, symbol $j$); conversely either equation yields three valid rays, and as $0 < x_{ij} < \pi$ the cases are exclusive.
+
+We classify all $4^4 = \val{codes_total_n4}$ codes without grid search. If row $h$ has symbol $*$, the other row sums total $4\pi - 2\pi = 2\pi$ (the whole array sums to $4\pi$). Each $i \neq h$ has $s_i \ge 2x_{ih}$ (as $s_i = 2x_{ij} \ge 2x_{ih}$ or $s_i = 2\pi > 2x_{ih}$), so $2\pi \ge 2\sum_{i \neq h} x_{ih} = 2\pi$ forces $s_i = 2x_{ih}$. Thus a feasible code with a star is one of the interior-triangle codes $\texttt{*111}$, $\texttt{2*22}$, $\texttt{33*3}$, $\texttt{444*}$.
+
+Otherwise draw the edge $i \to c(i)$ to the middle ray. A $2$-cycle $1 \leftrightarrow 2$ gives $x_{1,2} + x_{2,1} = x_{1,3} + x_{1,4} + x_{2,3} + x_{2,4}$. Comparing columns $1,2$ with columns $3,4$ (both pairs sum to $2\pi$) gives $x_{3,1} + x_{3,2} + x_{4,1} + x_{4,2} = x_{3,4} + x_{4,3}$. Since $x_{3,4} \le x_{3,1} + x_{3,2}$ and $x_{4,3} \le x_{4,1} + x_{4,2}$ (each row has $s_i = 2x_{i,c(i)} \ge 2x_{i,j}$), both are equalities and $3 \leftrightarrow 4$. This gives the convex matchings $\texttt{2143}$, $\texttt{3412}$, $\texttt{4321}$. These seven codes are realized by relabeled squares and triangles with centroid; every noncollinear four-point set has one of them, each for two reflected chirotopes ($\val{n4_realizable_chirotopes}$ sign assignments in all).
+
+With no star and no $2$-cycle, the functional digraph is a directed $3$-cycle with the fourth vertex pointing into it ($8 \times 3 = \val{codes_orbit_2311}$ codes, the $S_4$-orbit of $\texttt{2311}$) or a directed $4$-cycle ($\val{codes_orbit_2341}$ codes, the orbit of $\texttt{2341}$). Both orbits are feasible: in units of $\pi/6$ the array
+\[
+  \begin{pmatrix}
+    - & 4 & 2 & 2 \\
+    1 & - & 3 & 2 \\
+    3 & 1 & - & 2 \\
+    2 & 1 & 1 & -
+  \end{pmatrix}
+\]
+satisfies~\eqref{eq:T} (columns sum to $6$) with code $\texttt{2311}$, and the table $\theta^*$ below satisfies~\eqref{eq:T} with code $\texttt{3142}$ in the $\texttt{2341}$-orbit. Hence exactly $\val{codes_reference_n4} + \val{codes_orbit_2311} + \val{codes_orbit_2341} = \val{codes_feasible_n4}$ codes are feasible.
+
+For the ranks, write the local equations as $\sum_{j \neq i} e_{ij} x_{ij} = 0$ ($e_{ij} = -1$ at $j = c(i)$ if $c(i) \neq i$, and $+1$ otherwise) together with the column equations $\sum_{i \neq j} x_{ij} = 0$. A dependence $\lambda_i e_{ij} + \mu_j = 0$ ($i \neq j$) on the connected bipartite graph forces all $|\lambda_i| = |\mu_j|$ to agree, so a nonzero (one-dimensional) dependence exists if and only if every row pattern $(e_{ij})_{j \neq i}$ equals one column sign vector $(\sigma_j)$ up to negation. Constant $\sigma$ would need $\texttt{****}$ (infeasible), a $1$--$3$ split gives the star codes, and a $2$--$2$ split gives the matchings. So the $8$ equations have rank $7$ on the $\val{codes_reference_n4}$ reference codes and rank $8$ on all $\val{codes_nonrealizable_n4}$ non-realizable feasible codes.
+
+In each row of $\theta^*$ (Fig.~\ref{fig:witness}(a)) the largest entry is the sum of the other two, so all four fans are planar with middle rays $3,1,4,2$ (code $\texttt{3142}$). The triangle triples $(1,2,3)$, $(2,1,3)$, $(1,1,4)$, $(3,2,1)$ each sum to $6 = \pi$. With $4\sin^2(j\pi/6) = 1,3,4,3$ for $j = 1,2,3,4$, the squared sine-law numerator and denominator products, times $4^3$, for hubs $1,2,3,4$ (increasing nonhub labels) are
+\[
+  (12,12),\qquad (12,12),\qquad (12,3),\qquad (12,3).
+\]
+Hubs $1$, $2$ pass and hubs $3$, $4$ fail, so $\theta^*$ is not realizable; relabeling gives a witness for every hub pair, whereas three hubs suffice by Theorem~\ref{thm:c6}. Table~\ref{tab:n4-codes-witness} lists the local residuals $s_i - 2x_{ij}$ (or $s_i - 2\pi$ for $*$) of $\theta^*$ against the seven reference codes. No residual vector is zero, so $\theta^*$ violates~\eqref{eq:S} on all $\val{n4_realizable_chirotopes}$ realizable sign assignments for every root ($\val{n4_witness_failed_systems}$ systems).
+
+\begin{table}[t]\papertablefit{2}
+\centering
+\caption{The four-point branch-code partition of Theorem~\ref{thm:c7}(3) and the signed local residuals $(r_1,r_2,r_3,r_4)$ of the witness $\theta^*$ (code $\texttt{3142}$, units of $\pi/6$) against the $\val{codes_reference_n4}$ reference codes. The rank column is the rank of the four local equations together with~\eqref{eq:T}.}
+\label{tab:n4-codes-witness}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Codes & Shape & Rank & Residuals of $\theta^*$ \\
+\midrule
+$\texttt{2143}$ & convex & $7$ & $(2,0,0,2)$ \\
+$\texttt{3412}$ & convex & $7$ & $(0,2,2,0)$ \\
+$\texttt{4321}$ & convex & $7$ & $(2,4,4,6)$ \\
+$\texttt{*111}$ & interior point & $7$ & $(-8,0,2,6)$ \\
+$\texttt{2*22}$ & interior point & $7$ & $(2,-6,4,0)$ \\
+$\texttt{33*3}$ & interior point & $7$ & $(0,4,-6,2)$ \\
+$\texttt{444*}$ & interior point & $7$ & $(2,2,0,-4)$ \\
+\midrule
+$S_4$-orbit of $\texttt{2311}$ ($\val{codes_orbit_2311}$) & none & $8$ & --- \\
+$S_4$-orbit of $\texttt{2341}$ ($\val{codes_orbit_2341}$) & none & $8$ & --- \\
+other codes ($\val{codes_infeasible_n4}$) & infeasible & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the radius in Theorem~\ref{thm:c7}(2), let $\theta^0$ be realizable with $\delta \le \min_m\{\theta^0_m, \pi - \theta^0_m\}$. At each vertex the three wrong local equations have residual at least $2\delta$ in absolute value at $\theta^0$: for code $*$, a wrong middle $j$ gives $2(\pi - x_{ij}^0)$; for middle $j$, the $*$ residual is $2\pi - 2x_{ij}^0$, and a wrong middle $k$ gives $2(x_{ij}^0 - x_{ik}^0) = 2x_{il}^0$ by additivity ($l \notin \{i,j,k\}$). Each residual combines three angles with coefficients $\pm 1$, so $\|\theta - \theta^0\|_\infty < 2\delta/3$ moves it by less than $2\delta$. A four-fan $\theta$ satisfies one local equation per vertex, which must be that of the code of $\theta^0$; so $A_{\chi_0}\theta = b_{\chi_0}$, and by Theorem~\ref{thm:c1} any single passing hub suffices.
+
+For Theorem~\ref{thm:c4}, determinants show that $p^{(1)}$ and $p^{(2)}$ are noncollinear with the same counterclockwise circular sign pattern $\texttt{-+-+}$ (so the same clockwise lists) but codes $\texttt{444*}$ and $\texttt{33*3}$; in particular $\theta(p^{(2)})$ fails~\eqref{eq:S} for $\chi_{p^{(1)}}$. Each branch space has dimension $12 - 7 = 5$ (Theorem~\ref{thm:c3}) inside the $8$-dimensional space of~\eqref{eq:T}. The four column equations of~\eqref{eq:T} and the local equations of both branches at vertices $1,2,3$ give $\val{pooled_union_rank}$ independent homogeneous rows. In a dependence, row $4$ sees only columns $1,2,3$, so those column coefficients vanish; in rows $1$ and $2$ the two local patterns (middle $4$ versus $3$) are independent on columns $1,2,3$; column $4$ then vanishes, leaving two independent patterns in row $3$. As each branch adds only $3$ equations to~\eqref{eq:T}, the pooled rank is exactly $\val{pooled_union_rank}$, so the direction spaces meet in dimension $12 - \val{pooled_union_rank} = 2$ and span all $5 + 5 - 2 = 8$ directions of~\eqref{eq:T}. So the affine hull of the union is~\eqref{eq:T}, and $\theta^*$ is as stated.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_witness_and_semicircle.png}
+\caption{Four-point fan failure and semicircular middle comparisons. (a)~The four planar fans of $\theta^*$ (code $\texttt{3142}$, middle rays starred), a directed $4$-cycle $1 \to 3 \to 4 \to 2 \to 1$; hubs $1$, $2$ pass the sine-law product ($12 = 12$) and hubs $3$, $4$ fail ($12 \neq 3$). (b)~An extreme vertex $v$ orders the other rays in an open semicircle ($a_1 < a_2 < b < c_1 < c_2$); line $vb$ separates earlier from later rays, so testing $A_b \ge U_b$ on a spanning tree of $K_{p,q}$ ($N - 3$ solid red edges) forces the dotted pairs (Theorem~\ref{thm:c9}).}
+\label{fig:witness}
+\end{figure}
+
+\needspace{6\baselineskip}
+\section{Circular Orders and the Semicircular Middle-Comparison Criterion}
+\label{sec:circular-middle}
+
+\subsection{Proof of Theorem~\ref{thm:c8}}
+\label{subsec:proof-c8}
+
+Radial order-type reconstruction is due to Aichholzer et al.~\cite{aichholzer2014} (linear time in~\cite{aichholzer2017}); our proof is self-contained.
+
+\begin{proof}[Proof of Theorem~\ref{thm:c8}]
+For part~(1), at each vertex $i$ of four noncollinear points record $+$ if the other three labels in increasing order appear counterclockwise around $p_i$, and $-$ otherwise. In convex position each vertex sees the others in hull-cycle order, and the six counterclockwise hull cycles from $1$ give
+\begin{align*}
+  (1,2,3,4) &: \texttt{++++}, & (1,2,4,3) &: \texttt{--++}, & (1,3,2,4) &: \texttt{-++-}, \\
+  (1,3,4,2) &: \texttt{++--}, & (1,4,2,3) &: \texttt{+--+}, & (1,4,3,2) &: \texttt{----}.
+\end{align*}
+Label $4$ inside counterclockwise triangle $(1,2,3)$ gives $\texttt{-+-+}$; swapping adjacent labels moves the interior vertex while swapping two entries and negating the other two (preserving alternation), and reflection flips all signs. So triangular hulls give exactly $\texttt{-+-+}$ and $\texttt{+-+-}$, disjoint from the six convex patterns, each of which determines its hull cycle.
+
+For part~(2), let $p, q$ be noncollinear with the same directed circular lists, $v$ with short hull sector $(u,w)$ in $p$, and $x \notin \{v,u,w\}$ extreme in $p$. Then $\{v,u,w,x\}$ has counterclockwise hull cycle $(v,u,x,w)$ in $p$, hence in $q$ by part~(1), so the counterclockwise sector from $u$ to $w$ at $v$ in $q$ is less than $\pi$ and contains $x$; every other $y$ lies in it too, being in the short sector in $p$ with $(u,y,w)$ ordered identically at $v$ in $q$. So $(u,w)$ is a short hull sector at $v$ in $q$, fixing the order of the rays at $v$ in an open semicircle, and $\chi_q(v,a,b) = \chi_p(v,a,b)$. For $a < b < c$ in that order, $\chi(a,v,b) = \chi(a,v,c) = -1$ in both, so $b$ and $c$ lie on the same side of line $av$, and cutting the circular list at $a$ along ray $v$ reads off $\chi(a,b,c)$. Thus $\chi_q = \chi_p$.
+
+For part~(3), with $\det(u_{vu}, u_{vw}) > 0$ the angle $\theta_v(u,w) \in (0,\pi)$ is the geodesic distance from $u_{vu}$ to $u_{vw}$ on $S^1$, attained on the unique short counterclockwise arc. Since $u_{vx} \notin \{u_{vu}, u_{vw}\}$, $\theta_v(u,x) + \theta_v(x,w) \ge \theta_v(u,w)$, with equality if and only if $u_{vx}$ lies on that arc, i.e.\ $\det(u_{vu}, u_{vx}) > 0$ and $\det(u_{vx}, u_{vw}) > 0$.
+
+For part~(4), $p^{(1)}$ and $p^{(2)}$ of Theorem~\ref{thm:c4} have identical circular lists but distinct chirotopes. In the witness $\theta^*$ of Theorem~\ref{thm:c7}, choose at each vertex the fan reflection matching the circular order of the convex cycle $(1,2,3,4)$; the fans match its circular lists, satisfy~\eqref{eq:T} and pass hubs $1$ and $2$. Yet at vertex $2$ the cycle puts ray $4$ in the short arc between $1$ and $3$, whereas $\theta^*_2(1,4) + \theta^*_2(4,3) = 4\pi/6 \neq 2\pi/6 = \theta^*_2(1,3)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:c9}}
+\label{subsec:proof-c9}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c9}]
+For part~(2), choose $\xi \neq 0$ orthogonal to no difference $p_j - p_i$ and let $v$ minimize $\xi \cdot p_i$. Then $\xi \cdot (p_j - p_v) > 0$ for $j \neq v$, so $v$ is extreme and all rays $u_{vj}$ lie in the open half-plane $\{w : \xi \cdot w > 0\}$; ordering them by polar angle gives $\det(u_{v,\mathrm{ord}(a)}, u_{v,\mathrm{ord}(b)}) > 0$ for $a < b$.
+
+For part~(1), assume the single-fan hypotheses at $v$ with semicircular order $\mathrm{ord}$, and suppose $p$ realizes $\theta$. After a reflection its rays at $v$ follow the fan, so for $a < b < c$ the determinants $\det(p_a - p_v, p_b - p_v)$, $\det(p_b - p_v, p_c - p_v)$, $\det(p_a - p_v, p_c - p_v)$ are positive. Hence the line through $p_v$ and $p_i$ leaves the other two points on one open side for $i \in \{a,c\}$ and separates them for $i = b$. Measuring arguments at $p_i$ from the ray to $p_v$, the other two rays sit at $\pm P_i$ and $\pm Q_i$ (same sign for $i \in \{a,c\}$, opposite for $i = b$), so $A_i = L_i$ for $i \in \{a,c\}$ and $A_b = U_b$. Thus~\eqref{eq:M} holds with equality, and the star hub tests hold by Theorem~\ref{thm:c5}.
+
+Conversely, assume the $\binom{N-2}{2}$ star hub tests and~\eqref{eq:M}. By the proof of Theorem~\ref{thm:c5}, Group~1 gives radii $\rho_i > 0$ such that $p_v = (0,0)$ and $p_i = \rho_i u_{vi}$ match all three angles of every triangle through $v$ (the $p_i$ are distinct as $\theta_v(i,j) \in (0,\pi)$). For $a < b < c$ the same determinant separation holds, so $\triangle p_a p_b p_c$ has angles $(L_a, U_b, L_c)$, or $(0, \pi, 0)$ if collinear; either way $L_a + U_b + L_c = \pi$. By~\eqref{eq:T}, $A_a + A_b + A_c = \pi$, so~\eqref{eq:M} forces $A_a = L_a$, $A_b = U_b$, $A_c = L_c$. Validity excludes collinearity, and every angle of every triple matches $\theta$.
+
+For part~(3), assume every vertex has a planar fan. At vertex $i$ and triple $(v,j,k)$, placing $u_{iv}$ at argument $0$ puts $u_{ij}, u_{ik}$ at $\pm P_i$ and $\pm Q_i$, so $A_i \in \{L_i, U_i\}$. Since $P_i, Q_i \in (0,\pi)$,
+\[
+  U_i - L_i = 2\min(P_i, Q_i, \pi - P_i, \pi - Q_i) > 0 .
+\]
+So $A_i \ge L_i$ holds automatically at endpoints, and $A_b \ge U_b$ holds if and only if $u_{ba}$ and $u_{bc}$ lie on opposite sides of the line through $u_{bv}$. Fix an interior position $b \in \{2,\dots,N-2\}$ and color each $x \neq v,b$ by the open side of that line containing $u_{bx}$ (validity keeps $u_{bx}$ off the line). Each tested pair $(a,c)$ with $A_b \ge U_b$ forces opposite colors. If the tested pairs form a connected spanning subgraph $T_b$ of the complete bipartite graph between earlier ($< b$) and later ($> b$) labels, the coloring is that bipartition up to a swap, so $A_b = U_b$ on \emph{every} cross pair at $b$, and part~(1) with the star hub tests gives realizability. A complete bipartite graph on $p + q = N - 2$ vertices ($p, q \ge 1$) has a spanning tree with $N - 3$ edges (join the first earlier vertex to all later ones and the first later vertex to the other earlier ones), so the $N - 3$ interior positions need $(N - 3)^2$ middle comparisons beyond the star hub tests.
+\end{proof}
+
+\subsection{Theorems~\ref{thm:c7} and~\ref{thm:c9} need their hypotheses}
+\label{subsec:sharpness}
+
+\paragraph{Example A: the star hub tests in Theorem~\ref{thm:c9}(3).}
+In units of $\pi/8$, list rows as in Theorem~\ref{thm:c7}: $(3,4,1)$, $(4,2,2)$, $(1,2,3)$, $(2,5,3)$. Entries lie in $(0,8)$ and every triangle sums to $8$, so the table is valid with~\eqref{eq:T}. In each row the largest entry is the sum of the other two, so all fans are planar (code $\texttt{3412}$). At $v = 1$, $\theta_1(2,3) + \theta_1(3,4) = 4 = \theta_1(2,4) < 8$, so the fan at $1$ lies in an open semicircle in order $(2,3,4)$. The single middle comparison ($(N-3)^2 = 1$, at $b = 3$) holds with equality, $A_3 = 3 = 1 + 2 = U_3$. The star hub test at $v = 1$ fails, with sine ratio
+\[
+  \frac{\sin\frac{4\pi}{8}\,\sin\frac{2\pi}{8}\,\sin\frac{2\pi}{8}}
+       {\sin\frac{\pi}{8}\,\sin\frac{5\pi}{8}\,\sin\frac{2\pi}{8}}
+  = \frac{1/2}{1/4} = \val{sharp_a_hub_ratio},
+\]
+using $\sin\frac{\pi}{8}\sin\frac{5\pi}{8} = \frac{1}{2}\sin\frac{\pi}{4}$. So the table is not realizable (\texttt{compute.py} checks this exactly).
+
+\paragraph{Example B: the four fans in Theorems~\ref{thm:c7}(2), \ref{thm:c9}(3).}
+The unit square $p_1 = (0,0)$, $p_2 = (1,0)$, $p_3 = (1,1)$, $p_4 = (0,1)$ has all angles in $\{\pi/4, \pi/2\}$, so $\delta = \pi/4$ and $2\delta/3 = \pi/6$. For $0 < \varepsilon < \pi/6$, change only triangle $p_2p_3p_4$, from angles $(\pi/4, \pi/2, \pi/4)$ at $(2,3,4)$ to $(\pi/4 + \varepsilon, \pi/2, \pi/4 - \varepsilon)$. The new table is valid, satisfies~\eqref{eq:T}, and lies at max-norm distance $\varepsilon < 2\delta/3$ from the square. Nothing at or through vertex $1$ changes, so its semicircular fan $(2,3,4)$ remains, its hub test passes, and $A_3 = \pi/2 = U_3$.
+
+The fans at vertices $2$ and $4$ are lost. At vertex $4$ the angles sum to $\pi - \varepsilon$, neither $2\pi$ nor twice the largest, and the endpoint inequality of~\eqref{eq:M} fails: $A_4 = \pi/4 - \varepsilon < \pi/4 = |\theta_4(1,2) - \theta_4(1,3)| = L_4$. At vertex $2$ they sum to $\pi + \varepsilon$. The hub test at vertex $3$ has sine ratio $\sin(\pi/4 + \varepsilon)/\sin(\pi/4 - \varepsilon) = \tan(\pi/4 + \varepsilon) > 1$, so no member of the family is realizable although each passes hub $1$ inside the radius $2\delta/3$ (\texttt{compute.py} checks $\varepsilon = \pi/12$: squared hub-$3$ ratio $3$). Two planar fans do not suffice in Theorem~\ref{thm:c7}(2), and Theorem~\ref{thm:c9}(3) needs the endpoint inequalities that all fans supply.
+
+\section{Lean 4 Formalization and Exact Computation}
+\label{sec:lean-compute}
+
+Theorems~\ref{thm:c1}--\ref{thm:c9} (claims $\mathrm{C1}$--$\mathrm{C9}$) and the supporting Lemma~\ref{lem:adjacent} ($\mathrm{C10}$) are verified in the pure-kernel Lean~4 package \texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability} (Lean~\texttt{v4.35.0}; declaration map below). All 10 specifications in \texttt{Challenge.lean} are proved in \texttt{Solution.lean} and 12 audited modules with zero \texttt{sorry} in proof files, zero \texttt{native\_\allowbreak{}decide}, zero external hypotheses, and only the standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.\allowbreak{}choice}) across all 225 \texttt{\#print axioms} queries in \texttt{Verify.lean} (10 compared theorems, 215 helpers). \texttt{Sanity.lean} holds 163 kernel-checked theorems: 146 \texttt{test\_*} checks, 10 instantiations (\texttt{inst\_*}) and 7 outer-binder witnesses (\texttt{hyp\_*}); the kernel receipt counts 82 affirmative and 63 negative tests.
+
+The script \texttt{compute.py} (exact $\mathbb{Q}$ arithmetic, elimination modulo 101) cross-checks for $N = 3,\dots,12$:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item $\operatorname{rank}(B) = \binom{N}{2} - 1$, $\dim\ker(B^\top) = R$ and $L$ for $3 \le N \le 10$, budget attainment $\min(R, k\binom{N}{4})$ ($k \in \{1,2,3,4\}$) and the deficient $2$-hub obstruction for $4 \le N \le 10$;
+\item exact squared-side deletion checks for all $\val{exact_deletions_n4_to_n6}$ basis rows at $N \in \{4,5,6\}$ ($\val{r_4} + \val{r_5} + \val{r_6}$), each perturbation failing only its deleted test, with $\det J = 1$ on every triangle;
+\item the $\val{codes_feasible_n4} = \val{codes_reference_n4} + \val{codes_nonrealizable_n4}$ partition of all $\val{codes_total_n4}$ codes (rank $7$ versus $8$), pooled rank $\val{pooled_union_rank}$, and failure of $\texttt{3142}$ on all $\val{n4_witness_failed_systems}$ reference systems ($\val{n4_realizable_chirotopes}$ chirotopes $\times$ $4$ roots);
+\item all $\val{grid_total_tables}$ valid four-fan tables satisfying~\eqref{eq:T} on the $\pi/6$ grid at $N = 4$, with passing-hub counts $[\val{grid_pass_0}, \val{grid_pass_1}, \val{grid_pass_2}, \val{grid_pass_3}, \val{grid_pass_4}]$ (Fig.~\ref{fig:counts}(b)), and all $\val{bipartite_trees_checked}$ bipartite spanning trees for $N \in \{4,5,6\}$ ($(N-3)^2 = \val{middle_cmp_n4}, \val{middle_cmp_n5}, \val{middle_cmp_n6}$ comparisons).
+\end{itemize}
+
+\FloatBarrier
+
+\section{Formal Verification Summary}\label{sec:verif}\label{sec:trust-boundary}
+
+\begin{sloppypar}
+The Lean proofs listed below were checked in Lean~4 (\texttt{leanprover/\allowbreak{}lean4:v4.\allowbreak{}35.0}) in library \texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability} ($225$ audited declarations in the sealed snapshot) using only standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.sound}), with zero \texttt{sorry} and zero \texttt{native\_\allowbreak{}decide}. Table~\ref{tab:verif} maps every tracked statement to its proof status and Lean~4 declaration.
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=4pt]
+\raggedright
+\item \textbf{Main results:} $9$ of $9$ ($100\%$) proved in pure-kernel Lean~4.
+\item \textbf{Abstract claims:} $9$ of $9$ ($100\%$) proved in pure-kernel Lean~4.
+\item \textbf{All tracked proved claims:} $10$ of $10$ ($100\%$) proved in pure-kernel Lean~4.
+\item \textbf{Verification status:} Independent kernel replay: sealed. Statement audit: 10/10 exact (automated check only). Witness module (Sanity.lean via PlanarAngleRealizability/receipt.json): 7 of 7 binder-inhabitation checks checked by the kernel build.
+\item \textbf{Companion Verification Dossier:} Verbatim Lean~4 definitions and theorem signatures ($76$ definitions, $10$ theorem signatures), $7$ of $7$ binder-inhabitation checks checked by the kernel build, semantic domain-guard notes, and per-file SHA-256 checksums are provided in the accompanying verification dossier PDF.
+\item \textbf{Companion page and archive:} \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}
+\end{itemize}
+\end{sloppypar}
+
+\begin{table}[htbp]\papertablefit{3}
+\centering
+\caption{Claim-to-Lean~4 verification map for tracked statements in this paper.}
+\label{tab:verif}\label{tab:trust-ledger}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}}
+\toprule
+Paper statement & Status & Lean~4 declaration / scope \\
+\midrule
+Theorem~\ref{thm:c1}: Reference-based Conjecture 1 and arbitrary signs & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part1\_\allowbreak{}reference\_\allowbreak{}conjecture} \\
+Theorem~\ref{thm:c2}: Pivot cycle-space criterion and sharp minimum & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part2\_\allowbreak{}pivot\_\allowbreak{}cycle\_\allowbreak{}span} \\
+Theorem~\ref{thm:c3}: Exact linear rank and local affine-hull density & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part3\_\allowbreak{}rank\_\allowbreak{}and\_\allowbreak{}affine\_\allowbreak{}hull} \\
+Theorem~\ref{thm:c4}: Clockwise equivalency-class ambiguity at $N = 4$ & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem1\_\allowbreak{}part4\_\allowbreak{}clockwise\_\allowbreak{}ambiguity} \\
+Theorem~\ref{thm:c5}: Reference-free rank criterion and smooth submanifold & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem2\_\allowbreak{}rank\_\allowbreak{}criterion\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}sharpness} \\
+Theorem~\ref{thm:c6}: Uniform four-set hub budgets & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}uniform\_\allowbreak{}hub\_\allowbreak{}budgets} \\
+Theorem~\ref{thm:c7}: Four-point branch census, witness $\texttt{3142}$, and radius $2\delta/3$ & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem3\_\allowbreak{}four\_\allowbreak{}point\_\allowbreak{}branches\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}radius} \\
+Theorem~\ref{thm:c8}: Circular-order propagation and independent-fan separation & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part1\_\allowbreak{}circular\_\allowbreak{}orders} \\
+Theorem~\ref{thm:c9}: Open-semicircle middle comparison and spanning trees & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}theorem4\_\allowbreak{}part2\_\allowbreak{}middle\_\allowbreak{}comparison\_\allowbreak{}and\_\allowbreak{}spanning\_\allowbreak{}trees} \\
+Lemma~\ref{lem:adjacent}: Adjacent-angle form of the single-point system & Lean Kernel & \texttt{Planar\allowbreak{}Angle\allowbreak{}Realizability.\allowbreak{}single\_\allowbreak{}point\_\allowbreak{}equations\_\allowbreak{}iff\_\allowbreak{}adjacent\_\allowbreak{}sums} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+
+\section{Scope, Limitations, and Open Problems}
+\label{sec:scope}
+
+Following \S3.1 of~\cite{dumbgen2020}, every theorem assumes complete, labeled, strict inner angles in $(0,\pi)$ and general position (no coincident points, no collinear triples); boundary angles ($0$ or $\pi$) and incomplete angle graphs are outside our specification. Reconstruction is unique only up to similarity including reflection, as unsigned angles cannot see handedness. The census and radius of Theorem~\ref{thm:c7} are specific to $N = 4$.
+
+For strict complete tables satisfying~\eqref{eq:T}, realizability in $\mathbb{R}^d$ ($d \ge 3$) already has an exact algebraic test in our variables, in line with~\cite{prietomartinez2022}. The log-length system $Bx = d(\theta)$ of Section~\ref{sec:single-fan} must be consistent (four-point Euclidean distance compatibility, Theorem~6 and Proposition~7(c) of~\cite{prietomartinez2022}), else the sine law excludes every dimension; then $\ell_{ij} = \exp(x_{ij})$ ($\ell_{ii} = 0$) is unique up to scale. With an origin $o$ and $G_{ij} = \frac{1}{2}(\ell_{oi}^2 + \ell_{oj}^2 - \ell_{ij}^2)$ ($i,j \neq o$), realizability in $\mathbb{R}^d$ (including smaller affine dimension) holds if and only if $G \succeq 0$ and $\operatorname{rank} G \le d$ (the centered EDM test of~\cite{dokmanic2015}; the simplex Gram determinants of Eq.~(11) of~\cite{prietomartinez2022}), with SSS on each triangle under~\eqref{eq:T} recovering all angles and excluding collinear triples.
+
+In the searches logged for this paper (16 completed API queries across Google Scholar, CORE, zbMATH Open, DataCite, Hexagon, OEIS, arXiv, and Semantic Scholar, including forward-citation walks of \href{https://arxiv.org/abs/2005.04469}{\nolinkurl{arXiv:2005.04469}} and its ICASSP DOI, plus Crossref metadata checks for~\cite{dumbgen2020,prietomartinez2022}), the one deduplicated paper citing~\cite{dumbgen2020} treats acoustic array calibration from direction- and time-of-arrival data, and no prior proof or refutation of Conjecture~1 of~\cite{dumbgen2020} was found within those logged sources. An OpenAlex citation walk on December~23, 2026 returned five records: that paper, theses by two authors of~\cite{dumbgen2020}, and the public archives of this paper and of~\cite{hughes2026classwide}, which answers class-wide versions of Conjectures~1 and~2 for $4 \le N \le 6$ (its Theorem~17). Three directions remain open: (i)~partial angle graphs, where Laman-type rigidity~\cite{huang2026} governs generic uniqueness; (ii)~stability under bounded angular noise; (iii)~optimal sparse test families in $\mathbb{R}^d$, $d \ge 3$, where spherical cone relations replace planar angle sums (rank-deficient sine-law tests already fail in every dimension by Theorem~\ref{thm:c5}).
+
+\needspace{5\baselineskip}
+\section{Data Availability and Use of AI}
+\label{sec:data-ai}
+
+{\emergencystretch=1.8em
+The standalone Lean~4 package \texttt{Planar\penalty5000{}Angle\penalty5000{}Realizability}, together with its verification receipts, computational scripts, and manuscript source, is archived at\newline \url{https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove}. AI systems generated and checked the mathematical proofs, computational verification scripts, Lean~4 formalization, and manuscript drafts under human direction and workflow curation. Independent Palomar Comparator verification of \texttt{Solution.lean} against \texttt{Challenge.lean} is a separate post-submission step. No human mathematician has yet refereed the proof.\par}
+
+\begin{thebibliography}{12}
+
+\bibitem{dumbgen2020}
+F.~D\"umbgen, M.~El~Helou, and A.~Scholefield,
+\emph{Realizability of Planar Point Embeddings from Angle Measurements},
+\href{https://arxiv.org/abs/2005.04469v1}{arXiv:2005.04469v1} [cs.RO] (2020);
+published in \emph{Proc.\ IEEE ICASSP 2020}, 5710--5714,
+doi:\href{https://doi.org/10.1109/ICASSP40776.2020.9053903}{\nolinkurl{10.1109/ICASSP40776.2020.9053903}}.
+
+\bibitem{prietomartinez2022}
+L.~F.~Prieto-Mart\'{\i}nez,
+\emph{A Solution to Two Old Problems by Menger Concerning Angle Spaces},
+Mediterr.\ J.\ Math.\ \textbf{19}(4) (2022), Art.~194,
+doi:\href{https://doi.org/10.1007/s00009-022-02092-5}{\nolinkurl{10.1007/s00009-022-02092-5}} (preprint \href{https://arxiv.org/abs/2011.12152v3}{arXiv:2011.12152v3} [math.MG], 2021; Zbl~1496.51005).
+
+\bibitem{dibattista1996}
+G.~Di~Battista and L.~Vismara,
+\emph{Angles of Planar Triangular Graphs},
+SIAM J.\ Discrete Math.\ \textbf{9}(3) (1996), 349--359,
+doi:\href{https://doi.org/10.1137/S0895480194264010}{\nolinkurl{10.1137/S0895480194264010}}.
+
+\bibitem{aichholzer2014}
+O.~Aichholzer, J.~Cardinal, V.~Kusters, S.~Langerman, and P.~Valtr,
+\emph{Reconstructing Point Set Order Types from Radial Orderings},
+Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{26}(3--4) (2016), 167--184,
+doi:\href{https://doi.org/10.1142/S0218195916600037}{\nolinkurl{10.1142/S0218195916600037}}
+(preliminary version in \emph{ISAAC 2014}).
+
+\bibitem{aichholzer2017}
+O.~Aichholzer, V.~Kusters, W.~Mulzer, A.~Pilz, and M.~Wettstein,
+\emph{An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings},
+Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{27}(1--2) (2017), 57--83,
+doi:\href{https://doi.org/10.1142/S0218195917600044}{\nolinkurl{10.1142/S0218195917600044}} (\href{https://arxiv.org/abs/1507.08080v2}{arXiv:1507.08080v2}).
+
+\bibitem{chen2021}
+L.~Chen, M.~Cao, and C.~Li,
+\emph{Angle Rigidity and Its Usage to Stabilize Multiagent Formations in 2-D},
+IEEE Trans.\ Autom.\ Control \textbf{66}(8) (2021), 3667--3681,
+doi:\href{https://doi.org/10.1109/TAC.2020.3025539}{\nolinkurl{10.1109/TAC.2020.3025539}} (preprint \href{https://arxiv.org/abs/1908.01542v1}{arXiv:1908.01542v1}).
+
+\bibitem{jing2022}
+G.~Jing, C.~Wan, and R.~Dai,
+\emph{Angle-Based Sensor Network Localization},
+IEEE Trans.\ Autom.\ Control \textbf{67}(2) (2022), 840--855,
+doi:\href{https://doi.org/10.1109/TAC.2021.3061980}{\nolinkurl{10.1109/TAC.2021.3061980}} (preprint \href{https://arxiv.org/abs/1912.01665v4}{arXiv:1912.01665v4}).
+
+\bibitem{huang2026}
+J.~Huang, G.~Jing, K.~Zhao, and Y.~Song,
+\emph{Equivalent Graphical Conditions for Angle Rigidity and Angle-Based Network Localization},
+\href{https://arxiv.org/abs/2611.02764v1}{arXiv:2611.02764v1} [math.OC] (2026).
+
+\bibitem{balister2015}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi, I.~Leader, and M.~Walters,
+\emph{Subtended Angles},
+\href{https://arxiv.org/abs/1502.07869v1}{arXiv:1502.07869v1} [math.MG] (2015).
+
+\bibitem{dokmanic2015}
+I.~Dokmani\'c, R.~Parhizkar, J.~Ranieri, and M.~Vetterli,
+\emph{Euclidean Distance Matrices: Essential Theory, Algorithms, and Applications},
+IEEE Signal Process.\ Mag.\ \textbf{32}(6) (2015), 12--30,
+doi:\href{https://doi.org/10.1109/MSP.2015.2398954}{\nolinkurl{10.1109/MSP.2015.2398954}} (preprint \href{https://arxiv.org/abs/1502.07541v2}{arXiv:1502.07541v2}).
+
+\bibitem{rado1942}
+R.~Rado,
+\emph{A theorem on independence relations},
+Quart.\ J.\ Math.\ \textbf{os-13}(1) (1942), 83--89,
+doi:\href{https://doi.org/10.1093/qmath/os-13.1.83}{\nolinkurl{10.1093/qmath/os-13.1.83}}.
+
+\bibitem{hughes2026classwide}
+T.~B.~Hughes,
+\emph{When clockwise orders determine planar angle realizability for $4 \le N \le 6$},
+preprint produced with AI systems, not refereed, Zenodo (2026),
+doi:\href{https://doi.org/10.5281/zenodo.25516218}{\nolinkurl{10.5281/zenodo.25516218}}.
+
+\end{thebibliography}
+
+\end{document}

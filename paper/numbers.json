@@ -1,0 +1,795 @@
+{
+  "checks": [
+    {
+      "detail": "rank B, ker B^T basis, and linear rank L verified for N=3..10; uniform budgets 1-4 and deficient 2-hub verified for N=4..10",
+      "name": "table1_ranks_n3_to_n10",
+      "ok": true
+    },
+    {
+      "detail": "40 exact rational basis deletions with det J = 1 verified",
+      "name": "exact_deletions_n4_to_n6",
+      "ok": true
+    },
+    {
+      "detail": "37 = 7 + 30 codes, pooled twin rank 10, witness 3142 fails all 56 ref systems, grid counts [234,48,24,0,40]",
+      "name": "four_point_37_codes_and_witness",
+      "ok": true
+    },
+    {
+      "detail": "9 bipartite spanning trees verified",
+      "name": "bipartite_spanning_trees_n4_to_n6",
+      "ok": true
+    },
+    {
+      "detail": "signed pi/6 residuals of 3142 against all 7 reference codes match Table tab:n4-codes-witness",
+      "name": "witness_residual_table",
+      "ok": true
+    },
+    {
+      "detail": "Example A (pi/8): code 3412, semicircle at 1, A_3 = U_3, hub-1 ratio exactly 2; Example B (eps = pi/12): radius 1 < 2, fans only at 1 and 3, hub 1 passes, A_4 < L_4, hub-3 squared ratio 3",
+      "name": "sharpness_examples_a_b",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bipartite_trees_checked": {
+      "auxiliary": false,
+      "key": "bipartite_trees_checked",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "cfixed_10": {
+      "auxiliary": false,
+      "key": "cfixed_10",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "cfixed_3": {
+      "auxiliary": false,
+      "key": "cfixed_3",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "cfixed_4": {
+      "auxiliary": false,
+      "key": "cfixed_4",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "cfixed_5": {
+      "auxiliary": false,
+      "key": "cfixed_5",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cfixed_6": {
+      "auxiliary": false,
+      "key": "cfixed_6",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "cfixed_7": {
+      "auxiliary": false,
+      "key": "cfixed_7",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "cfixed_8": {
+      "auxiliary": false,
+      "key": "cfixed_8",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "cfixed_9": {
+      "auxiliary": false,
+      "key": "cfixed_9",
+      "note": "",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "codes_feasible_n4": {
+      "auxiliary": false,
+      "key": "codes_feasible_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "codes_infeasible_n4": {
+      "auxiliary": false,
+      "key": "codes_infeasible_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "219",
+      "tex": "219",
+      "word": "two hundred nineteen"
+    },
+    "codes_nonrealizable_n4": {
+      "auxiliary": false,
+      "key": "codes_nonrealizable_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "codes_orbit_2311": {
+      "auxiliary": false,
+      "key": "codes_orbit_2311",
+      "note": "",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "codes_orbit_2341": {
+      "auxiliary": false,
+      "key": "codes_orbit_2341",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "codes_reference_n4": {
+      "auxiliary": false,
+      "key": "codes_reference_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "codes_total_n4": {
+      "auxiliary": false,
+      "key": "codes_total_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "dof_10": {
+      "auxiliary": false,
+      "key": "dof_10",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "dof_3": {
+      "auxiliary": false,
+      "key": "dof_3",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "dof_4": {
+      "auxiliary": false,
+      "key": "dof_4",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "dof_5": {
+      "auxiliary": false,
+      "key": "dof_5",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "dof_6": {
+      "auxiliary": false,
+      "key": "dof_6",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "dof_7": {
+      "auxiliary": false,
+      "key": "dof_7",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "dof_8": {
+      "auxiliary": false,
+      "key": "dof_8",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "dof_9": {
+      "auxiliary": false,
+      "key": "dof_9",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "exact_deletions_n4_to_n6": {
+      "auxiliary": false,
+      "key": "exact_deletions_n4_to_n6",
+      "note": "",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "grid_pass_0": {
+      "auxiliary": false,
+      "key": "grid_pass_0",
+      "note": "",
+      "ratio": null,
+      "raw": "234",
+      "tex": "234",
+      "word": "two hundred thirty-four"
+    },
+    "grid_pass_1": {
+      "auxiliary": false,
+      "key": "grid_pass_1",
+      "note": "",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "grid_pass_2": {
+      "auxiliary": false,
+      "key": "grid_pass_2",
+      "note": "",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "grid_pass_3": {
+      "auxiliary": false,
+      "key": "grid_pass_3",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "grid_pass_4": {
+      "auxiliary": false,
+      "key": "grid_pass_4",
+      "note": "",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "grid_total_tables": {
+      "auxiliary": false,
+      "key": "grid_total_tables",
+      "note": "",
+      "ratio": null,
+      "raw": "346",
+      "tex": "346",
+      "word": "three hundred forty-six"
+    },
+    "k_10": {
+      "auxiliary": false,
+      "key": "k_10",
+      "note": "",
+      "ratio": null,
+      "raw": "210",
+      "tex": "210",
+      "word": "two hundred ten"
+    },
+    "k_3": {
+      "auxiliary": false,
+      "key": "k_3",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "k_4": {
+      "auxiliary": false,
+      "key": "k_4",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "k_5": {
+      "auxiliary": false,
+      "key": "k_5",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "k_6": {
+      "auxiliary": false,
+      "key": "k_6",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "k_7": {
+      "auxiliary": false,
+      "key": "k_7",
+      "note": "",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "k_8": {
+      "auxiliary": false,
+      "key": "k_8",
+      "note": "",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "k_9": {
+      "auxiliary": false,
+      "key": "k_9",
+      "note": "",
+      "ratio": null,
+      "raw": "126",
+      "tex": "126",
+      "word": "one hundred twenty-six"
+    },
+    "kmin_10": {
+      "auxiliary": false,
+      "key": "kmin_10",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "kmin_4": {
+      "auxiliary": false,
+      "key": "kmin_4",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "kmin_5": {
+      "auxiliary": false,
+      "key": "kmin_5",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "kmin_6": {
+      "auxiliary": false,
+      "key": "kmin_6",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "kmin_7": {
+      "auxiliary": false,
+      "key": "kmin_7",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "kmin_8": {
+      "auxiliary": false,
+      "key": "kmin_8",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "kmin_9": {
+      "auxiliary": false,
+      "key": "kmin_9",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "l_10": {
+      "auxiliary": false,
+      "key": "l_10",
+      "note": "",
+      "ratio": null,
+      "raw": "316",
+      "tex": "316",
+      "word": "three hundred sixteen"
+    },
+    "l_3": {
+      "auxiliary": false,
+      "key": "l_3",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "l_4": {
+      "auxiliary": false,
+      "key": "l_4",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "l_5": {
+      "auxiliary": false,
+      "key": "l_5",
+      "note": "",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "l_6": {
+      "auxiliary": false,
+      "key": "l_6",
+      "note": "",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "l_7": {
+      "auxiliary": false,
+      "key": "l_7",
+      "note": "",
+      "ratio": null,
+      "raw": "85",
+      "tex": "85",
+      "word": "eighty-five"
+    },
+    "l_8": {
+      "auxiliary": false,
+      "key": "l_8",
+      "note": "",
+      "ratio": null,
+      "raw": "141",
+      "tex": "141",
+      "word": "one hundred forty-one"
+    },
+    "l_9": {
+      "auxiliary": false,
+      "key": "l_9",
+      "note": "",
+      "ratio": null,
+      "raw": "217",
+      "tex": "217",
+      "word": "two hundred seventeen"
+    },
+    "m_10": {
+      "auxiliary": false,
+      "key": "m_10",
+      "note": "",
+      "ratio": null,
+      "raw": "360",
+      "tex": "360",
+      "word": "three hundred sixty"
+    },
+    "m_3": {
+      "auxiliary": false,
+      "key": "m_3",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "m_4": {
+      "auxiliary": false,
+      "key": "m_4",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "m_5": {
+      "auxiliary": false,
+      "key": "m_5",
+      "note": "",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "m_6": {
+      "auxiliary": false,
+      "key": "m_6",
+      "note": "",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "m_7": {
+      "auxiliary": false,
+      "key": "m_7",
+      "note": "",
+      "ratio": null,
+      "raw": "105",
+      "tex": "105",
+      "word": "one hundred five"
+    },
+    "m_8": {
+      "auxiliary": false,
+      "key": "m_8",
+      "note": "",
+      "ratio": null,
+      "raw": "168",
+      "tex": "168",
+      "word": "one hundred sixty-eight"
+    },
+    "m_9": {
+      "auxiliary": false,
+      "key": "m_9",
+      "note": "",
+      "ratio": null,
+      "raw": "252",
+      "tex": "252",
+      "word": "two hundred fifty-two"
+    },
+    "middle_cmp_n4": {
+      "auxiliary": false,
+      "key": "middle_cmp_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "middle_cmp_n5": {
+      "auxiliary": false,
+      "key": "middle_cmp_n5",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "middle_cmp_n6": {
+      "auxiliary": false,
+      "key": "middle_cmp_n6",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n4_realizable_chirotopes": {
+      "auxiliary": false,
+      "key": "n4_realizable_chirotopes",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "n4_witness_failed_systems": {
+      "auxiliary": false,
+      "key": "n4_witness_failed_systems",
+      "note": "",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "pooled_union_rank": {
+      "auxiliary": false,
+      "key": "pooled_union_rank",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "r_10": {
+      "auxiliary": false,
+      "key": "r_10",
+      "note": "",
+      "ratio": null,
+      "raw": "196",
+      "tex": "196",
+      "word": "one hundred ninety-six"
+    },
+    "r_3": {
+      "auxiliary": false,
+      "key": "r_3",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "r_4": {
+      "auxiliary": false,
+      "key": "r_4",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "r_5": {
+      "auxiliary": false,
+      "key": "r_5",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "r_6": {
+      "auxiliary": false,
+      "key": "r_6",
+      "note": "",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "r_7": {
+      "auxiliary": false,
+      "key": "r_7",
+      "note": "",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "r_8": {
+      "auxiliary": false,
+      "key": "r_8",
+      "note": "",
+      "ratio": null,
+      "raw": "85",
+      "tex": "85",
+      "word": "eighty-five"
+    },
+    "r_9": {
+      "auxiliary": false,
+      "key": "r_9",
+      "note": "",
+      "ratio": null,
+      "raw": "133",
+      "tex": "133",
+      "word": "one hundred thirty-three"
+    },
+    "ratio_10": {
+      "auxiliary": false,
+      "key": "ratio_10",
+      "note": "",
+      "ratio": null,
+      "raw": "0.93",
+      "tex": "0.93",
+      "word": null
+    },
+    "ratio_4": {
+      "auxiliary": false,
+      "key": "ratio_4",
+      "note": "",
+      "ratio": null,
+      "raw": "3.00",
+      "tex": "3.00",
+      "word": null
+    },
+    "ratio_5": {
+      "auxiliary": false,
+      "key": "ratio_5",
+      "note": "",
+      "ratio": null,
+      "raw": "2.20",
+      "tex": "2.20",
+      "word": null
+    },
+    "ratio_6": {
+      "auxiliary": false,
+      "key": "ratio_6",
+      "note": "",
+      "ratio": null,
+      "raw": "1.73",
+      "tex": "1.73",
+      "word": null
+    },
+    "ratio_7": {
+      "auxiliary": false,
+      "key": "ratio_7",
+      "note": "",
+      "ratio": null,
+      "raw": "1.43",
+      "tex": "1.43",
+      "word": null
+    },
+    "ratio_8": {
+      "auxiliary": false,
+      "key": "ratio_8",
+      "note": "",
+      "ratio": null,
+      "raw": "1.21",
+      "tex": "1.21",
+      "word": null
+    },
+    "ratio_9": {
+      "auxiliary": false,
+      "key": "ratio_9",
+      "note": "",
+      "ratio": null,
+      "raw": "1.06",
+      "tex": "1.06",
+      "word": null
+    },
+    "sharp_a_hub_ratio": {
+      "auxiliary": false,
+      "key": "sharp_a_hub_ratio",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    }
+  }
+}
