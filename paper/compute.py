@@ -1,4 +1,4 @@
-"""Hermetic exact computation for Planar Angle Realizability (Draft 2).
+"""Hermetic exact computation for Planar Angle Realizability.
 
 Verifies all structural dimensions, ranks, exact rational deletions, uniform
 hub-budget cutoffs, the N=4 37-code census, the pi/6 witness table 3142, the
