@@ -35,23 +35,25 @@ sources:
   - title: "Planar angle realizability on fixed branches and from a single fan"
     authors:
       - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25520337"
     type: paper
     location: "https://doi.org/10.5281/zenodo.25520337"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Original formalization establishing 10 compared core theorems in pure-kernel
-      Lean 4 + Mathlib resolving Conjecture 1 of Dümbgen, El Helou, and
-      Scholefield (arXiv:2005.04469v1) on fixed reference branches together with
-      reference-free single-fan, uniform hub-budget, four-point branch-code,
-      circular-order, and semicircular middle-comparison criteria. C1-C9 take
+      The companion paper of this package. The package proves 10 compared core
+      theorems in pure-kernel Lean 4 + Mathlib. They resolve Conjecture 1 of
+      Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1) on fixed reference
+      branches and give reference-free single-fan, uniform hub-budget, four-point
+      branch-code, circular-order, and semicircular middle-comparison criteria.
+      The parts of C1, C2, C4, C5, C6 and C8 that were known before are named at
+      the sources below. C1-C9 take
       the single-point equations in the signed form (S); C10 proves that (S)
       agrees with the adjacent-angle sums of Conjecture 1 for N >= 3 and every
       reference with no three collinear points. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
       Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-prove.
-    id: "https://doi.org/10.5281/zenodo.25520337"
   - title: "Realizability of Planar Point Embeddings from Angle Measurements"
     authors:
       - "Frederike Dümbgen"
@@ -59,27 +61,36 @@ sources:
       - "Adam Scholefield"
     id: "https://arxiv.org/abs/2005.04469"
     type: paper
-    location: "arXiv:2005.04469v1 (Proc. ICASSP 2020, DOI:10.1109/ICASSP40776.2020.9053903), Sections 3.1 and 4.1-4.4, Conjecture 1"
-    relationship: background
+    location: "arXiv:2005.04469v1 (Proc. ICASSP 2020, DOI:10.1109/ICASSP40776.2020.9053903), Sections 3.1 and 4.1-4.4, Proposition 1 and Conjecture 1"
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
-      Originates the planar angle realizability linear and sine-law constraints,
-      proves necessity, and poses sufficiency as Conjecture 1. Problem
-      formulation and Conjecture 1 verified from the arXiv preprint PDF.
+      The source of the linear and sine-law constraints for planar angles.
+      Proposition 1 says that every realizable angle set satisfies them, and
+      Conjecture 1 asks for the converse. C1 proves both directions on a fixed
+      reference branch: necessity is Proposition 1 and sufficiency is
+      Conjecture 1. C1-C9 write the single-point equations in the signed form
+      (S), and C10 proves that this form agrees with the adjacent-angle sums of
+      Section 4.1. Four printed slips of version 1 are corrected (see
+      PlanarAngleRealizability/BARRIERS.md). The full arXiv text was read.
   - title: "A Solution to Two Old Problems by Menger Concerning Angle Spaces"
     authors:
       - "Luis Felipe Prieto-Martínez"
     id: "https://doi.org/10.1007/s00009-022-02092-5"
     type: paper
-    location: "Mediterr. J. Math. 19(4) (2022), Art. 194 (Zbl 1496.51005; open-access preprint arXiv:2011.12152v3, 2021)"
-    relationship: background
+    location: "Mediterr. J. Math. 19(4) (2022), Art. 194 (Zbl 1496.51005; open-access preprint arXiv:2011.12152v3, 2021), Theorem 6 and Proposition 7(c)"
+    relationship: independently-proves
     author_endorsement: not-contacted
     note: >-
-      Solves Menger's problems on conformal embeddability of angle spaces via
-      four-point distance compatibility (Lemma 5, Theorem 6, Proposition 7(c)
-      (EC3)/(EC4)) and planar adjacent-angle / cosine Gram determinant criteria
-      (Theorem 9, Eq. (11), Section 5 generalization to E^n). Full open-access
-      arXiv:2011.12152v3 preprint read verbatim; paywalled Springer PDF unread.
+      Theorem 6 shows that an angle space has a Euclidean-compatible distance,
+      unique up to scale, exactly when all its four-point subspaces have one, and
+      Proposition 7(c) tests four points by triangle sums and sine identities. For
+      tables with all angles in (0, pi) that satisfy (T), C5 contains this
+      criterion in logarithmic form: the hub rows span the left kernel of B, so
+      B x = d(theta) is solvable exactly when every hub test vanishes. The proof
+      in SingleFan.lean is our own. His planar criterion by Gram determinants
+      (Theorem 9, Eq. (11)) is a different test and is not proved here. The full
+      preprint arXiv:2011.12152v3 was read; the journal PDF was not.
   - title: "Reconstructing Point Set Order Types from Radial Orderings"
     authors:
       - "Oswin Aichholzer"
@@ -89,14 +100,19 @@ sources:
       - "Pavel Valtr"
     id: "https://doi.org/10.1142/S0218195916600037"
     type: paper
-    location: "Internat. J. Comput. Geom. Appl. 26(3-4) (2016), 167-184 (preliminary version in ISAAC 2014; open-access preprint acklv-rpsot.pdf)"
-    relationship: background
+    location: "Internat. J. Comput. Geom. Appl. 26(3-4) (2016), 167-184 (preliminary version in ISAAC 2014; open-access preprint acklv-rpsot.pdf), Theorem 1"
+    relationship: independently-proves
     author_endorsement: not-contacted
     note: >-
-      Studies reconstruction of point-set order types from directed radial
-      orderings; C8 gives a self-contained proof of extreme-vertex sector
-      propagation and separates it from independent unsigned fans. Open-access
-      author preprint (acklv-rpsot.pdf) inspected.
+      Theorem 1 shows, for at least five labels and undirected radial orderings,
+      that the hull size is determined and that the order type is unique when the
+      hull has at least four vertices. C8, parts 1 and 2, gives a self-contained
+      proof of the same uniqueness for point configurations with directed lists,
+      N = 4 included, starting from one extreme vertex. That triangular hulls
+      leave an ambiguity, also for directed lists, is known from this work too;
+      C4 and C8, part 4, give an explicit pair at N = 4. The parts on angle tables
+      (C8, parts 3 and 5) are not in it. Its introduction and the statements of
+      Lemma 3 and Theorems 1 and 2 were read in the author preprint.
   - title: "An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings"
     authors:
       - "Oswin Aichholzer"
@@ -110,9 +126,10 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Optimal linear-time algorithm reconstructing convex-hull representations
-      and order types from directed radial systems. Open-access arXiv:1507.08080v2
-      abstract and introduction inspected.
+      A linear-time algorithm that finds the hulls of all order types compatible
+      with a radial system. Its Theorem 1.1 restates the uniqueness and counting
+      results of the 2016 paper above. No compared theorem states or uses an
+      algorithm. Abstract and introduction of arXiv:1507.08080v2 were read.
   - title: "Angles of Planar Triangular Graphs"
     authors:
       - "Giuseppe Di Battista"
@@ -208,16 +225,44 @@ sources:
     id: "https://doi.org/10.1093/qmath/os-13.1.83"
     type: paper
     location: "Quart. J. Math. os-13(1) (1942), 83-89"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
     note: >-
-      Originates the independent-transversal theorem for independence
-      relations; the vector-space case driving the sharp uniform hub-budget
-      construction in HubBudgets.lean (C6) is reproved self-contained
-      internally without external hypotheses. Bibliographic metadata verified
-      via Crossref; paywalled full text not read.
+      The theorem on independent transversals for independence relations. The
+      package proves its case for finite sets of vectors in a real vector space
+      again, by its own induction, as rado_linear_selection in HubBudgets.lean.
+      C6 uses it to choose at most k hubs on each four-set with rank
+      min(R, k * C(N, 4)). The bibliographic record was checked at Crossref; the
+      paywalled text was not read.
+  - title: "When clockwise orders determine planar angle realizability for 4 <= N <= 6"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25516218"
+    type: paper
+    location: "Zenodo (2026), Theorem 2, Proposition 5 and Theorem 8"
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      An earlier preprint that pools the tests over whole clockwise classes.
+      Three of its results overlap with this package. Its Theorem 2 already
+      reconstructs a drawing from the single-point equations for arbitrary
+      alternating signs, all triangle sums and one star of sine tests; C1 and C2
+      sharpen this to triangle sums at one root, any choice of one ordering per
+      four-set, and every family of tests at a pivot that spans the cycle space.
+      Its Proposition 5 shows that no test of the star can be omitted; C2 gives
+      the criterion for arbitrary families. Its Theorem 8 shows that at N = 4 the
+      triangle sums alone cut out the affine hull of each class with triangular
+      hull; C4 shows this already for two branches of such a class. It is
+      produced with AI systems and not refereed. The full text was read.
 
-related_formalizations: []
+related_formalizations:
+  - title: "PlanarAngleClass: When Clockwise Orders Determine Planar Angle Realizability for 4 <= N <= 6"
+    id: "https://github.com/mathdiscoveries/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
+    relationship: independent
+    note: >-
+      The Lean 4 package of the earlier preprint above, by the same author. Its
+      theorem1_prime_fixed_sign, prop2_edge_rotations and theorem4_classification_N4
+      overlap with C1, C2 and C4 here. Neither package imports a file of the other.
 
 status:
   scope: >-

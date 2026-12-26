@@ -118,6 +118,11 @@
       "identifier": "https://doi.org/10.1093/qmath/os-13.1.83",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25516218",
+      "relation": "references",
+      "scheme": "doi"
     }
   ]
 }

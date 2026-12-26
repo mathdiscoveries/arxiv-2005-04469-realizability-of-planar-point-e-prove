@@ -44,24 +44,29 @@ in `PlanarAngleRealizability` is proved from scratch in pure-kernel Lean 4:
 - **Frederike Dümbgen, Majed El Helou, and Adam Scholefield**, *Realizability of Planar Point
   Embeddings from Angle Measurements*, `arXiv:2005.04469v1` (Proc. IEEE ICASSP 2020, 5710–5714,
   `https://doi.org/10.1109/ICASSP40776.2020.9053903`): originates the planar angle realizability
-  system (§§3.1, 4.1–4.4) and poses Conjecture 1. Problem formulation and Conjecture 1 verified
-  from the full open-access arXiv preprint PDF.
+  system (§§3.1, 4.1–4.4), states in Proposition 1 that realizable angles satisfy it, and poses the
+  converse as Conjecture 1. `C1` proves both directions on a fixed reference branch. The full
+  open-access arXiv preprint was read.
 - **Luis Felipe Prieto-Martínez**, *A Solution to Two Old Problems by Menger Concerning Angle
   Spaces*, *Mediterr. J. Math.* **19**(4) (2022), Art. 194,
   `https://doi.org/10.1007/s00009-022-02092-5` (Zbl 1496.51005; open-access preprint
   `https://arxiv.org/abs/2011.12152`, `arXiv:2011.12152v3`, 2021): characterizes Euclidean-compatible
   distances on angle spaces via four-point restrictions (Lemma 5, Theorem 6, Proposition 7(c)
   `(EC3)`/`(EC4)`), planar conformal embeddability via adjacent-angle conditions and 3-simplex
-  cosine Gram determinants (Theorem 9, Eq. (11)), and generalization to `E^n` (§5). Full open-access
-  arXiv preprint read verbatim; paywalled Springer journal PDF unread.
+  cosine Gram determinants (Theorem 9, Eq. (11)), and generalization to `E^n` (§5). For strict
+  tables that satisfy `(T)`, `C5` proves the four-point criterion again in logarithmic form (the hub
+  rows span the left kernel of `B`). The full open-access arXiv preprint was read; the journal PDF
+  was not.
 - **Oswin Aichholzer, Jean Cardinal, Vincent Kusters, Stefan Langerman, and Pavel Valtr**,
   *Reconstructing Point Set Order Types from Radial Orderings*
   (*Internat. J. Comput. Geom. Appl.* **26**(3–4) (2016), 167–184,
   `https://doi.org/10.1142/S0218195916600037`; open-access preprint
-  `https://publications.ist.tugraz.at/files/publications/geometry/acklv-rpsot.pdf`): studies
-  reconstruction of point-set order types from directed radial orderings; `C8` gives a
-  self-contained proof of the extreme-vertex propagation fact and separates it from independent
-  unsigned fans. Open-access author preprint inspected.
+  `https://publications.ist.tugraz.at/files/publications/geometry/acklv-rpsot.pdf`): Theorem 1
+  shows, for at least five labels and undirected radial orderings, that the order type is unique
+  when the hull has at least four vertices. `C8`, parts (1) and (2), gives a self-contained proof of
+  this uniqueness for point configurations with directed lists, `N = 4` included, and separates it
+  from independent unsigned fans. The introduction and the statements of Lemma 3 and Theorems 1 and
+  2 were read in the author preprint.
 - **Oswin Aichholzer, Vincent Kusters, Wolfgang Mulzer, Alexander Pilz, and Manuel Wettstein**,
   *An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings*
   (*Internat. J. Comput. Geom. Appl.* **27**(1–2) (2017), 57–83,
@@ -98,6 +103,13 @@ in `PlanarAngleRealizability` is proved from scratch in pure-kernel Lean 4:
   introduction inspected.
 - **Richard Rado**, *A theorem on independence relations*, *The Quarterly Journal of
   Mathematics* **os-13**(1) (1942), 83–89, `https://doi.org/10.1093/qmath/os-13.1.83`:
-  independent-transversal theorem for independence relations; the vector-space case used in
-  `HubBudgets.lean` (`C6`) is reproved self-contained internally without external hypotheses.
-  Bibliographic metadata verified via Crossref; paywalled full text not read.
+  independent-transversal theorem for independence relations; its case for finite sets of vectors
+  in a real vector space is proved again as `rado_linear_selection` in `HubBudgets.lean` and used
+  for `C6`. Bibliographic metadata verified via Crossref; paywalled full text not read.
+- **Tyler B. Hughes**, *When clockwise orders determine planar angle realizability for
+  4 <= N <= 6*, `https://doi.org/10.5281/zenodo.25516218` (2026, produced with AI systems, not
+  refereed): pools the tests over whole clockwise classes. Its Theorem 2 (reconstruction for
+  arbitrary alternating signs from all triangle sums and one star of sine tests), Proposition 5 (no
+  test of the star can be omitted) and Theorem 8 (at `N = 4` the triangle sums alone cut out the
+  affine hull of each class with triangular hull) overlap with `C1`, `C2` and `C4`, which sharpen
+  them. No file of its Lean package is used here.
