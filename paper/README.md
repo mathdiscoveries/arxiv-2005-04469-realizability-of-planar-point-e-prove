@@ -5,7 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact computation for Planar Angle Realizability (Draft 2). | Sections 5, 6 | 2 s |
-| `paper/figures/make_figures.py` | Generate publication-grade 300-DPI PNG figures for Planar Angle Realizability. | not named in the text | 21 s |
 
 ## What rests on a program
 
@@ -13,8 +12,8 @@ The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 
 ## Files that the paper promises
 
