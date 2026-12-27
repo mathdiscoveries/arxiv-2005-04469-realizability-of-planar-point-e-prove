@@ -357,7 +357,7 @@ def main():
     feasible_expected = ref_codes | orbit_2311 | orbit_2341
     _check(len(feasible_expected) == 37, 'feasible_37')
 
-    # Check exact rational rank of all 256 branch codes with (T)
+    # Check exact rational rank with (T) of the 37 feasible branch codes
     rank7_codes = 0
     rank8_codes = 0
     for b in product(range(4), repeat=4):

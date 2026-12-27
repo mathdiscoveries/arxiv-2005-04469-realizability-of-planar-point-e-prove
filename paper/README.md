@@ -26,7 +26,7 @@ They need Python 3 and no other package.
 - `figures/hero_graphic.png`: the original.
 - `numbers.gen.tex`: a copy; the comments in the source are taken out. SHA-256 of the original: `44e31c583ec1fd13c3a4591de18f30962cb39a61f793391286a8bff5fa1580c6`; of this copy: `c2de78db7cd32f27ffc5c195e15b0e747fc3540e3e6084bedb1314aca2700ea8`.
 
-These files belong to the edition 2026-12-26-v4 of the paper.
+These files belong to the edition 2026-12-27-v5 of the paper.
 
 ## Checksums
 
