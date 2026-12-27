@@ -24,11 +24,12 @@ stubs, zero `native_decide`, and Lean's standard three axioms (`propext`, `Class
   the single-point rank sum in Eq. (3), the off-by-one upper index and reflex-branch term in
   §4.1, the augmented sample matrix in §4.2, and the independent sine-law count `C(N - 2, 2)`
   in Eq. (6)). Theorem 4 (`C4`) proves that pooling configurations sharing only directed
-  clockwise neighbor lists leaves the affine system strictly weaker (`(T)` alone at `N = 4`) and
+  clockwise neighbor lists can leave a strictly weaker affine system (at `N = 4`, two configurations
+  with triangular hull leave `(T)` alone) and
   admits false positives.
 - **Signed equations vs. adjacent-angle sums:** Conjecture 1 states its single-point equations as
-  sums of adjacent angles along arcs, and `C1`–`C9` start from the signed form `(S)`
-  (`SatisfiesS`). `C10` proves that the two forms agree for `N ≥ 3`, every reference with no three
+  sums of adjacent angles along arcs, and `C1`–`C9` use the signed form `(S)` (`SatisfiesS`) wherever
+  they need them. `C10` proves that the two forms agree for `N ≥ 3`, every reference with no three
   collinear points, every choice of counterclockwise listings of its rays, and every table, with no
   bounds on the table entries.
 - **Exact branch-code census is `N = 4`-specific:** The exact `37 = 7 + 30` branch-code
@@ -50,9 +51,11 @@ in `PlanarAngleRealizability` is proved from scratch in pure-kernel Lean 4:
 - **Luis Felipe Prieto-Martínez**, *A Solution to Two Old Problems by Menger Concerning Angle
   Spaces*, *Mediterr. J. Math.* **19**(4) (2022), Art. 194,
   `https://doi.org/10.1007/s00009-022-02092-5` (Zbl 1496.51005; open-access preprint
-  `https://arxiv.org/abs/2011.12152`, `arXiv:2011.12152v3`, 2021): characterizes Euclidean-compatible
-  distances on angle spaces via four-point restrictions (Lemma 5, Theorem 6, Proposition 7(c)
-  `(EC3)`/`(EC4)`), planar conformal embeddability via adjacent-angle conditions and 3-simplex
+  `https://arxiv.org/abs/2011.12152`, `arXiv:2011.12152v3`, 2021): characterizes the existence of a
+  Euclidean-compatible distance on an angle space, by the triangle sum for three noncollinear points
+  (Proposition 7(a)) and by the four-point subspaces for four or more points that are not all
+  collinear (Theorem 6; Proposition 7(c) tests four points without collinear triples by triangle sums
+  `(EC1)` and the sine identities `(EC3)`/`(EC4)`), planar conformal embeddability via adjacent-angle conditions and 3-simplex
   cosine Gram determinants (Theorem 9, Eq. (11)), and generalization to `E^n` (§5). For strict
   tables that satisfy `(T)`, `C5` proves the four-point criterion again in logarithmic form (the hub
   rows span the left kernel of `B`). The full open-access arXiv preprint was read; the journal PDF
@@ -90,8 +93,8 @@ in `PlanarAngleRealizability` is proved from scratch in pure-kernel Lean 4:
   realizability. Open-access arXiv preprint abstract and introduction inspected.
 - **Jinpeng Huang, Gangshan Jing, Kai Zhao, and Yongduan Song**, *Equivalent Graphical Conditions
   for Angle Rigidity and Angle-Based Network Localization*, `https://arxiv.org/abs/2611.02764`
-  (2026): establishes equivalence between angle constraints and bearing constraints for rigidity
-  and localization. Open-access arXiv preprint abstract and introduction inspected.
+  (2026): relates rigidity under angle constraints to rigidity under bearing constraints in the
+  plane, for cycle compatible and for generic frameworks, with an application to localization. Open-access arXiv preprint abstract and introduction inspected.
 - **Paul Balister, Béla Bollobás, Zoltán Füredi, Imre Leader, and Mark Walters**, *Subtended
   Angles*, `https://arxiv.org/abs/1502.07869` (2015): extremal bounds for point sets realizing
   prescribed subtended angles. Open-access arXiv preprint abstract and introduction inspected.
