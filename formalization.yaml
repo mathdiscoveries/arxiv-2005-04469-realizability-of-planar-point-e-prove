@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Planar Angle Realizability on Fixed Branches and from a Single Fan"
+  name: "Planar angle realizability and sharp cycle tests"
   description: >-
     Unconditional pure-kernel Lean 4 + Mathlib proofs of 10 compared core
     theorems on planar angle realizability, resolving Conjecture 1 of
@@ -32,7 +32,7 @@ classification:
   msc2020: ["52C35", "51M04", "05B35"]
 
 sources:
-  - title: "Planar angle realizability on fixed branches and from a single fan"
+  - title: "Planar angle realizability and sharp cycle tests"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25520337"

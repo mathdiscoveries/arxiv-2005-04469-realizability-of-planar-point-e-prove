@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Planar Angle Realizability on Fixed Branches and from a Single Fan (Lean 4 Formalization)"
+title: "Planar angle realizability and sharp cycle tests"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

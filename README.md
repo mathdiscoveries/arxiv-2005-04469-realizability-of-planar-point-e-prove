@@ -1,4 +1,4 @@
-# Planar Angle Realizability on Fixed Branches and from a Single Fan (Lean 4)
+# Planar angle realizability and sharp cycle tests (Lean 4)
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
